@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codon Optimizer</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --panel:#ffffff; --ink:#1d2129; --muted:#6b7280;
+    --line:#e3e6ea; --accent:#2f6fed; --accent-soft:#eaf0fe;
+    --good:#1a7f54; --bad:#c0392b; --warn:#b45309;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  header{padding:28px 24px 12px; max-width:1100px; margin:0 auto}
+  h1{margin:0 0 4px; font-size:22px; font-weight:650; letter-spacing:-.01em}
+  .sub{color:var(--muted); font-size:13.5px}
+  main{max-width:1100px; margin:0 auto; padding:12px 24px 64px}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:18px; margin-bottom:18px}
+  .panel h2{margin:0 0 14px; font-size:15px; font-weight:620}
+  .panel h3{margin:22px 0 8px; font-size:13.5px; font-weight:620; color:var(--muted); text-transform:uppercase; letter-spacing:.04em}
+  label{font-size:13px; color:var(--muted); display:block; margin-bottom:5px}
+  textarea{
+    width:100%; min-height:150px; padding:11px 12px; border:1px solid var(--line);
+    border-radius:7px; font-family:var(--mono); font-size:13px; resize:vertical; background:#fdfdfe; color:var(--ink);
+  }
+  textarea:focus,select:focus,input:focus{outline:2px solid var(--accent-soft); border-color:var(--accent)}
+  select,input[type=number]{
+    padding:7px 9px; border:1px solid var(--line); border-radius:6px; background:#fff;
+    font-size:13.5px; color:var(--ink); width:100%;
+  }
+  .grid{display:grid; gap:16px 20px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .row{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .chips{display:flex; gap:14px; flex-wrap:wrap}
+  .chips label,.inline{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; color:var(--ink); margin:0; cursor:pointer}
+  input[type=range]{width:100%; accent-color:var(--accent)}
+  .detect{
+    display:inline-block; margin-top:8px; font-size:12.5px; padding:3px 9px; border-radius:20px;
+    background:var(--accent-soft); color:var(--accent); font-weight:560;
+  }
+  .detect.err{background:#fdecea; color:var(--bad)}
+  button{
+    font:inherit; font-size:14px; font-weight:560; padding:9px 18px; border-radius:7px;
+    border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer;
+  }
+  button:hover{filter:brightness(1.07)}
+  button.ghost{background:#fff; color:var(--ink); border-color:var(--line)}
+  .err-box{background:#fdecea; border:1px solid #f5c6c2; color:var(--bad); padding:10px 12px; border-radius:7px; font-size:13.5px; margin-top:12px}
+  .mono{font-family:var(--mono); font-size:12.5px; white-space:pre-wrap; word-break:break-all;
+        background:#fafbfc; border:1px solid var(--line); border-radius:7px; padding:11px; line-height:1.65}
+  table{border-collapse:collapse; width:100%; font-size:13px}
+  th,td{text-align:left; padding:6px 10px; border-bottom:1px solid var(--line)}
+  th{color:var(--muted); font-weight:580; font-size:12px; text-transform:uppercase; letter-spacing:.03em}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+  .stats{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+  .stat{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fafbfc}
+  .stat .k{font-size:11.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em}
+  .stat .v{font-size:19px; font-weight:620; font-variant-numeric:tabular-nums; margin-top:2px}
+  .tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px}
+  .tabs button{background:#fff; color:var(--muted); border:1px solid var(--line); padding:6px 13px; font-size:13px}
+  .tabs button[aria-selected=true]{background:var(--accent); color:#fff; border-color:var(--accent)}
+  .tag{display:inline-block; padding:2px 7px; border-radius:4px; font-size:11.5px; font-weight:560}
+  .tag.ok{background:#e6f4ee; color:var(--good)}
+  .tag.no{background:#fdecea; color:var(--bad)}
+  .tag.warn{background:#fdf3e3; color:var(--warn)}
+  .hint{font-size:12.5px; color:var(--muted); margin-top:6px}
+  .linkbtn{background:none; border:none; color:var(--accent); font-size:12.5px; font-weight:560;
+           padding:0; cursor:pointer; text-decoration:underline}
+  .hidden{display:none}
+  .scroll{max-height:340px; overflow:auto; border:1px solid var(--line); border-radius:7px}
+  .scroll table th{position:sticky; top:0; background:#fafbfc; z-index:1}
+  .sep{height:1px; background:var(--line); margin:20px 0}
+  .toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%);
+         background:var(--ink); color:#fff; padding:9px 18px; border-radius:7px; font-size:13.5px; opacity:0;
+         transition:opacity .2s; pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <h1>Codon Optimizer</h1>
+  <div class="sub">Amino acid sequence &rarr; expression-optimized DNA. CAI maximization, GC targeting, forbidden-site removal. Runs entirely in your browser.</div>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Input</h2>
+    <label for="seq">Protein sequence &mdash; single-letter, three-letter (Met-Lys-Thr), or FASTA (multi-sequence supported)</label>
+    <textarea id="seq" spellcheck="false" placeholder="MKTLLLTLVVVTIVCLDLGAVGNK
+
+or
+
+>my_protein
+MKTLLLTLVVVTIVCLDLG
+
+or
+
+Met-Lys-Thr-Leu-Leu"></textarea>
+    <div><span class="detect" id="detect">Awaiting input</span></div>
+    <div id="parseErr" class="err-box hidden"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Parameters</h2>
+    <div class="grid">
+      <div>
+        <label for="organism">Expression host</label>
+        <select id="organism">
+          <option value="human">Homo sapiens (human)</option>
+          <option value="ecoli">Escherichia coli K-12</option>
+          <option value="yeast">Saccharomyces cerevisiae</option>
+          <option value="mouse">Mus musculus (mouse)</option>
+        </select>
+      </div>
+      <div>
+        <label for="gc">Target GC content &mdash; <strong id="gcVal">52%</strong></label>
+        <input type="range" id="gc" min="30" max="70" value="52" step="1">
+        <div class="hint" id="gcHint"></div>
+      </div>
+      <div>
+        <label for="caiDrop">Max CAI sacrifice for GC tuning</label>
+        <input type="number" id="caiDrop" min="0" max="50" step="1" value="5">
+        <div class="hint">Percent of the initial (max-CAI) score.</div>
+      </div>
+      <div>
+        <label>Stop codon</label>
+        <div class="chips">
+          <label><input type="radio" name="stop" value="TAA" checked> TAA</label>
+          <label><input type="radio" name="stop" value="TAG"> TAG</label>
+          <label><input type="radio" name="stop" value="TGA"> TGA</label>
+        </div>
+        <label style="margin-top:12px"><input type="checkbox" id="appendStop" checked class="inline"> Append stop codon</label>
+      </div>
+    </div>
+
+    <h3>Avoid restriction sites</h3>
+    <div class="chips" id="reSites"></div>
+
+    <h3>Other constraints</h3>
+    <div class="chips">
+      <label><input type="checkbox" id="noHomopolymer" checked> Homopolymer runs &ge;6 nt</label>
+      <label><input type="checkbox" id="noSD"> Internal Shine&ndash;Dalgarno (auto for E.&nbsp;coli)</label>
+      <label><input type="checkbox" id="prependATG"> Prepend ATG if first residue is not Met</label>
+    </div>
+
+    <div class="sep"></div>
+    <div class="row">
+      <button id="run">Optimize</button>
+      <button id="demo" class="ghost">Load example</button>
+      <button id="clear" class="ghost">Clear</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="results">
+    <h2>Results</h2>
+    <div class="tabs" id="tabs"></div>
+    <div id="tabBody"></div>
+  </section>
+
+  <footer class="panel" style="font-size:12.5px; color:var(--muted)">
+    <h2 style="font-size:13px">Data sources</h2>
+    <p style="margin:0 0 8px">
+      Genetic code: NCBI translation table 1. Codon usage frequencies were computed directly from
+      RefSeq and CCDS coding sequences &mdash; <em>E.&nbsp;coli</em> K-12 GCF_000005845.2 (3,887 CDSs),
+      <em>S.&nbsp;cerevisiae</em> GCF_000146045.2 (6,004), human CCDS (35,509) and mouse CCDS (27,091),
+      40.0&nbsp;million codons in total. NCBI distributes this data without restriction on use or
+      redistribution.
+    </p>
+    <p style="margin:0 0 8px">
+      Verified against those same sequences: zero translation failures across all 72,491 CDSs.
+      Re-run or regenerate the tables with the scripts in <code>validation/</code>.
+      <strong>CAI here is computed against genome-wide codon usage</strong>, not against a
+      highly-expressed reference set as in Sharp &amp; Li (1987), so values are comparable between
+      runs of this tool but not with published CAI figures.
+    </p>
+    <p style="margin:0">
+      This tool reports what it could and could not achieve; it does not guarantee expression.
+      Check any construct against your own cloning strategy before ordering.
+    </p>
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ============================================================================
+   1. DATA — standard genetic code (NCBI transl_table=1) and codon usage tables
+   ========================================================================== */
+
+const CODON_TABLE = {
+  TTT:"F", TTC:"F", TTA:"L", TTG:"L",  CTT:"L", CTC:"L", CTA:"L", CTG:"L",
+  ATT:"I", ATC:"I", ATA:"I", ATG:"M",  GTT:"V", GTC:"V", GTA:"V", GTG:"V",
+  TCT:"S", TCC:"S", TCA:"S", TCG:"S",  CCT:"P", CCC:"P", CCA:"P", CCG:"P",
+  ACT:"T", ACC:"T", ACA:"T", ACG:"T",  GCT:"A", GCC:"A", GCA:"A", GCG:"A",
+  TAT:"Y", TAC:"Y", TAA:"*", TAG:"*",  CAT:"H", CAC:"H", CAA:"Q", CAG:"Q",
+  AAT:"N", AAC:"N", AAA:"K", AAG:"K",  GAT:"D", GAC:"D", GAA:"E", GAG:"E",
+  TGT:"C", TGC:"C", TGA:"*", TGG:"W",  CGT:"R", CGC:"R", CGA:"R", CGG:"R",
+  AGT:"S", AGC:"S", AGA:"R", AGG:"R",  GGT:"G", GGC:"G", GGA:"G", GGG:"G"
+};
+
+/*
+ * Codon usage, frequency per 1000 codons. Key order matches CODON_TABLE.
+ *
+ * PROVENANCE. These tables were computed directly from RefSeq/CCDS coding
+ * sequences on 2026-10-21, not transcribed from a published table. Only clean
+ * CDSs were counted: in frame, ATG start, exactly one terminal stop, no
+ * internal stop, A/C/G/T only. Counts include the terminal stop codon, as
+ * Kazusa-style tables do. Each entry below records its source and totals.
+ *
+ * Regenerate and verify with the scripts in validation/: validate_tables.py
+ * diffs these constants against freshly downloaded CDS sets, regen_tables.py
+ * emits this block. Both report every codon whose synonym rank would change.
+ *
+ * Licensing: the underlying sequence data is NCBI RefSeq/CCDS, which NCBI
+ * distributes without restriction on use or redistribution, and codon
+ * frequencies are statistical facts computed over it. See DATA-SOURCES.md.
+ */
+const USAGE = {
+  human: {
+    name:"Homo sapiens", bacterial:false,
+    // CCDS release, consensus human CDS: 35,509 CDSs, 20,713,953 codons
+    f:{TTT:17.12,TTC:18.74,TTA:8.08,TTG:13.01,
+       TCT:15.77,TCC:17.42,TCA:13.00,TCG:4.37,
+       TAT:12.15,TAC:14.35,TAA:0.48,TAG:0.38,
+       TGT:10.26,TGC:11.52,TGA:0.85,TGG:11.84,
+       CTT:13.50,CTC:18.40,CTA:7.19,CTG:38.07,
+       CCT:18.28,CCC:19.51,CCA:17.90,CCG:6.79,
+       CAT:11.19,CAC:14.73,CAA:13.07,CAG:34.97,
+       CGT:4.56,CGC:9.80,CGA:6.36,CGG:11.34,
+       ATT:16.27,ATC:19.87,ATA:7.68,ATG:21.55,
+       ACT:13.73,ACC:18.16,ACA:15.64,ACG:5.89,
+       AAT:17.69,AAC:18.78,AAA:26.03,AAG:32.28,
+       AGT:13.02,AGC:19.74,AGA:12.44,AGG:11.71,
+       GTT:11.38,GTC:13.89,GTA:7.41,GTG:27.07,
+       GCT:18.61,GCC:27.15,GCA:16.48,GCG:6.98,
+       GAT:23.30,GAC:25.15,GAA:31.99,GAG:40.63,
+       GGT:10.71,GGC:21.28,GGA:16.79,GGG:15.72}
+  },
+  ecoli: {
+    name:"Escherichia coli K-12", bacterial:true,
+    // GCF_000005845.2 (ASM584v2): 3,887 CDSs, 1,203,492 codons
+    f:{TTT:22.39,TTC:16.69,TTA:13.76,TTG:13.45,
+       TCT:8.44,TCC:8.62,TCA:7.03,TCG:8.87,
+       TAT:16.15,TAC:12.26,TAA:2.09,TAG:0.22,
+       TGT:5.08,TGC:6.44,TGA:0.92,TGG:15.15,
+       CTT:10.85,CTC:11.12,CTA:3.86,CTG:53.07,
+       CCT:6.93,CCC:5.42,CCA:8.38,CCG:23.32,
+       CAT:12.84,CAC:9.75,CAA:15.28,CAG:28.83,
+       CGT:20.85,CGC:21.92,CGA:3.40,CGG:5.18,
+       ATT:30.50,ATC:25.43,ATA:4.17,ATG:28.27,
+       ACT:8.91,ACC:23.67,ACA:6.93,ACG:14.30,
+       AAT:17.54,AAC:21.72,AAA:33.86,AAG:10.25,
+       AGT:8.62,AGC:16.06,AGA:1.94,AGG:1.07,
+       GTT:18.36,GTC:15.24,GTA:10.96,GTG:26.09,
+       GCT:15.22,GCC:25.75,GCA:20.18,GCG:33.86,
+       GAT:32.10,GAC:19.24,GAA:39.81,GAG:17.78,
+       GGT:24.84,GGC:30.01,GGA:7.78,GGG:10.98}
+  },
+  yeast: {
+    name:"Saccharomyces cerevisiae", bacterial:false,
+    // GCF_000146045.2 (R64): 6,004 CDSs, 2,931,340 codons
+    f:{TTT:26.28,TTC:17.92,TTA:26.32,TTG:26.47,
+       TCT:23.35,TCC:14.07,TCA:19.06,TCG:8.72,
+       TAT:19.08,TAC:14.60,TAA:0.97,TAG:0.47,
+       TGT:7.86,TGC:4.79,TGA:0.61,TGG:10.36,
+       CTT:12.33,CTC:5.55,CTA:13.52,CTG:10.66,
+       CCT:13.57,CCC:6.92,CCA:17.79,CCG:5.43,
+       CAT:13.90,CAC:7.76,CAA:27.06,CAG:12.41,
+       CGT:6.28,CGC:2.65,CGA:3.12,CGG:1.84,
+       ATT:30.09,ATC:16.98,ATA:18.32,ATG:20.70,
+       ACT:20.22,ACC:12.47,ACA:18.17,ACG:8.16,
+       AAT:36.56,AAC:24.77,AAA:42.81,AAG:30.47,
+       AGT:14.60,AGC:9.97,AGA:21.02,AGG:9.46,
+       GTT:21.45,GTC:11.22,GTA:12.08,GTG:10.73,
+       GCT:20.26,GCC:12.14,GCA:16.27,GCG:6.19,
+       GAT:38.00,GAC:20.35,GAA:45.71,GAG:19.53,
+       GGT:22.54,GGC:9.79,GGA:11.20,GGG:6.07}
+  },
+  mouse: {
+    name:"Mus musculus", bacterial:false,
+    // CCDS release, consensus mouse CDS: 27,091 CDSs, 15,159,075 codons
+    f:{TTT:16.79,TTC:20.46,TTA:7.05,TTG:13.43,
+       TCT:16.60,TCC:17.88,TCA:12.38,TCG:4.33,
+       TAT:11.74,TAC:15.34,TAA:0.49,TAG:0.41,
+       TGT:11.05,TGC:11.64,TGA:0.89,TGG:11.77,
+       CTT:13.42,CTC:19.39,CTA:8.03,CTG:38.69,
+       CCT:18.95,CCC:18.13,CCA:17.99,CCG:6.28,
+       CAT:10.94,CAC:15.16,CAA:12.42,CAG:35.31,
+       CGT:4.63,CGC:9.15,CGA:6.76,CGG:10.49,
+       ATT:15.26,ATC:21.41,ATA:7.38,ATG:22.20,
+       ACT:13.70,ACC:18.29,ACA:16.18,ACG:5.69,
+       AAT:15.93,AAC:20.04,AAA:22.96,AAG:33.81,
+       AGT:13.24,AGC:20.12,AGA:12.48,AGG:12.36,
+       GTT:10.80,GTC:14.95,GTA:7.46,GTG:27.62,
+       GCT:20.06,GCC:25.70,GCA:16.29,GCG:6.47,
+       GAT:21.88,GAC:26.36,GAA:29.03,GAG:40.84,
+       GGT:11.14,GGC:20.62,GGA:16.76,GGG:14.95}
+  }
+};
+
+const RESTRICTION_SITES = [
+  {id:"EcoRI",   site:"GAATTC"},
+  {id:"BamHI",   site:"GGATCC"},
+  {id:"HindIII", site:"AAGCTT"},
+  {id:"NcoI",    site:"CCATGG"},
+  {id:"XhoI",    site:"CTCGAG"},
+  {id:"NdeI",    site:"CATATG"}
+];
+
+const AA3 = {
+  Ala:"A",Arg:"R",Asn:"N",Asp:"D",Cys:"C",Gln:"Q",Glu:"E",Gly:"G",His:"H",Ile:"I",
+  Leu:"L",Lys:"K",Met:"M",Phe:"F",Pro:"P",Ser:"S",Thr:"T",Trp:"W",Tyr:"Y",Val:"V",
+  Sec:"U",Pyl:"O",Asx:"B",Glx:"Z",Xaa:"X",Xle:"J",Ter:"*",Stop:"*"
+};
+const AA_NAMES = {A:"Ala",R:"Arg",N:"Asn",D:"Asp",C:"Cys",Q:"Gln",E:"Glu",G:"Gly",
+  H:"His",I:"Ile",L:"Leu",K:"Lys",M:"Met",F:"Phe",P:"Pro",S:"Ser",T:"Thr",W:"Trp",
+  Y:"Tyr",V:"Val","*":"Stop"};
+const STANDARD_AA = "ACDEFGHIKLMNPQRSTVWY";
+const AMBIGUOUS = {X:"any/unknown residue", B:"Asx (Asn or Asp)", Z:"Glx (Gln or Glu)",
+  U:"selenocysteine", O:"pyrrolysine", J:"Leu or Ile"};
+
+const WINDOW = 60;           // sliding window size for GC analysis (nt)
+const WINDOW_STEP = 3;       // step, one codon
+const GC_TOLERANCE = 10;     // percentage points
+
+/* ============================================================================
+   2. DERIVED TABLES — reverse map and relative adaptiveness weights
+   ========================================================================== */
+
+/** amino acid -> [codons], derived from the genetic code at startup. */
+const SYNONYMS = (() => {
+  const m = {};
+  for (const [codon, aa] of Object.entries(CODON_TABLE)) (m[aa] ||= []).push(codon);
+  return m;
+})();
+
+/** organism -> codon -> w(c) = freq(c) / freq(most common synonym). */
+const WEIGHTS = (() => {
+  const out = {};
+  for (const [org, data] of Object.entries(USAGE)) {
+    const w = {};
+    for (const codons of Object.values(SYNONYMS)) {
+      const max = Math.max(...codons.map(c => data.f[c] || 0)) || 1;
+      for (const c of codons) w[c] = (data.f[c] || 0) / max;
+    }
+    out[org] = w;
+  }
+  return out;
+})();
+
+/**
+ * organism -> mean GC% of its coding sequence, weighted by codon usage.
+ * This is what native genes in that host actually look like, and it is the
+ * value the UI proposes when the host changes.
+ *
+ * Deliberately NOT the GC of the max-CAI assignment: that number (63.8% for
+ * human, 29.5% for yeast) is simply where step 1 lands when nothing pulls on
+ * it, so adopting it as the target would make step 2 a no-op by construction.
+ */
+const NATURAL_GC = (() => {
+  const out = {};
+  for (const [org, data] of Object.entries(USAGE)) {
+    let gc = 0, total = 0;
+    for (const [codon, freq] of Object.entries(data.f)) {
+      gc += freq * gcCount(codon);
+      total += freq * 3;
+    }
+    out[org] = (gc / total) * 100;
+  }
+  return out;
+})();
+
+/** Synonyms sorted best-first for a given organism, cached. */
+const _rankCache = {};
+function rankedSynonyms(aa, org) {
+  const key = org + "|" + aa;
+  if (!_rankCache[key]) {
+    const w = WEIGHTS[org];
+    // Codons genuinely tie (E. coli TCC and AGT are both 8.62 per 1000), so
+    // break ties on the codon itself: sorting by weight alone would leave the
+    // choice to whatever order the engine's sort happens to produce.
+    _rankCache[key] = (SYNONYMS[aa] || []).slice()
+      .sort((a, b) => (w[b] - w[a]) || (a < b ? -1 : a > b ? 1 : 0));
+  }
+  return _rankCache[key];
+}
+
+/* ============================================================================
+   3. INPUT PARSING
+   ========================================================================== */
+
+/** Detect which of the three supported formats the raw text is in. */
+function detectFormat(raw) {
+  const text = raw.trim();
+  if (!text) return "empty";
+  if (text.startsWith(">") || /(^|\n)\s*>/.test(text)) return "fasta";
+  const tokens = text.split(/[\s\-,;]+/).filter(Boolean);
+  const three = tokens.filter(t => /^[A-Za-z]{3}$/.test(t) &&
+                                   Object.prototype.hasOwnProperty.call(AA3, capitalize(t)));
+  if (tokens.length && three.length / tokens.length >= 0.8 && three.length >= 2) return "three";
+  return "single";
+}
+
+function capitalize(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+}
+
+/**
+ * Parse raw input into records: [{header, seq, format, unknown:[{pos,ch}]}].
+ * `seq` is the canonical single-letter string; unknown residues are kept in
+ * place as their original character and flagged, never silently dropped.
+ */
+function parseInput(raw) {
+  const format = detectFormat(raw);
+  if (format === "empty") return {format, records: [], error: "Enter a protein sequence to begin."};
+
+  let records = [];
+  if (format === "fasta") {
+    let current = null;
+    for (const line of raw.split(/\r?\n/)) {
+      if (line.trim().startsWith(">")) {
+        current = {header: line.trim().slice(1).trim() || "untitled", body: ""};
+        records.push(current);
+      } else if (current) {
+        current.body += line;
+      } else if (line.trim()) {
+        current = {header: "untitled", body: line};
+        records.push(current);
+      }
+    }
+    records = records.map(r => ({header: r.header, ...normalizeSingle(r.body)}));
+  } else if (format === "three") {
+    records = [{header: "sequence_1", ...normalizeThree(raw)}];
+  } else {
+    records = [{header: "sequence_1", ...normalizeSingle(raw)}];
+  }
+
+  records = records.filter(r => r.seq.length > 0);
+  if (!records.length) return {format, records: [], error: "No amino acid residues found in the input."};
+  return {format, records, error: null};
+}
+
+function normalizeSingle(body) {
+  const seq = [], unknown = [], invalid = [];
+  for (const ch of body.toUpperCase()) {
+    if (/\s|[0-9\-_.*]/.test(ch)) { if (ch === "*") seq.push("*"); continue; }
+    if (!/[A-Z]/.test(ch)) { invalid.push(ch); continue; }
+    seq.push(ch);
+    if (!STANDARD_AA.includes(ch)) unknown.push({pos: seq.length, ch});
+  }
+  return {seq: seq.join(""), unknown, invalid: [...new Set(invalid)]};
+}
+
+function normalizeThree(body) {
+  const seq = [], unknown = [], invalid = [];
+  for (const tok of body.split(/[\s\-,;]+/).filter(Boolean)) {
+    const letter = AA3[capitalize(tok)];
+    if (!letter) { invalid.push(tok); continue; }
+    seq.push(letter);
+    if (letter !== "*" && !STANDARD_AA.includes(letter)) unknown.push({pos: seq.length, ch: letter});
+  }
+  return {seq: seq.join(""), unknown, invalid: [...new Set(invalid)]};
+}
+
+/* ============================================================================
+   4. SEQUENCE METRICS
+   ========================================================================== */
+
+function gcFraction(s) {
+  if (!s.length) return 0;
+  let n = 0;
+  for (const c of s) if (c === "G" || c === "C") n++;
+  return n / s.length;
+}
+
+/** GC% at each of the three codon positions (GC1 / GC2 / GC3). */
+function gcByPosition(dna) {
+  const bins = [[], [], []];
+  for (let i = 0; i < dna.length; i++) bins[i % 3].push(dna[i]);
+  return bins.map(b => gcFraction(b.join("")) * 100);
+}
+
+/** Sliding-window GC profile: [{start, end, gc}] over the full sequence. */
+function gcWindows(dna, size = WINDOW, step = WINDOW_STEP) {
+  const out = [];
+  if (dna.length <= size) {
+    out.push({start: 0, end: dna.length, gc: gcFraction(dna) * 100});
+    return out;
+  }
+  for (let i = 0; i + size <= dna.length; i += step) {
+    out.push({start: i, end: i + size, gc: gcFraction(dna.slice(i, i + size)) * 100});
+  }
+  const last = dna.length - size;
+  if (out.length && out[out.length - 1].start !== last) {
+    out.push({start: last, end: dna.length, gc: gcFraction(dna.slice(last)) * 100});
+  }
+  return out;
+}
+
+/** GC% of the single window starting at `start`, or null if it runs off the end. */
+function windowGC(dna, start) {
+  if (dna.length <= WINDOW) return gcFraction(dna) * 100;
+  if (start + WINDOW > dna.length) return null;
+  return gcFraction(dna.slice(start, start + WINDOW)) * 100;
+}
+
+/**
+ * Deviation beyond tolerance, summed over only the windows overlapping one
+ * codon. A synonymous swap can move no other window, so this is the quantity a
+ * swap has to improve — and evaluating it locally keeps the optimizer linear
+ * instead of rescanning every window for every candidate.
+ */
+function localGcPenalty(dna, target, codonIndex) {
+  const excess = gc => {
+    const d = Math.abs(gc - target);
+    return d > GC_TOLERANCE ? d - GC_TOLERANCE : 0;
+  };
+  if (dna.length <= WINDOW) return excess(gcFraction(dna) * 100);
+
+  const lo = codonIndex * 3;
+  const earliest = Math.max(0, lo + 3 - WINDOW);
+  let penalty = 0;
+  for (let s = Math.ceil(earliest / WINDOW_STEP) * WINDOW_STEP;
+       s <= lo && s + WINDOW <= dna.length; s += WINDOW_STEP) {
+    penalty += excess(gcFraction(dna.slice(s, s + WINDOW)) * 100);
+  }
+  return penalty;
+}
+
+/**
+ * CAI (Sharp & Li): geometric mean of w(c) over codons. Codons with a single
+ * synonym (Met, Trp) and the stop codon carry no information and are excluded.
+ */
+function cai(codons, org) {
+  const w = WEIGHTS[org];
+  let sum = 0, n = 0;
+  for (const c of codons) {
+    const aa = CODON_TABLE[c];
+    if (!aa || aa === "*" || SYNONYMS[aa].length < 2) continue;
+    sum += Math.log(Math.max(w[c], 1e-4));
+    n++;
+  }
+  return n ? Math.exp(sum / n) : 1;
+}
+
+/**
+ * Incremental CAI. Because CAI is a geometric mean, a synonymous swap moves
+ * exactly one term of the log sum and never changes the denominator, so the
+ * score updates in constant time. Recomputing cai() inside the optimizer's
+ * inner loops is what made the pipeline quadratic in sequence length.
+ */
+function caiTracker(codons, org) {
+  const w = WEIGHTS[org];
+  const scored = c => {
+    const aa = CODON_TABLE[c];
+    return aa && aa !== "*" && SYNONYMS[aa].length > 1;
+  };
+  const lw = c => Math.log(Math.max(w[c], 1e-4));
+
+  let logSum = 0, n = 0;
+  for (const c of codons) if (scored(c)) { logSum += lw(c); n++; }
+
+  return {
+    value: () => (n ? Math.exp(logSum / n) : 1),
+    /** Record a swap of `prev` for `next`; both encode the same amino acid. */
+    swap(prev, next) { if (scored(prev)) logSum += lw(next) - lw(prev); }
+  };
+}
+
+/* ============================================================================
+   5. FORBIDDEN MOTIF DETECTION
+   ========================================================================== */
+
+/** Build the active motif checkers from the UI options. */
+function buildForbidden(opts) {
+  const list = [];
+  for (const re of RESTRICTION_SITES) {
+    if (opts.sites.includes(re.id)) {
+      list.push({label: re.id + " (" + re.site + ")", kind: "restriction", pattern: re.site});
+    }
+  }
+  if (opts.noHomopolymer) {
+    list.push({label: "Homopolymer run (≥6 nt)", kind: "homopolymer", regex: /(A{6,}|C{6,}|G{6,}|T{6,})/g});
+  }
+  if (opts.noSD) {
+    list.push({label: "Shine–Dalgarno (AGGAGG)", kind: "sd", pattern: "AGGAGG"});
+    list.push({label: "Shine–Dalgarno (AAGG)", kind: "sd", pattern: "AAGG"});
+  }
+  return list;
+}
+
+/** All hits of one motif in `dna`, as [{start, end, label}] (overlaps included). */
+function findMotif(dna, motif) {
+  const hits = [];
+  if (motif.regex) {
+    motif.regex.lastIndex = 0;
+    let m;
+    while ((m = motif.regex.exec(dna)) !== null) {
+      hits.push({start: m.index, end: m.index + m[0].length, label: motif.label, text: m[0]});
+      motif.regex.lastIndex = m.index + 1;
+    }
+  } else {
+    let i = dna.indexOf(motif.pattern);
+    while (i !== -1) {
+      hits.push({start: i, end: i + motif.pattern.length, label: motif.label, text: motif.pattern});
+      i = dna.indexOf(motif.pattern, i + 1);
+    }
+  }
+  return hits;
+}
+
+function scanForbidden(dna, motifs) {
+  const hits = [];
+  for (const m of motifs) hits.push(...findMotif(dna, m));
+  return hits.sort((a, b) => a.start - b.start);
+}
+
+/**
+ * Hits that touch the codon window [from, to) in nucleotides. Used to check
+ * that a local swap did not create a new problem elsewhere in its neighbourhood.
+ */
+function localHits(dna, motifs, from, to) {
+  const pad = 8;
+  const lo = Math.max(0, from - pad), hi = Math.min(dna.length, to + pad);
+  return scanForbidden(dna.slice(lo, hi), motifs).map(h => ({...h, start: h.start + lo, end: h.end + lo}));
+}
+
+/* ============================================================================
+   6. OPTIMIZATION PIPELINE
+   ========================================================================== */
+
+/**
+ * Optimize one protein sequence.
+ * Steps: (1) CAI-maximal codon choice, (2) sliding-window GC targeting,
+ * (3) forbidden-motif removal. Each later step is constrained by a CAI floor
+ * so it cannot undo more than `maxCaiDrop` of the step-1 score.
+ *
+ * Returns a result object consumed directly by the renderer.
+ */
+function optimize(aaSeq, opts) {
+  const org = opts.organism;
+  const w = WEIGHTS[org];
+  const log = [];
+
+  /* --- residue preparation ------------------------------------------------ */
+  let residues = aaSeq.split("");
+  let prependedATG = false;
+  if (opts.prependATG && residues[0] !== "M") {
+    residues.unshift("M");
+    prependedATG = true;
+  }
+  const trailingStop = residues[residues.length - 1] === "*";
+  if (trailingStop) residues.pop();
+  const addStop = opts.appendStop || trailingStop;
+
+  const flagged = [];   // positions whose residue is not one of the 20
+  residues.forEach((aa, i) => {
+    if (!STANDARD_AA.includes(aa)) flagged.push({pos: i + 1, aa});
+  });
+  const translatable = residues.filter(aa => STANDARD_AA.includes(aa));
+
+  /* --- step 1: CAI-maximal assignment ------------------------------------- */
+  const codons = translatable.map(aa => rankedSynonyms(aa, org)[0]);
+  if (addStop) codons.push(opts.stopCodon);
+  const caiInitial = cai(codons, org);
+  const caiFloor = caiInitial * (1 - opts.maxCaiDrop);
+  // Removing a restriction site is a hard requirement rather than a preference,
+  // so step 3 may spend twice the GC step's budget before giving up on a motif.
+  const motifCaiFloor = caiInitial * (1 - Math.min(opts.maxCaiDrop * 2, 0.5));
+  log.push({step: "CAI selection",
+            detail: "Assigned the highest-weight synonymous codon at every position. CAI = " + caiInitial.toFixed(4) + "."});
+
+  const isLocked = i => {
+    const aa = CODON_TABLE[codons[i]];
+    return aa === "*" || SYNONYMS[aa].length < 2;   // Met, Trp, stop
+  };
+
+  const joined = () => codons.join("");
+
+  /* --- step 2: GC targeting ----------------------------------------------- */
+  const target = opts.targetGC * 100;
+  const tracker = caiTracker(codons, org);
+  let gcSwaps = 0, gcWindowsFixed = 0, gcWindowsLeft = 0;
+
+  for (let pass = 0; pass < 8; pass++) {
+    // Worst-deviating windows first, re-read every pass: the CAI budget is
+    // small, so spend it where it buys the most. Processing in sequence order
+    // would exhaust the budget at the 5' end and leave severe windows downstream.
+    const bad = gcWindows(joined())
+      .filter(win => Math.abs(win.gc - target) > GC_TOLERANCE)
+      .sort((a, b) => Math.abs(b.gc - target) - Math.abs(a.gc - target));
+    if (!bad.length) break;
+    let improved = false;
+
+    for (const win of bad) {
+      let dna = joined();
+      // Earlier swaps in this pass may already have fixed this window, and may
+      // have moved it to the far side of the target. Re-read it rather than
+      // trusting the direction computed when the pass began.
+      let gcNow = windowGC(dna, win.start);
+      if (gcNow === null || Math.abs(gcNow - target) <= GC_TOLERANCE) continue;
+      const dir = gcNow < target ? +1 : -1;       // +1 raise GC, -1 lower GC
+
+      const first = Math.floor(win.start / 3), last = Math.min(Math.ceil(win.end / 3), codons.length);
+      // Try the positions whose swap gains the most GC per unit of CAI lost.
+      const candidates = [];
+      for (let i = first; i < last; i++) {
+        if (isLocked(i)) continue;
+        const cur = codons[i], curGC = gcCount(cur), aa = CODON_TABLE[cur];
+        for (const alt of rankedSynonyms(aa, org)) {
+          if (alt === cur) continue;
+          const delta = (gcCount(alt) - curGC) * dir;
+          if (delta <= 0) continue;
+          candidates.push({i, alt, delta, cost: w[cur] - w[alt]});
+        }
+      }
+      candidates.sort((a, b) => (b.delta / (b.cost + 0.05)) - (a.delta / (a.cost + 0.05)));
+
+      for (const c of candidates) {
+        const prev = codons[c.i];
+        const before = localGcPenalty(dna, target, c.i);
+        codons[c.i] = c.alt;
+        tracker.swap(prev, c.alt);
+        const next = joined();
+
+        // Accept only a strict improvement that stays inside the CAI budget.
+        // Applying a swap unconditionally lets the optimizer overshoot and push
+        // neighbouring windows out the other side of the band, which made a
+        // larger CAI budget produce a worse result.
+        if (localGcPenalty(next, target, c.i) < before && tracker.value() >= caiFloor) {
+          gcSwaps++; improved = true; dna = next;
+          gcNow = windowGC(dna, win.start);
+          if (gcNow !== null && Math.abs(gcNow - target) <= GC_TOLERANCE) break;
+        } else {
+          codons[c.i] = prev;
+          tracker.swap(c.alt, prev);
+        }
+      }
+    }
+    if (!improved) break;
+  }
+
+  {
+    const windowsNow = gcWindows(joined());
+    gcWindowsFixed = windowsNow.length;
+    gcWindowsLeft = windowsNow.filter(win => Math.abs(win.gc - target) > GC_TOLERANCE).length;
+    log.push({step: "GC targeting",
+              detail: gcSwaps + " synonymous swap(s) toward " + target.toFixed(0) + "% GC; " +
+                      (gcWindowsLeft
+                        ? gcWindowsLeft + " of " + gcWindowsFixed + " window(s) still outside ±" + GC_TOLERANCE +
+                          " points — the CAI floor was reached or no synonym shifts GC further. " +
+                          "Raise the CAI sacrifice or move the target closer to the host's natural GC to go further."
+                        : "all " + gcWindowsFixed + " 60-nt windows are within ±" + GC_TOLERANCE + " points.")});
+  }
+
+  /* --- step 3: forbidden motif removal ------------------------------------ */
+  const motifs = buildForbidden(opts);
+  const found = scanForbidden(joined(), motifs);
+  const resolved = [], unresolvable = [];
+
+  if (motifs.length) {
+    for (let pass = 0; pass < 25; pass++) {
+      const dna = joined();
+      const hits = scanForbidden(dna, motifs);
+      const open = hits.filter(h => !unresolvable.some(u => u.start === h.start && u.label === h.label));
+      if (!open.length) break;
+
+      const hit = open[0];
+      const first = Math.floor(hit.start / 3), last = Math.min(Math.ceil(hit.end / 3), codons.length);
+      let fixed = false;
+
+      // Prefer the swap that clears the hit at the smallest CAI cost.
+      const tries = [];
+      for (let i = first; i < last; i++) {
+        if (isLocked(i)) continue;
+        const aa = CODON_TABLE[codons[i]];
+        for (const alt of rankedSynonyms(aa, org)) {
+          if (alt === codons[i]) continue;
+          tries.push({i, alt, cost: w[codons[i]] - w[alt]});
+        }
+      }
+      tries.sort((a, b) => a.cost - b.cost);
+
+      const before = localHits(dna, motifs, hit.start, hit.end).length;
+      for (const t of tries) {
+        const prev = codons[t.i];
+        codons[t.i] = t.alt;
+        tracker.swap(prev, t.alt);
+        // Accept only if the neighbourhood got strictly cleaner — this is what
+        // guarantees the swap did not trade one motif for a freshly created one.
+        const after = localHits(joined(), motifs, hit.start, hit.end).length;
+        if (after < before && tracker.value() >= motifCaiFloor) {
+          resolved.push({...hit, replacedAt: t.i + 1, from: prev, to: t.alt});
+          fixed = true;
+          break;
+        }
+        codons[t.i] = prev;
+        tracker.swap(t.alt, prev);
+      }
+      if (!fixed) unresolvable.push(hit);
+    }
+    const leftovers = scanForbidden(joined(), motifs);
+    for (const h of leftovers) {
+      if (!unresolvable.some(u => u.start === h.start && u.label === h.label)) unresolvable.push(h);
+    }
+    log.push({step: "Forbidden motifs",
+              detail: found.length + " occurrence(s) detected, " + resolved.length + " resolved by synonymous swap" +
+                      (unresolvable.length ? ", " + unresolvable.length + " unresolvable." : ".")});
+  } else {
+    log.push({step: "Forbidden motifs", detail: "No motif constraints were enabled."});
+  }
+
+  /* --- assemble result ---------------------------------------------------- */
+  const dna = joined();
+  const caiFinal = cai(codons, org);
+
+  // Which synonym rank each chosen codon occupies, per amino acid.
+  const usageRows = {};
+  codons.forEach((c, i) => {
+    const aa = CODON_TABLE[c];
+    const ranked = rankedSynonyms(aa, org);
+    const row = (usageRows[aa] ||= {aa, total: 0, picks: {}});
+    row.total++;
+    const p = (row.picks[c] ||= {codon: c, n: 0, rank: ranked.indexOf(c) + 1,
+                                 of: ranked.length, w: WEIGHTS[org][c], freq: USAGE[org].f[c]});
+    p.n++;
+    void i;
+  });
+
+  return {
+    organism: org, residues, translatable, flagged, prependedATG, addStop,
+    codons, dna, caiInitial, caiFinal,
+    gc: gcFraction(dna) * 100, gcPos: gcByPosition(dna), windows: gcWindows(dna),
+    target, gcSwaps, gcWindowsLeft, gcWindowsFixed,
+    found, resolved, unresolvable, log, motifs
+  };
+}
+
+function gcCount(codon) {
+  let n = 0;
+  for (const c of codon) if (c === "G" || c === "C") n++;
+  return n;
+}
+
+/* ============================================================================
+   7. OUTPUT HELPERS
+   ========================================================================== */
+
+function wrapFasta(header, seq, width = 60) {
+  const lines = [">" + header];
+  for (let i = 0; i < seq.length; i += width) lines.push(seq.slice(i, i + width));
+  return lines.join("\n");
+}
+
+/** Dependency-free SVG line chart of the sliding-window GC profile. */
+function gcChart(windows, target) {
+  const W = 760, H = 190, padL = 42, padR = 12, padT = 14, padB = 28;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const lo = 20, hi = 80;
+  const x = i => padL + (windows.length < 2 ? iw / 2 : (i / (windows.length - 1)) * iw);
+  const y = v => padT + ih - ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo)) * ih;
+
+  const grid = [];
+  for (let v = lo; v <= hi; v += 10) {
+    grid.push('<line x1="' + padL + '" y1="' + y(v) + '" x2="' + (W - padR) + '" y2="' + y(v) +
+              '" stroke="#e3e6ea" stroke-width="1"/>');
+    grid.push('<text x="' + (padL - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="10" fill="#6b7280">' + v + '%</text>');
+  }
+
+  const band = '<rect x="' + padL + '" y="' + y(target + GC_TOLERANCE) + '" width="' + iw +
+               '" height="' + Math.max(0, y(target - GC_TOLERANCE) - y(target + GC_TOLERANCE)) +
+               '" fill="#2f6fed" opacity="0.07"/>';
+  const targetLine = '<line x1="' + padL + '" y1="' + y(target) + '" x2="' + (W - padR) + '" y2="' + y(target) +
+                     '" stroke="#2f6fed" stroke-width="1" stroke-dasharray="4 3"/>';
+
+  // A sequence shorter than one window yields a single point, which a <path>
+  // alone would not draw — mark it explicitly instead.
+  const trace = windows.length === 1
+    ? '<circle cx="' + x(0).toFixed(1) + '" cy="' + y(windows[0].gc).toFixed(1) +
+      '" r="4" fill="#1d2129"/>' +
+      '<text x="' + x(0).toFixed(1) + '" y="' + (y(windows[0].gc) - 11).toFixed(1) +
+      '" text-anchor="middle" font-size="10" fill="#6b7280">whole sequence: ' +
+      windows[0].gc.toFixed(1) + '%</text>'
+    : '<path d="' + windows.map((win, i) =>
+        (i ? "L" : "M") + x(i).toFixed(1) + " " + y(win.gc).toFixed(1)).join(" ") +
+      '" fill="none" stroke="#1d2129" stroke-width="1.6" stroke-linejoin="round"/>';
+  const outliers = windows.map((win, i) =>
+      Math.abs(win.gc - target) > GC_TOLERANCE
+        ? '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(win.gc).toFixed(1) + '" r="2.4" fill="#c0392b"/>' : ""
+    ).join("");
+
+  const ticks = [];
+  const n = Math.min(6, windows.length);
+  for (let k = 0; k < n; k++) {
+    const i = Math.round(k * (windows.length - 1) / Math.max(1, n - 1));
+    ticks.push('<text x="' + x(i).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#6b7280">' +
+               (windows[i].start + 1) + '</text>');
+  }
+
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="GC content sliding window profile">' +
+    grid.join("") + band + targetLine + trace +
+    outliers + ticks.join("") +
+    '<text x="' + padL + '" y="' + (H - 8) + '" font-size="10" fill="#6b7280">window start (nt)</text>' +
+    '</svg>';
+}
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============================================================================
+   8. UI
+   ========================================================================== */
+
+const $ = id => document.getElementById(id);
+let lastResults = [];
+let activeTab = 0;
+
+// Restriction site checkboxes
+$("reSites").innerHTML = RESTRICTION_SITES.map(r =>
+  '<label><input type="checkbox" class="re" value="' + r.id + '" checked> ' + r.id +
+  ' <span style="color:var(--muted);font-family:var(--mono);font-size:12px">' + r.site + '</span></label>').join("");
+
+/** The host's natural GC, rounded and clamped to what the slider can express. */
+function hostOptimum(org) {
+  const slider = $("gc");
+  return Math.min(Math.max(Math.round(NATURAL_GC[org]), Number(slider.min)), Number(slider.max));
+}
+
+/** Keep the GC readout and the hint beneath the slider in step with its value. */
+function syncGCLabel() {
+  const org = $("organism").value;
+  const value = Number($("gc").value);
+  const optimum = hostOptimum(org);
+  $("gcVal").textContent = value + "%";
+
+  const lead = USAGE[org].name + " coding sequence averages " + NATURAL_GC[org].toFixed(1) + "% GC.";
+  $("gcHint").innerHTML = esc(lead) + (value === optimum
+    ? " Windows deviating &gt;&plusmn;" + GC_TOLERANCE + " points are rebalanced."
+    : ' <button type="button" class="linkbtn" id="gcReset">Reset to host optimum (' + optimum + '%)</button>');
+
+  const reset = $("gcReset");
+  if (reset) reset.addEventListener("click", () => { $("gc").value = optimum; syncGCLabel(); });
+}
+
+/**
+ * Switching host re-proposes that host's natural GC. The user stays free to
+ * move the slider afterwards; only a host change overwrites their value.
+ */
+function applyHostDefaults() {
+  const org = $("organism").value;
+  $("gc").value = hostOptimum(org);
+  // Internal ribosome binding sites only matter in bacteria. Track the host in
+  // both directions: auto-checking for E. coli without ever clearing it again
+  // would leave a bacterial constraint silently applied to a eukaryotic run.
+  $("noSD").checked = USAGE[org].bacterial;
+  syncGCLabel();
+}
+
+$("gc").addEventListener("input", syncGCLabel);
+$("organism").addEventListener("change", applyHostDefaults);
+$("seq").addEventListener("input", updateDetection);
+$("demo").addEventListener("click", () => {
+  $("seq").value = ">insulin_A_B_demo\nMALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKT\n" +
+                   ">short_tag\nMGSSHHHHHHSSGLVPRGSHM";
+  updateDetection();
+});
+$("clear").addEventListener("click", () => {
+  $("seq").value = ""; updateDetection();
+  $("results").classList.add("hidden");
+});
+$("run").addEventListener("click", run);
+
+function updateDetection() {
+  const raw = $("seq").value;
+  const parsed = parseInput(raw);
+  const chip = $("detect"), box = $("parseErr");
+  box.classList.add("hidden");
+
+  if (parsed.format === "empty") { chip.className = "detect"; chip.textContent = "Awaiting input"; return; }
+
+  const names = {fasta: "FASTA", three: "Three-letter", single: "Single-letter"};
+  if (parsed.error) {
+    chip.className = "detect err";
+    chip.textContent = names[parsed.format] + " — " + parsed.error;
+    return;
+  }
+  const total = parsed.records.reduce((n, r) => n + r.seq.length, 0);
+  chip.className = "detect";
+  chip.textContent = "Detected: " + names[parsed.format] + " • " +
+    parsed.records.length + " sequence" + (parsed.records.length > 1 ? "s" : "") + " • " + total + " aa";
+
+  const warnings = [];
+  for (const r of parsed.records) {
+    if (r.invalid.length) warnings.push("“" + esc(r.header) + "”: unrecognised token(s) " + r.invalid.map(esc).join(", ") + " were skipped.");
+    if (r.unknown.length) {
+      const list = r.unknown.slice(0, 6).map(u => u.ch + "@" + u.pos).join(", ");
+      warnings.push("“" + esc(r.header) + "”: non-standard residue(s) at " + list +
+                    (r.unknown.length > 6 ? " and " + (r.unknown.length - 6) + " more" : "") + " — these will be flagged and omitted from the DNA.");
+    }
+  }
+  if (warnings.length) { box.classList.remove("hidden"); box.innerHTML = warnings.join("<br>"); }
+}
+
+function readOptions() {
+  return {
+    organism: $("organism").value,
+    targetGC: Number($("gc").value) / 100,
+    maxCaiDrop: Math.min(Math.max(Number($("caiDrop").value) || 0, 0), 50) / 100,
+    stopCodon: document.querySelector('input[name=stop]:checked').value,
+    appendStop: $("appendStop").checked,
+    prependATG: $("prependATG").checked,
+    noHomopolymer: $("noHomopolymer").checked,
+    noSD: $("noSD").checked || $("organism").value === "ecoli",
+    sites: [...document.querySelectorAll(".re:checked")].map(c => c.value)
+  };
+}
+
+function run() {
+  const parsed = parseInput($("seq").value);
+  const box = $("parseErr");
+  const fail = msg => { box.classList.remove("hidden"); box.innerHTML = msg; };
+
+  if (parsed.format === "empty") return fail("Enter a protein sequence first.");
+  if (parsed.error) return fail(esc(parsed.error));
+
+  const coding = r => r.seq.replace(/\*/g, "").length;
+  const tooShort = parsed.records.filter(r => coding(r) < 3);
+  if (tooShort.length === parsed.records.length) {
+    return fail("Sequences must be at least 3 amino acids long. " +
+      (parsed.records.length > 1
+        ? "Every input sequence is shorter than that."
+        : "This one is " + coding(parsed.records[0]) + " aa."));
+  }
+
+  const opts = readOptions();
+  lastResults = parsed.records
+    .filter(r => coding(r) >= 3)
+    .map(r => ({header: r.header, parsed: r, result: optimize(r.seq, opts), opts}));
+
+  // updateDetection() repopulates the box with any residue warnings; the
+  // skipped-sequence notices are appended to whatever it left there.
+  updateDetection();
+  if (tooShort.length) {
+    const notes = tooShort.map(r =>
+      "“" + esc(r.header) + "” skipped: shorter than 3 amino acids.").join("<br>");
+    const existing = box.classList.contains("hidden") ? "" : box.innerHTML;
+    fail(existing ? existing + "<br>" + notes : notes);
+  }
+
+  activeTab = 0;
+  renderResults();
+  $("results").scrollIntoView({behavior: "smooth", block: "start"});
+}
+
+function renderResults() {
+  $("results").classList.remove("hidden");
+  const tabs = $("tabs");
+  tabs.innerHTML = lastResults.length > 1
+    ? lastResults.map((r, i) =>
+        '<button data-i="' + i + '" aria-selected="' + (i === activeTab) + '">' + esc(r.header) + '</button>').join("")
+    : "";
+  tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    activeTab = Number(b.dataset.i); renderResults();
+  }));
+  $("tabBody").innerHTML = renderOne(lastResults[activeTab]);
+  wireOutputButtons();
+}
+
+function renderOne(entry) {
+  const {header, parsed, result: r, opts} = entry;
+  const fasta = wrapFasta(header + "_optimized", r.dna);
+  const org = USAGE[r.organism];
+
+  const flaggedHtml = r.flagged.length
+    ? '<div class="err-box">Non-standard residue(s) flagged and omitted from the coding sequence: ' +
+      r.flagged.map(f => '<code>' + esc(f.aa) + '</code> at position ' + f.pos +
+        (AMBIGUOUS[f.aa] ? " (" + esc(AMBIGUOUS[f.aa]) + ")" : "")).join(", ") + '.</div>'
+    : "";
+
+  const stats =
+    '<div class="stats">' +
+    stat("Protein length", r.translatable.length + " aa") +
+    stat("DNA length", r.dna.length + " bp") +
+    stat("GC content", r.gc.toFixed(1) + "%") +
+    stat("GC1 / GC2 / GC3", r.gcPos.map(v => v.toFixed(0)).join(" / ")) +
+    stat("CAI", r.caiFinal.toFixed(4)) +
+    stat("CAI sacrificed", (100 * (1 - r.caiFinal / r.caiInitial)).toFixed(1) + "%") +
+    '</div>';
+
+  const logHtml = '<table><thead><tr><th>Step</th><th>Outcome</th></tr></thead><tbody>' +
+    r.log.map(l => '<tr><td><strong>' + esc(l.step) + '</strong></td><td>' + esc(l.detail) + '</td></tr>').join("") +
+    '</tbody></table>';
+
+  // Codon choice table
+  const rows = Object.values(
+    r.codons.reduce((acc, c) => {
+      const aa = CODON_TABLE[c];
+      const ranked = rankedSynonyms(aa, r.organism);
+      const key = aa + c;
+      (acc[key] ||= {aa, codon: c, n: 0, rank: ranked.indexOf(c) + 1, of: ranked.length,
+                     w: WEIGHTS[r.organism][c], freq: org.f[c]}).n++;
+      return acc;
+    }, {})
+  ).sort((a, b) => a.aa === b.aa ? b.n - a.n : (a.aa < b.aa ? -1 : 1));
+
+  const codonTable =
+    '<div class="scroll"><table><thead><tr>' +
+    '<th>AA</th><th>Codon</th><th class="num">Used</th><th class="num">Rank</th>' +
+    '<th class="num">w(c)</th><th class="num">Freq /1000</th></tr></thead><tbody>' +
+    rows.map(x =>
+      '<tr><td>' + esc(x.aa) + ' <span style="color:var(--muted)">' + (AA_NAMES[x.aa] || "") + '</span></td>' +
+      '<td style="font-family:var(--mono)">' + x.codon + '</td>' +
+      '<td class="num">' + x.n + '</td>' +
+      '<td class="num">' + x.rank + ' / ' + x.of + (x.rank === 1 ? ' <span class="tag ok">best</span>' : '') + '</td>' +
+      '<td class="num">' + x.w.toFixed(3) + '</td>' +
+      '<td class="num">' + x.freq.toFixed(1) + '</td></tr>').join("") +
+    '</tbody></table></div>';
+
+  // Forbidden motif report
+  let motifHtml;
+  if (!r.motifs.length) {
+    motifHtml = '<p class="hint">No motif constraints were enabled.</p>';
+  } else if (!r.found.length && !r.unresolvable.length) {
+    motifHtml = '<p><span class="tag ok">clean</span> No forbidden sequence was present in the step-1 assignment, and none was introduced.</p>';
+  } else {
+    motifHtml = '<table><thead><tr><th>Motif</th><th class="num">Position</th><th>Status</th><th>Action</th></tr></thead><tbody>' +
+      r.resolved.map(h =>
+        '<tr><td>' + esc(h.label) + '</td><td class="num">' + (h.start + 1) + '–' + h.end + '</td>' +
+        '<td><span class="tag ok">resolved</span></td>' +
+        '<td style="font-family:var(--mono)">codon ' + h.replacedAt + ': ' + h.from + ' → ' + h.to + '</td></tr>').join("") +
+      r.unresolvable.map(h =>
+        '<tr><td>' + esc(h.label) + '</td><td class="num">' + (h.start + 1) + '–' + h.end + '</td>' +
+        '<td><span class="tag no">unresolvable</span></td>' +
+        '<td class="hint">No synonymous swap removes it within the CAI floor.</td></tr>').join("") +
+      '</tbody></table>';
+  }
+
+  const gcNote = r.gcWindowsLeft
+    ? '<p class="hint"><span class="tag warn">' + r.gcWindowsLeft + ' window(s) off target</span> ' +
+      'Red points mark 60-nt windows more than &plusmn;' + GC_TOLERANCE + ' points from ' + r.target.toFixed(0) + '%.</p>'
+    : '<p class="hint">All 60-nt windows lie within &plusmn;' + GC_TOLERANCE + ' points of the ' + r.target.toFixed(0) + '% target.</p>';
+
+  return (
+    flaggedHtml +
+    '<h3>Normalized input</h3>' +
+    '<div class="mono">' + esc(chunk(r.residues.join(""), 10, 6)) + '</div>' +
+    '<p class="hint">' + parsed.seq.length + ' residue(s) parsed' +
+      (r.prependedATG ? "; an initiator Met was prepended" : "") +
+      (r.addStop ? "; a " + opts.stopCodon + " stop codon was appended" : "") + '. Host: ' + esc(org.name) + '.</p>' +
+
+    '<h3>Optimized DNA (FASTA)</h3>' +
+    '<div class="mono" id="fastaOut">' + esc(fasta) + '</div>' +
+    '<div class="row" style="margin-top:10px">' +
+      '<button class="ghost" id="copyBtn">Copy to clipboard</button>' +
+      '<button class="ghost" id="dlBtn">Download .fasta</button>' +
+      (lastResults.length > 1 ? '<button class="ghost" id="dlAllBtn">Download all (' + lastResults.length + ')</button>' : '') +
+    '</div>' +
+
+    '<h3>Statistics</h3>' + stats +
+    '<h3>GC content, 60-nt sliding window</h3>' + gcChart(r.windows, r.target) + gcNote +
+    '<h3>Pipeline log</h3>' + logHtml +
+    '<h3>Forbidden sequences</h3>' + motifHtml +
+    '<h3>Codon choices</h3>' + codonTable
+  );
+}
+
+function stat(k, v) {
+  return '<div class="stat"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div></div>';
+}
+
+/** Group a string into blocks of `size`, `perLine` blocks per line. */
+function chunk(s, size, perLine) {
+  const blocks = [];
+  for (let i = 0; i < s.length; i += size) blocks.push(s.slice(i, i + size));
+  const lines = [];
+  for (let i = 0; i < blocks.length; i += perLine) lines.push(blocks.slice(i, i + perLine).join(" "));
+  return lines.join("\n");
+}
+
+function wireOutputButtons() {
+  const entry = lastResults[activeTab];
+  if (!entry) return;
+  const fasta = wrapFasta(entry.header + "_optimized", entry.result.dna);
+
+  const copy = $("copyBtn");
+  if (copy) copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(fasta);
+      toast("Copied to clipboard");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = fasta; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+      toast("Copied to clipboard");
+    }
+  });
+
+  const dl = $("dlBtn");
+  if (dl) dl.addEventListener("click", () => download(entry.header + "_optimized.fasta", fasta));
+
+  const all = $("dlAllBtn");
+  if (all) all.addEventListener("click", () =>
+    download("codon_optimized.fasta",
+      lastResults.map(e => wrapFasta(e.header + "_optimized", e.result.dna)).join("\n")));
+}
+
+function download(name, text) {
+  const blob = new Blob([text + "\n"], {type: "text/plain"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name.replace(/[^A-Za-z0-9._-]/g, "_");
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  toast("Downloaded " + a.download);
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+/* ----------------------------------------------------------------------------
+   Future extensions are meant to slot in here:
+     - 5' mRNA secondary structure minimization: add a step 4 in optimize()
+       that rescans the first ~45 nt and prefers codons lowering folding energy
+       (ViennaRNA or a JS MFE port would supply the energy function).
+     - Codon harmonization: swap the step-1 selector for one that matches each
+       position's relative adaptiveness in a *source* organism instead of
+       maximizing it in the host.
+     - More organisms: add an entry to USAGE; WEIGHTS and the dropdown options
+       are the only other places that need touching.
+   -------------------------------------------------------------------------- */
+
+applyHostDefaults();
+updateDetection();
+
+// Expose the core functions for console use / headless testing.
+window.CodonOptimizer = {CODON_TABLE, USAGE, SYNONYMS, WEIGHTS, NATURAL_GC, hostOptimum,
+                         parseInput, detectFormat,
+                         optimize, cai, gcWindows, gcFraction, wrapFasta, scanForbidden, buildForbidden};
+</script>
+</body>
+</html>

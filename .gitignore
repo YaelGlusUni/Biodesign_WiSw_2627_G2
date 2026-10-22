@@ -1,0 +1,17 @@
+# Downloaded RefSeq / CCDS sequence sets.
+# Large, and regenerable — see validation/README.md for the download commands.
+refseq/
+*.fna
+*.fna.gz
+
+# Validation scratch output
+regen*.out
+
+# Backups and editor noise
+*.bak
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
