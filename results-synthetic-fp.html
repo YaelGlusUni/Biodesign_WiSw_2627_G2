@@ -7,7 +7,7 @@
 <title>Synthetic FP results — Biodesign WiSe 2026/27, Group 2</title>
 <meta name="description" content="Imaging, growth curve and flow cytometry results for the four Synthetic FP constructs, with interpretation.">
 <link rel="icon" href="assets/yeast-pair.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=5">
+<link rel="stylesheet" href="assets/site.css?v=6">
 </head>
 <body>
 
@@ -165,7 +165,7 @@
       </p>
 
       <h4 style="margin-top:28px">Brightness, per construct and per group</h4>
-      <figure style="margin:0 0 10px">
+      <figure class="figure-wide" style="margin:0 0 10px">
         <img src="figures/fig_plate_bars_fold.png" alt="Four panels — SynGFP, TEFGFP, SynRFP, TEFRFP — each showing median fold change against the mix reference for groups 1 to 4, with the two replicate wells as dots." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
         <figcaption class="small muted" style="margin-top:8px">
           Median fold change against the GFP×RFP mix per well. Bar = mean of the two wells, dot = one
@@ -193,7 +193,7 @@
       </p>
 
       <h4 style="margin-top:32px">Nuclear localisation, per construct and per group</h4>
-      <figure style="margin:0 0 10px">
+      <figure class="figure-wide" style="margin:0 0 10px">
         <img src="figures/fig_plate_bars_nuc.png" alt="Four panels showing the mean per-cell nuclear to total signal ratio for each construct across groups 1 to 4." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
         <figcaption class="small muted" style="margin-top:8px">
           Mean per-cell nuclear/total signal ratio per well, glowing cells only. Bar = mean of the two
@@ -222,12 +222,15 @@
         The bars above are well medians. These are the single-cell distributions behind Group 2's numbers,
         where the shape of a population says more than its median does.
       </p>
-      <figure style="margin:0 0 10px">
+      <figure class="figure-wide" style="margin:0 0 10px">
         <img src="figures/fig_fold_change_G2.png" alt="Two panels side by side. Left, Group 2 green channel: per-cell signal for both SynGFP wells, both TEFGFP wells and the ENO2 and SEM1 controls. Right, the same for the red channel with SynRFP, TEFRFP and their controls." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
         <figcaption class="small muted" style="margin-top:8px">
-          Group 2, both channels. Each dot is one cell. The shaded band is the 99th percentile of
-          untransformed BY4741 — cells inside it are indistinguishable from background. The green and red
-          references differ, so the two panels cannot be compared with each other.
+          Group 2, both channels. Each dot is one cell: net mean intensity, background- and
+          autofluorescence-subtracted, divided by the mix reference; cells at or below 0.001 are drawn at
+          0.001. Box = median and interquartile range. QC-passing cells only, and BFP-positive for the Syn
+          and TEF constructs. The shaded band is the 99th percentile of untransformed BY4741 — cells
+          inside it are indistinguishable from background. The green and red references differ, so the two
+          panels cannot be compared with each other.
         </figcaption>
       </figure>
       <p>
@@ -243,7 +246,7 @@
         0.20×, with every cell expressing. Agreement across two independent transformants makes this our
         most trustworthy construct. Both TEF-RFP wells sit in or just above the autofluorescence band.
       </p>
-      <figure style="margin:18px 0 10px">
+      <figure class="figure-wide" style="margin:18px 0 10px">
         <img src="figures/fig_nuclear_ratio_G2.png" alt="Per-cell nuclear to total signal ratio for Group 2 in both channels, with the ENO2 and SEM1 fusion controls." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
         <figcaption class="small muted" style="margin-top:8px">
           Group 2 nuclear localisation. Each dot is one glowing cell: signal in the nucleus region divided

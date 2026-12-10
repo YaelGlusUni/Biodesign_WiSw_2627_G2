@@ -10,7 +10,7 @@ Writes ../figures/fig_fold_change_G2.png
 """
 
 import os
-from PIL import Image
+from PIL import Image, ImageChops
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "results_plate")
@@ -18,9 +18,27 @@ OUT = os.path.join(HERE, "..", "figures", "fig_fold_change_G2.png")
 
 GAP = 24           # px between the panels
 BG = (255, 255, 255)
+FOOTNOTE_PX = 62   # the per-panel footnote, identical in both; the page caption says the same
+MARGIN = 10        # white border kept after trimming
 
-left = Image.open(os.path.join(SRC, "fig_fold_change_GFP_G2.png")).convert("RGB")
-right = Image.open(os.path.join(SRC, "fig_fold_change_RFP_G2.png")).convert("RGB")
+def prepare(name):
+    """Drop the repeated footnote, then trim the surrounding white margin.
+
+    Both panels carry the same footnote and a wide white border. Removing them
+    lets the plotting area fill more of the image, so the axis labels stay
+    legible when the figure is scaled down on the page."""
+    img = Image.open(os.path.join(SRC, name)).convert("RGB")
+    img = img.crop((0, 0, img.width, img.height - FOOTNOTE_PX))
+    bbox = ImageChops.difference(img, Image.new("RGB", img.size, BG)).getbbox()
+    if bbox:
+        x0, y0, x1, y1 = bbox
+        img = img.crop((max(0, x0 - MARGIN), max(0, y0 - MARGIN),
+                        min(img.width, x1 + MARGIN), min(img.height, y1 + MARGIN)))
+    return img
+
+
+left = prepare("fig_fold_change_GFP_G2.png")
+right = prepare("fig_fold_change_RFP_G2.png")
 
 height = max(left.height, right.height)
 

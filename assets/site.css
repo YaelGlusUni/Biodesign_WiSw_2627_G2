@@ -439,3 +439,13 @@ tbody tr:last-child td { border-bottom: 0; }
   font-size: 0.72em; font-weight: 700;
   vertical-align: 0.12em;
 }
+
+/* ── wide figures ──────────────────────────
+   A two-panel figure shown at the text column's width renders each panel at
+   under half its native size, which makes the axis labels too small to read.
+   These break out of the column instead. */
+figure.figure-wide {
+  width: min(1480px, 94vw);
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
