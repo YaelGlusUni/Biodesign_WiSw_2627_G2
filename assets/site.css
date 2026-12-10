@@ -102,6 +102,33 @@ body {
   font-weight: 640;
 }
 
+/* ── nav dropdown ─────────────────────────── */
+.nav-group { position: relative; }
+.nav-menu {
+  position: absolute; top: calc(100% + 6px); right: 0;
+  min-width: 200px; padding: 6px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(27, 35, 40, 0.11);
+  display: none; z-index: 60;
+}
+.nav-group:hover .nav-menu,
+.nav-group:focus-within .nav-menu { display: block; }
+.nav-menu a {
+  display: block; white-space: nowrap;
+  padding: 9px 14px; border-radius: 10px;
+  font-size: 0.92rem; font-weight: 540;
+}
+.nav-menu a:hover { background: var(--claude-soft); color: var(--claude-deep); }
+.nav-menu a[aria-current="page"] { background: var(--claude-soft); font-weight: 650; }
+@media (max-width: 760px) {
+  .nav-group { position: static; }
+  .nav-menu { position: static; display: block; box-shadow: none; border: 0;
+              padding: 0 0 0 10px; min-width: 0; }
+  .nav-menu a { padding: 6px 12px; font-size: 0.86rem; color: var(--muted); }
+}
+
 /* ── layout ────────────────────────────────── */
 main { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 72px; }
 

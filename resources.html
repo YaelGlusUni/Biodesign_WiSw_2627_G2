@@ -26,7 +26,13 @@
       <a href="index.html">Home</a>
       <a href="constructs.html">Construct designs</a>
       <a href="apps.html">Apps &amp; websites</a>
-      <a href="results.html">Results</a>
+      <div class="nav-group">
+        <a href="results.html" class="nav-parent" aria-haspopup="true">Results <span aria-hidden="true">▾</span></a>
+        <div class="nav-menu">
+          <a href="results-synthetic-fp.html">Synthetic FP</a>
+          <a href="results-100-promoters.html">100 promoter family</a>
+        </div>
+      </div>
       <a href="resources.html" aria-current="page">Resources</a>
     </nav>
   </div>
@@ -113,7 +119,7 @@
         distribution shape and cell-to-cell variability.
       </p>
       <p class="small muted">
-        Will produce: <a href="results.html#flow">flow cytometry results</a> for the four reporter
+        Will produce: <a href="results-synthetic-fp.html#flow">flow cytometry results</a> for the four reporter
         constructs.
       </p>
       <p><a class="btn" href="apps.html#flow-cytometry">What it will do</a></p>
@@ -147,7 +153,7 @@
         </table>
       </div>
       <p class="small muted" style="margin-top:12px">
-        Produced: <a href="results.html#imaging">all imaging results</a> and the
+        Produced: <a href="results-synthetic-fp.html#imaging">all imaging results</a> and the
         <a href="data/imaging_report.html">full report</a>.
       </p>
       <p><a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/main/imaging-pipeline">Source</a></p>
@@ -178,7 +184,7 @@
         quietly reported. Replicates are averaged after fitting, not before.
       </p>
       <p class="small muted">
-        Produced: <a href="results.html#growth">the growth curve results</a> and the
+        Produced: <a href="results-synthetic-fp.html#growth">the growth curve results</a> and the
         <a href="growth-curve/Growth_rate_presentation.pdf">growth-rate presentation</a>.
       </p>
       <p>
@@ -266,7 +272,7 @@
             <tr>
               <td>Failure hypotheses</td>
               <td>Ranked mechanistic hypotheses for why the constructs underperformed</td>
-              <td><a href="results.html#interpretation">Interpretation</a></td>
+              <td><a href="results-synthetic-fp.html#interpretation">Interpretation</a></td>
             </tr>
           </tbody>
         </table>
@@ -291,42 +297,42 @@
           <tr>
             <td><a href="growth-curve/Growth_rate_presentation.pdf">Growth_rate_presentation.pdf</a></td>
             <td>Nine slides on the 8 December 2026 OD600 time course: plate layout with every fitted well, the method step by step, growth curves, doubling times per strain, and limitations</td>
-            <td><a href="results.html#growth">Growth curves</a></td>
+            <td><a href="results-synthetic-fp.html#growth">Growth curves</a></td>
           </tr>
           <tr>
             <td><a href="data/imaging_report.html">imaging_report.html</a></td>
             <td>The pipeline's full automatic report: rationale per step, QC, all figures, per-sample histograms, segmentation examples</td>
-            <td><a href="results.html#imaging">Imaging</a></td>
+            <td><a href="results-synthetic-fp.html#imaging">Imaging</a></td>
           </tr>
           <tr>
             <td><a href="data/per_strain_summary.csv">per_strain_summary.csv</a></td>
             <td>One row per strain: cells analysed, expressing fraction, pooled medians and IQRs, nuclear measurements, replicate spread</td>
-            <td><a href="results.html#imaging">Summary table</a></td>
+            <td><a href="results-synthetic-fp.html#imaging">Summary table</a></td>
           </tr>
           <tr>
             <td><a href="data/per_well_summary.csv">per_well_summary.csv</a></td>
             <td>One row per well — where the SynGFP replicate disagreement is visible</td>
-            <td><a href="results.html#imaging">Imaging</a></td>
+            <td><a href="results-synthetic-fp.html#imaging">Imaging</a></td>
           </tr>
           <tr>
             <td><a href="figures/fig_doubling_times.png">fig_doubling_times.png</a></td>
             <td>Exponential-phase doubling time per strain, with the wild-type wells shown individually</td>
-            <td><a href="results.html#growth">Growth curves</a></td>
+            <td><a href="results-synthetic-fp.html#growth">Growth curves</a></td>
           </tr>
           <tr>
             <td><a href="figures/fig_fold_change_GFP.png">fig_fold_change_GFP.png</a></td>
             <td>Per-cell green signal against the mix reference, all strains</td>
-            <td><a href="results.html#imaging">Green channel</a></td>
+            <td><a href="results-synthetic-fp.html#imaging">Green channel</a></td>
           </tr>
           <tr>
             <td><a href="figures/fig_fold_change_RFP.png">fig_fold_change_RFP.png</a></td>
             <td>Per-cell red signal against the mix reference, all strains</td>
-            <td><a href="results.html#imaging">Red channel</a></td>
+            <td><a href="results-synthetic-fp.html#imaging">Red channel</a></td>
           </tr>
           <tr>
             <td><a href="figures/fig_nuclear_pct.png">fig_nuclear_pct.png</a></td>
             <td>Nuclear percentage per cell, both channels, against the cytoplasmic ENO2 controls</td>
-            <td><a href="results.html#imaging">Nuclear localisation</a></td>
+            <td><a href="results-synthetic-fp.html#imaging">Nuclear localisation</a></td>
           </tr>
           <tr>
             <td><a href="figures/fig_histograms_GFP.png">fig_histograms_GFP.png</a></td>

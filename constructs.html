@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#d97757">
 <title>Construct designs — Biodesign WiSe 2026/27, Group 2</title>
-<meta name="description" content="The four reporter constructs and the FACS construct family: cassette architecture, promoter design and the evidence behind each element.">
+<meta name="description" content="The four Synthetic FP constructs and the 100 promoter family: cassette architecture, promoter design and the evidence behind each element.">
 <link rel="icon" href="assets/yeast-pair.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -26,7 +26,13 @@
       <a href="index.html">Home</a>
       <a href="constructs.html" aria-current="page">Construct designs</a>
       <a href="apps.html">Apps &amp; websites</a>
-      <a href="results.html">Results</a>
+      <div class="nav-group">
+        <a href="results.html" class="nav-parent" aria-haspopup="true">Results <span aria-hidden="true">▾</span></a>
+        <div class="nav-menu">
+          <a href="results-synthetic-fp.html">Synthetic FP</a>
+          <a href="results-100-promoters.html">100 promoter family</a>
+        </div>
+      </div>
       <a href="resources.html">Resources</a>
     </nav>
   </div>
@@ -41,7 +47,7 @@
     </span>
     <h1>What we built, and why</h1>
     <p class="lead">
-      Two construct families. A set of four reporter constructs for microscopy, growth and flow
+      Two construct families. A set of four Synthetic FP constructs for microscopy, growth and flow
       cytometry, and a separate family designed for FACS. Every element below is given with the
       evidence behind it — including the places where the evidence is mixed, or where we chose
       something the literature does not settle.
@@ -53,7 +59,7 @@
     <ol>
       <li><a href="#families">The two construct families</a></li>
       <li>
-        <a href="#matrix">The reporter construct family</a>
+        <a href="#matrix">The Synthetic FP family</a>
         <ol class="sub">
           <li><a href="#cassette">Shared cassette architecture</a></li>
           <li><a href="#elements">The elements, one by one</a></li>
@@ -63,7 +69,7 @@
           <li><a href="#unverified">What has not been verified</a></li>
         </ol>
       </li>
-      <li><a href="#facs">FACS construct family</a></li>
+      <li><a href="#facs">100 promoter family</a></li>
       <li><a href="#references">References</a></li>
     </ol>
   </section>
@@ -83,14 +89,14 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Reporter set</strong><br><span class="small muted">4 constructs</span></td>
+            <td><strong>Synthetic FP</strong><br><span class="small muted">4 constructs</span></td>
             <td>Two yeast codon-optimised fluorescent proteins, each under a synthetic promoter and under the native TEF1 promoter as a control.</td>
-            <td><a href="results.html#imaging">Fluorescence microscopy</a>, <a href="results.html#growth">growth curves</a>, <a href="results.html#flow">flow cytometry</a></td>
+            <td><a href="results-synthetic-fp.html#imaging">Fluorescence microscopy</a>, <a href="results-synthetic-fp.html#growth">growth curves</a>, <a href="results-synthetic-fp.html#flow">flow cytometry</a></td>
           </tr>
           <tr>
-            <td><strong>FACS family</strong><br><span class="small muted">separate design</span></td>
+            <td><strong>100 promoter family</strong><br><span class="small muted">separate design</span></td>
             <td>A distinct construct design for cell sorting. <span class="pill wip">In progress</span></td>
-            <td><a href="results.html#facs">FACS</a> only</td>
+            <td><a href="results-100-promoters.html#facs">FACS</a> only</td>
           </tr>
         </tbody>
       </table>
@@ -99,8 +105,8 @@
 
   <!-- ─────────── matrix ─────────── -->
   <section id="matrix">
-    <h2>The reporter construct family</h2>
-    <p class="lead" style="font-size:1.05rem">Four constructs, one shared cassette. Everything from here to the FACS family describes this design at a different level of detail.</p>
+    <h2>The Synthetic FP family</h2>
+    <p class="lead" style="font-size:1.05rem">Four constructs, one shared cassette. Everything from here to the 100 promoter family describes this design at a different level of detail.</p>
     <p>
       Two reporters crossed with two promoters. The synthetic promoters differ between green and red —
       they were designed in separate rounds, and the second round repaired defects found in the first.
@@ -735,11 +741,11 @@
 
   <!-- ─────────── FACS ─────────── -->
   <section id="facs">
-    <h2>FACS construct family <span class="pill wip">In progress</span></h2>
+    <h2>100 promoter family <span class="pill wip">In progress</span></h2>
     <p>
       A separate construct family was designed for fluorescence-activated cell sorting. It is not part of
-      the four-construct reporter set above and was not used for the microscopy, growth or flow cytometry
-      measurements — those used the reporter constructs only.
+      the four-construct Synthetic FP family above and was not used for the microscopy, growth or flow cytometry
+      measurements — those used the Synthetic FP constructs only.
     </p>
     <p class="muted">
       The design and its rationale will be published here once the constructs are finalised.

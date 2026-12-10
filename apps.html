@@ -26,7 +26,13 @@
       <a href="index.html">Home</a>
       <a href="constructs.html">Construct designs</a>
       <a href="apps.html" aria-current="page">Apps &amp; websites</a>
-      <a href="results.html">Results</a>
+      <div class="nav-group">
+        <a href="results.html" class="nav-parent" aria-haspopup="true">Results <span aria-hidden="true">▾</span></a>
+        <div class="nav-menu">
+          <a href="results-synthetic-fp.html">Synthetic FP</a>
+          <a href="results-100-promoters.html">100 promoter family</a>
+        </div>
+      </div>
       <a href="resources.html">Resources</a>
     </nav>
   </div>
@@ -161,7 +167,7 @@
   <section id="flow-cytometry">
     <h2>Flow cytometry data analysis</h2>
     <p class="lead" style="font-size:1.03rem">
-      Analysis of flow cytometry measurements on the four reporter constructs — in development.
+      Analysis of flow cytometry measurements on the four Synthetic FP constructs — in development.
     </p>
     <p>
       <strong>What it is for.</strong> Flow cytometry gives a fluorescence value for every cell, tens of
@@ -179,7 +185,7 @@
     <div class="note">
       <p class="small">
         <strong>Separate from FACS.</strong> Flow cytometry here means analytical measurement of the four
-        <a href="constructs.html#matrix">reporter constructs</a>. FACS — sorting — uses a
+        <a href="constructs.html#matrix">Synthetic FP constructs</a>. FACS — sorting — uses a
         <a href="constructs.html#facs">different construct family</a> and is planned separately.
       </p>
     </div>
@@ -207,7 +213,7 @@
         </p>
         <p>
           Validated against simulated growth curves with known doubling times, recovered within about
-          2% on average. Used for the <a href="results.html#growth">doubling time measurements</a>, where
+          2% on average. Used for the <a href="results-synthetic-fp.html#growth">doubling time measurements</a>, where
           it fitted 23 wells with no well flagged.
         </p>
         <span class="card-foot">

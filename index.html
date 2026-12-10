@@ -27,7 +27,13 @@
       <a href="index.html" aria-current="page">Home</a>
       <a href="constructs.html">Construct designs</a>
       <a href="apps.html">Apps &amp; websites</a>
-      <a href="results.html">Results</a>
+      <div class="nav-group">
+        <a href="results.html" class="nav-parent" aria-haspopup="true">Results <span aria-hidden="true">▾</span></a>
+        <div class="nav-menu">
+          <a href="results-synthetic-fp.html">Synthetic FP</a>
+          <a href="results-100-promoters.html">100 promoter family</a>
+        </div>
+      </div>
       <a href="resources.html">Resources</a>
     </nav>
   </div>
@@ -53,8 +59,8 @@
   <section>
     <h2>What the project is about</h2>
     <p>
-      We designed fluorescent reporter constructs for <em>Saccharomyces cerevisiae</em> to ask how much
-      of a reporter's output is set by the promoter driving it. Two yeast codon-optimised fluorescent
+      Our first construct family — <strong>Synthetic FP</strong> — asks how much of a fluorescent
+      reporter's output is set by the promoter driving it, in <em>Saccharomyces cerevisiae</em>. Two yeast codon-optimised fluorescent
       proteins — <span class="tag-gfp">ymNeonGreen</span> and <span class="tag-rfp">ymScarlet-I3</span> —
       were each placed under a synthetic promoter designed from scratch, and under the native
       <strong>TEF1</strong> promoter as a control. That gives four constructs sharing the same cassette
@@ -62,8 +68,10 @@
       than to anything else.
     </p>
     <p>
-      A second, separate construct family was designed for FACS and is documented alongside the reporter set.
-      Measurements on the reporter constructs are by fluorescence microscopy, growth curves and flow cytometry.
+      A second family — the <strong>100 promoter family</strong> — is designed for sorting, and will be
+      screened by FACS to rank promoters by the expression they drive. The Synthetic FP constructs are
+      measured by fluorescence microscopy, growth curves and flow cytometry; the two families are
+      documented and reported separately, because their results do not transfer to each other.
       Alongside the wet-lab work we built analysis software, which is published here for anyone to use.
     </p>
     <div class="note">
@@ -84,7 +92,7 @@
         <span class="card-num">01</span>
         <h3>Construct designs</h3>
         <p>
-          The four reporter constructs and the separate FACS family: cassette architecture,
+          The four Synthetic FP constructs and the separate 100 promoter family: cassette architecture,
           promoter design, the reasoning behind each element and what the literature does and
           does not support.
         </p>
@@ -105,8 +113,8 @@
         <span class="card-num">03</span>
         <h3>Results</h3>
         <p>
-          What the measurements showed: imaging, growth curves and flow cytometry on the
-          reporter constructs, FACS to follow, and what we make of them together.
+          Split by family: imaging, growth curves and flow cytometry on the four Synthetic FP
+          constructs, and the FACS screen of the 100 promoter family.
         </p>
         <span class="card-foot go">See the results →</span>
       </a>
@@ -141,33 +149,33 @@
         </thead>
         <tbody>
           <tr>
-            <td>Reporter construct design</td>
-            <td>Reporter set (4)</td>
+            <td>Synthetic FP construct design</td>
+            <td>Synthetic FP (4)</td>
             <td><span class="pill done">Complete</span></td>
           </tr>
           <tr>
             <td>Fluorescence microscopy</td>
-            <td>Reporter set (4)</td>
+            <td>Synthetic FP (4)</td>
             <td><span class="pill done">Complete</span></td>
           </tr>
           <tr>
             <td>Growth curves</td>
-            <td>Reporter set (4)</td>
+            <td>Synthetic FP (4)</td>
             <td><span class="pill wip">First plate measured</span></td>
           </tr>
           <tr>
             <td>Flow cytometry</td>
-            <td>Reporter set (4)</td>
+            <td>Synthetic FP (4)</td>
             <td><span class="pill wip">In progress</span></td>
           </tr>
           <tr>
-            <td>FACS construct design</td>
-            <td>FACS family</td>
+            <td>100 promoter construct design</td>
+            <td>100 promoter family</td>
             <td><span class="pill wip">In progress</span></td>
           </tr>
           <tr>
             <td>FACS measurements</td>
-            <td>FACS family</td>
+            <td>100 promoter family</td>
             <td><span class="pill planned">Planned</span></td>
           </tr>
           <tr>
