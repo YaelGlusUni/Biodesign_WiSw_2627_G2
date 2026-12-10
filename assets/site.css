@@ -128,10 +128,12 @@ body {
 }
 .nav-menu a:hover { background: var(--claude-soft); color: var(--claude-deep); }
 .nav-menu a[aria-current="page"] { background: var(--claude-soft); font-weight: 650; }
-/* On a narrow screen the menu still opens on tap-and-hold or focus; a plain tap
-   on "Results" goes to the landing page, which offers both families as cards. */
+/* Left-aligned at every width. On a narrow screen it is kept inside the window
+   rather than flipped, so it always hangs from the same edge of "Results".
+   A plain tap on "Results" goes to the landing page, which offers both
+   families as cards. */
 @media (max-width: 760px) {
-  .nav-menu { left: auto; right: 0; }
+  .nav-menu { min-width: 0; width: max-content; max-width: calc(100vw - 28px); }
 }
 
 /* ── layout ────────────────────────────────── */
