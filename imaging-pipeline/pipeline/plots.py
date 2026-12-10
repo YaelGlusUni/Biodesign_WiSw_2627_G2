@@ -5,7 +5,7 @@ import numpy as np
 
 from . import config as C
 
-GREEN, MAGENTA, GREY = "#008a17", "#e24d8b", "#b5b5b5"
+GREEN, MAGENTA, GREY = C.RDYLGN["GFP"], C.RDYLGN["mCh"], "#b5b5b5"   # RdYlGn green / red
 INK, INK2, GRID = "#191919", "#666666", "#e5e5e5"
 ORDER = {"GFP": ["SynGFP 1", "SynGFP 2", "TEFGFP rep1", "TEFGFP rep2", "ENO2-mNG", "SEM1-mNG"],
          "mCh": ["SynRFP 1", "SynRFP 2", "TEFRFP rep1", "TEFRFP rep2", "ENO2-mSc", "SEM1-mSc"]}

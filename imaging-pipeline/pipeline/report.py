@@ -14,7 +14,7 @@ from . import config as C
 
 CSS = """
 :root{--ink:#1d2430;--ink2:#5b6472;--line:#e4e7ec;--bg:#f3f5f8;--card:#ffffff;--soft:#f7f8fa;
---accent:#2a6fdb;--accent-soft:#eaf1fd;--gfp:#008a17;--gfp-soft:#e3f4e6;--rfp:#c2306e;--rfp-soft:#fbe7ef;
+--accent:#2a6fdb;--accent-soft:#eaf1fd;--gfp:#1a7a40;--gfp-soft:#e4f3d8;--rfp:#b8261d;--rfp-soft:#fde6dc;
 --warn:#a15c00;--warn-soft:#fff4e0;--bad:#b3261e;--bad-soft:#fdecea}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -402,14 +402,14 @@ def make_report(wells, cells, well_sum, strain_sum, fields, ref_fov, refs, af, f
         "Hollow dots (few glowing cells) are not reliable here.",
         title="Nuclear bars")
     plate_hist_help = howto(
-        "One outline per <b>group</b> (colour), replicate wells pooled, for the same construct.",
+        "One outline per <b>group</b> (shade of green or red, darkest = G1), replicate wells pooled, for the same construct.",
         "<b>Top, brightness</b> on a log scale: each step to the right is 10× brighter. The <b>grey area</b> is yeast "
         "without FP. An outline sitting on the grey area means the cells do not glow.",
         "<b>Bottom, nucleus</b>: the per-cell nuclear / total ratio; further right = more of the glow in the nucleus.",
         "Two peaks in one outline usually means the two replicate wells differ (for example one failed).")
     controls_help = howto(
         "Each group also carries its own fusion-protein controls (one well each). Each <b>dot</b> is the middle cell, "
-        "the <b>line</b> covers the middle half of the cells; colour = group.",
+        "the <b>line</b> covers the middle half of the cells; shade = group (darkest = G1).",
         "Log scale: each grid line is 10× the one below. Grey band = no-FP level; dashed = the mix.")
     hist_help = howto(
         "Each <b>row is one sample</b> of this group. Every bar counts how many cells have that value: a tall, narrow "

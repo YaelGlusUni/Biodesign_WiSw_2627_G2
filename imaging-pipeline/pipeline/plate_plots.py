@@ -40,7 +40,7 @@ def summary_bars(cells, well_sum, metric):
                 vals = w[col].values
                 ok = np.isfinite(vals)
                 if ok.any():
-                    ax.bar(i, np.nanmean(vals), width=0.62, color=C.GROUP_COLOURS[g], alpha=0.85, lw=0)
+                    ax.bar(i, np.nanmean(vals), width=0.62, color=C.GROUP_SHADES[ch][g], alpha=0.9, lw=0)
                     ymax = max(ymax, np.nanmax(vals))
                 for (_, row), v in zip(w.iterrows(), vals):
                     if not np.isfinite(v):
@@ -91,8 +91,8 @@ def controls_figure(cells, well_sum):
         for i, (_, r) in enumerate(sub.iterrows()):
             med = max(r.median_pct_of_ref / 100, FOLD_FLOOR)
             lo, hi = max(r.iqr_low_pct_of_ref / 100, FOLD_FLOOR), max(r.iqr_high_pct_of_ref / 100, FOLD_FLOOR)
-            ax.vlines(i, lo, hi, color=C.GROUP_COLOURS[int(r.group)], lw=3, alpha=0.6)
-            ax.scatter(i, med, s=60, color=C.GROUP_COLOURS[int(r.group)], zorder=3, edgecolor=INK, lw=0.6)
+            ax.vlines(i, lo, hi, color=C.GROUP_SHADES[ch][int(r.group)], lw=3, alpha=0.6)
+            ax.scatter(i, med, s=60, color=C.GROUP_SHADES[ch][int(r.group)], zorder=3, edgecolor=INK, lw=0.6)
         nofp = _no_fp_level(cells, ch)
         ax.axhspan(FOLD_FLOOR, max(nofp, FOLD_FLOOR), color=GREY, alpha=0.35, lw=0)
         ax.axhline(1, color=INK2, ls="--", lw=1)
@@ -106,9 +106,10 @@ def controls_figure(cells, well_sum):
         _style(ax)
     from matplotlib.lines import Line2D
     gs = sorted(int(g) for g in ctrl.group.unique())
-    axs[1].legend([Line2D([], [], marker="o", ls="", color=C.GROUP_COLOURS[g]) for g in gs], [f"G{g}" for g in gs],
-                  frameon=False, fontsize=8, loc="upper right")
-    fig.text(0.01, 0.01, "Dot = median cell, line = middle half of the cells. Colour = group. Grey band = no-FP "
+    for ax, ch in zip(axs, ("GFP", "mCh")):
+        ax.legend([Line2D([], [], marker="o", ls="", color=C.GROUP_SHADES[ch][g], markeredgecolor=INK) for g in gs],
+                  [f"G{g}" for g in gs], frameon=False, fontsize=8, loc="upper right")
+    fig.text(0.01, 0.01, "Dot = median cell, line = middle half of the cells. Shade = group (darkest = G1). Grey band = no-FP "
              "level (BY4741). Dashed = mix reference.", fontsize=7.5, color=INK2)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     f = C.OUT_DIR / "fig_plate_controls.png"
@@ -139,13 +140,13 @@ def plate_histograms(cells, ch):
             if not len(s):
                 continue
             v = np.log10(s[f"{ch}_fold_of_ref"].clip(lower=FOLD_FLOOR))
-            cnt, _, _ = ax.hist(v, bins=lbins, density=True, histtype="step", lw=1.8, color=C.GROUP_COLOURS[g],
+            cnt, _, _ = ax.hist(v, bins=lbins, density=True, histtype="step", lw=2.0, color=C.GROUP_SHADES[ch][g],
                                 label=f"G{g} (n={len(s)})")
             top = max(top, cnt[1:].max())            # first bin = cells at/below the floor (no signal)
             e = s.loc[s[f"{ch}_expressing"], f"{ch}_nuc_ratio"].dropna()
             if len(e) >= 20:
                 ax2.hist(e.clip(0, NUC_RMAX), bins=nbins, density=True, histtype="step", lw=1.8,
-                         color=C.GROUP_COLOURS[g], label=f"G{g} (n={len(e)})")
+                         color=C.GROUP_SHADES[ch][g], label=f"G{g} (n={len(e)})")
         if top > 0:
             ax.set_ylim(0, top * 1.25)
         ax.set_xticks(range(-3, 3), ["≤0.001", "0.01", "0.1", "1", "10", "100"])

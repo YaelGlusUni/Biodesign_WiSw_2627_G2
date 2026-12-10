@@ -44,7 +44,10 @@ CYTO_CONTROL = {"GFP": "ENO2-mNG", "mCh": "ENO2-mSc"}
 
 # construct order inside a group, and the plate groups
 CONSTRUCTS = {"GFP": ["SynGFP", "TEFGFP"], "mCh": ["SynRFP", "TEFRFP"]}
-GROUP_COLOURS = {1: "#0072B2", 2: "#E69F00", 3: "#009E73", 4: "#CC79A7"}   # Okabe-Ito, colour-blind safe
+# RdYlGn palette: greens for GFP, reds for RFP (mCherry channel); one shade per group, darkest = group 1
+RDYLGN = {"GFP": "#1a9850", "mCh": "#d73027"}                     # main colour of each channel
+GROUP_SHADES = {"GFP": {1: "#006837", 2: "#1a9850", 3: "#66bd63", 4: "#a6d96a"},
+                "mCh": {1: "#a50026", 2: "#d73027", 3: "#f46d43", 4: "#fdae61"}}
 
 # ---------------------------------------------------------------- field-of-view QC
 # Automatic: a field is excluded as out of focus when its brightfield edge steepness (qc.focus_metrics)
