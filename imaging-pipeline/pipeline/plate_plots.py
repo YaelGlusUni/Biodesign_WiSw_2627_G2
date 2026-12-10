@@ -4,9 +4,10 @@ import textwrap
 import numpy as np
 
 from . import config as C
-from .plots import _plt, _style, GREY, INK, INK2, FOLD_FLOOR, NUC_XMAX, CH_NAME
+from .plots import _plt, _style, GREY, INK, INK2, FOLD_FLOOR, NUC_RMAX, CH_NAME
 
 LOW_EXPR_PCT = 50       # a well where fewer cells than this % express is drawn hollow / flagged
+LOW_N = 30              # wells with fewer analysed (bars: glowing) cells than this get an "n=" label
 
 
 def _groups(well_sum):
@@ -20,20 +21,16 @@ def _no_fp_level(cells, ch):
 
 def summary_bars(cells, well_sum, metric):
     """2x2 small multiples (SynGFP, TEFGFP / SynRFP, TEFRFP); x = group, bar = mean of the replicate wells,
-    dots = each replicate well.  metric: 'fold' (median fold vs mix) or 'nuc' (median nuclear %)."""
+    dots = each replicate well.  metric: 'fold' (median fold vs mix) or 'nuc' (mean nuclear/total ratio)."""
     plt = _plt()
     groups = _groups(well_sum)
     ws = well_sum[well_sum.base.isin(sum(C.CONSTRUCTS.values(), []))].copy()
-    col = "median_fold" if metric == "fold" else "median_nuc_pct"
+    col = "median_fold" if metric == "fold" else "mean_nuc_ratio"
     ws["median_fold"] = ws.median_pct_of_ref / 100
     fig, axs = plt.subplots(2, 2, figsize=(10, 7.2))
     rng = np.random.default_rng(1)
     for r, ch in enumerate(("GFP", "mCh")):
-        if metric == "nuc":
-            base = cells.loc[(cells.label == C.CYTO_CONTROL[ch]) & cells.analysed & cells[f"{ch}_expressing"],
-                             f"{ch}_nuc_pct"].median()
-        else:
-            base = _no_fp_level(cells, ch)
+        base = _no_fp_level(cells, ch) if metric == "fold" else np.nan
         for c, con in enumerate(C.CONSTRUCTS[ch]):
             ax = axs[r, c]
             sub = ws[ws.base == con]
@@ -50,29 +47,31 @@ def summary_bars(cells, well_sum, metric):
                         ax.text(i, 0, "n/a", ha="center", va="bottom", fontsize=7, color=INK2)
                         continue
                     low = row.pct_expressing < LOW_EXPR_PCT
-                    ax.scatter(i + rng.uniform(-0.12, 0.12), v, s=30, zorder=3,
-                               facecolor="white" if low else INK, edgecolor=INK, lw=1)
+                    x = i + rng.uniform(-0.12, 0.12)
+                    ax.scatter(x, v, s=30, zorder=3, facecolor="white" if low else INK, edgecolor=INK, lw=1)
+                    n = row.n_expressing if metric == "nuc" else row.n_analysed
+                    if n < LOW_N:
+                        ax.annotate(f"n={int(n)}", (x, v), xytext=(6, 0), textcoords="offset points",
+                                    fontsize=7, color=INK2, va="center")
             if np.isfinite(base) and base > 0:
                 ax.axhline(base, color=INK2, ls="--", lw=1)
-                ax.text(len(groups) - 0.45, base,
-                        "no-FP level" if metric == "fold" else f"{C.CYTO_CONTROL[ch]}", ha="right",
+                ax.text(len(groups) - 0.45, base, "no-FP level", ha="right",
                         va="bottom", fontsize=7, color=INK2)
                 ymax = max(ymax, base)
             ax.set_xticks(range(len(groups)), [f"G{g}" for g in groups])
             ax.set_ylim(0, ymax * 1.18 if ymax > 0 else 1)
             ax.set_title(con, loc="left", fontsize=11, color=INK)
-            ax.set_ylabel("median fold vs mix" if metric == "fold" else "median % in nucleus")
+            ax.set_ylabel("median fold vs mix" if metric == "fold" else "mean nuclear / total ratio")
             _style(ax)
     what = ("Brightness: median fold change vs the GFPxRFP mix per well" if metric == "fold"
-            else "Nuclear localisation: median % of cell signal in the nucleus per well (glowing cells only)")
-    fig.suptitle(f"{what}. Bar = mean of the two replicate wells, dot = one well.", x=0.01, ha="left",
+            else "Nuclear localisation: mean per-cell nuclear / total signal ratio per well (glowing cells)")
+    fig.suptitle(f"{what}.\nBar = mean of the two replicate wells, dot = one well.", x=0.01, ha="left",
                  fontsize=10, color=INK)
     fig.text(0.01, 0.01, textwrap.fill(
         f"Hollow dot = fewer than {LOW_EXPR_PCT}% of the well's cells glow above the no-FP strain (failed or weak "
-        "construct). Each panel has its own scale."
-        + (" Dashed = 99th percentile of BY4741 cells (no FP)." if metric == "fold"
-           else " Dashed = ENO2 cytoplasmic control (group 2)."), 150), fontsize=7.5, color=INK2)
-    fig.tight_layout(rect=(0, 0.04, 1, 0.95))
+        f"construct). 'n=' marks wells with fewer than {LOW_N} cells (unreliable). Each panel has its own scale."
+        + (" Dashed = 99th percentile of BY4741 cells (no FP)." if metric == "fold" else ""), 150), fontsize=7.5, color=INK2)
+    fig.tight_layout(rect=(0, 0.04, 1, 0.93))
     f = C.OUT_DIR / f"fig_plate_bars_{metric}.png"
     fig.savefig(f, dpi=150)
     plt.close(fig)
@@ -99,7 +98,8 @@ def controls_figure(cells, well_sum):
         ax.axhline(1, color=INK2, ls="--", lw=1)
         ax.set_yscale("log")
         ax.set_ylim(FOLD_FLOOR * 0.7, None)
-        ax.set_xticks(range(len(sub)), [f"{b}\n(G{int(g)})" for b, g in zip(sub.base, sub.group)],
+        ax.set_xticks(range(len(sub)), [f"{b}\n(G{int(g)}, n={int(n)})" for b, g, n in
+                                        zip(sub.base, sub.group, sub.n_analysed)],
                       rotation=35, ha="right", fontsize=8)
         ax.set_ylabel("fold change vs mix (log)")
         ax.set_title(f"{CH_NAME[ch]}: protein controls", loc="left")
@@ -127,8 +127,7 @@ def plate_histograms(cells, ch):
     cons = C.CONSTRUCTS[ch]
     fig, axs = plt.subplots(2, len(cons), figsize=(5.2 * len(cons), 7))
     lbins = np.linspace(np.log10(FOLD_FLOOR), 2, 50)
-    nbins = np.linspace(0, NUC_XMAX, 41)
-    base = a.loc[(a.label == C.CYTO_CONTROL[ch]) & a[f"{ch}_expressing"], f"{ch}_nuc_pct"].median()
+    nbins = np.linspace(0, NUC_RMAX, 41)
     for j, con in enumerate(cons):
         ax = axs[0, j]
         b0 = np.log10(by[f"{ch}_fold_of_ref"].clip(lower=FOLD_FLOOR))
@@ -143,9 +142,9 @@ def plate_histograms(cells, ch):
             cnt, _, _ = ax.hist(v, bins=lbins, density=True, histtype="step", lw=1.8, color=C.GROUP_COLOURS[g],
                                 label=f"G{g} (n={len(s)})")
             top = max(top, cnt[1:].max())            # first bin = cells at/below the floor (no signal)
-            e = s.loc[s[f"{ch}_expressing"], f"{ch}_nuc_pct"].dropna()
+            e = s.loc[s[f"{ch}_expressing"], f"{ch}_nuc_ratio"].dropna()
             if len(e) >= 20:
-                ax2.hist(e.clip(0, NUC_XMAX), bins=nbins, density=True, histtype="step", lw=1.8,
+                ax2.hist(e.clip(0, NUC_RMAX), bins=nbins, density=True, histtype="step", lw=1.8,
                          color=C.GROUP_COLOURS[g], label=f"G{g} (n={len(e)})")
         if top > 0:
             ax.set_ylim(0, top * 1.25)
@@ -155,15 +154,13 @@ def plate_histograms(cells, ch):
         ax.set_yticks([])
         ax.legend(fontsize=7.5, frameon=False, loc="upper left")
         _style(ax, ygrid=False)
-        if np.isfinite(base):
-            ax2.axvline(base, color=INK2, ls="--", lw=1)
-        ax2.set_xlim(0, NUC_XMAX)
+        ax2.set_xlim(0, NUC_RMAX)
         ax2.set_yticks([])
-        ax2.set_xlabel("% of cell signal in nucleus (glowing cells)")
+        ax2.set_xlabel("nuclear / total cell signal (glowing cells)")
         ax2.legend(fontsize=7.5, frameon=False, loc="upper right")
         _style(ax2, ygrid=False)
     fig.suptitle(f"{CH_NAME[ch]} constructs, all groups. Top: brightness (grey = no-FP strain; the left-most bin, cells with no signal, is cut off).\n"
-                 f"Bottom: nuclear share (dashed = ENO2; groups with < 20 glowing cells not drawn).",
+                 f"Bottom: per-cell nuclear / total signal ratio (groups with < 20 glowing cells not drawn).",
                  x=0.01, ha="left", fontsize=9.5, color=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     f = C.OUT_DIR / f"fig_plate_histograms_{'GFP' if ch == 'GFP' else 'RFP'}.png"

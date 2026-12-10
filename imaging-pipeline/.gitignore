@@ -1,0 +1,9 @@
+# Raw microscopy data (ND2, several GB) and bulky intermediates stay local
+*.nd2
+All_wells/
+masks/
+qc/
+*.tif
+*.pkl
+per_cell.csv
+*_log.txt

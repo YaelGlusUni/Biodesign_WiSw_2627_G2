@@ -12,6 +12,7 @@ ORDER = {"GFP": ["SynGFP 1", "SynGFP 2", "TEFGFP rep1", "TEFGFP rep2", "ENO2-mNG
 CH_NAME = {"GFP": "GFP", "mCh": "RFP (mCherry channel)"}
 FOLD_FLOOR = 1e-3
 NUC_XMAX = 80
+NUC_RMAX = 0.8                       # x-range of nuclear/total ratio histograms
 
 
 def _plt():
@@ -92,27 +93,29 @@ def fold_change_figure(cells, ch, labels=None, tag="", title_prefix=""):
 
 
 def nuclear_figure(cells, labels_by_ch=None, tag="", title_prefix=""):
+    """Per-cell ratio nuclear FP signal / total cell FP signal; box = median & IQR, diamond = mean per sample."""
     plt = _plt()
     a = cells[cells.analysed]
-    fig, axs = plt.subplots(1, 2, figsize=(11, 4.4))
+    fig, axs = plt.subplots(1, 2, figsize=(11, 4.6))
     for ax, ch in zip(axs, ("GFP", "mCh")):
         ee = a[a[f"{ch}_expressing"]]
         labs = None if labels_by_ch is None else labels_by_ch.get(ch, [])
-        _strip_box(ax, ee, ch, f"{ch}_nuc_pct", GREEN if ch == "GFP" else MAGENTA, labs)
-        base = a.loc[(a.label == C.CYTO_CONTROL[ch]) & a[f"{ch}_expressing"], f"{ch}_nuc_pct"].median()
-        if np.isfinite(base):
-            ax.axhline(base, color=INK2, ls="--", lw=1)
-            ax.annotate(f"{C.CYTO_CONTROL[ch]}\n(cytoplasmic)\n{base:.1f}%", xy=(1, base),
-                        xycoords=("axes fraction", "data"), xytext=(4, 0), textcoords="offset points",
-                        ha="left", va="center", fontsize=7, color=INK2, annotation_clip=False)
-        ax.set_ylabel("% of cell signal in nucleus region")
+        col = f"{ch}_nuc_ratio"
+        labels = _strip_box(ax, ee, ch, col, GREEN if ch == "GFP" else MAGENTA, labs)
+        for i, l in enumerate(labels):
+            v = ee.loc[ee.label == l, col].dropna()
+            if len(v):
+                ax.scatter(i, v.mean(), marker="D", s=46, color="white", edgecolor=INK, lw=1.3, zorder=4)
+        ax.set_ylabel("nuclear / total cell signal (per cell)")
+        ax.set_ylim(0, None)
         ax.set_title(f"{title_prefix}{CH_NAME[ch]}: nuclear localisation", loc="left", pad=14)
         _style(ax)
-    fig.text(0.01, 0.01, textwrap.fill("Marker-free nucleus = 0.9 µm disk at the brightest spot. Expressing cells "
-             "only. Widefield 2D: compare with ENO2 rather than reading as true fractions.", 160),
+    fig.text(0.01, 0.01, textwrap.fill("Each dot = one glowing cell: FP signal in the nucleus region (0.9 µm disk at the "
+             "brightest spot) divided by the FP signal of the whole cell, both after background and autofluorescence "
+             "subtraction. Box = median & middle half; white diamond = mean of the sample.", 160),
              fontsize=7, color=INK2)
-    fig.tight_layout(rect=(0, 0.05, 0.97, 1))
-    f = C.OUT_DIR / f"fig_nuclear_pct{tag}.png"
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    f = C.OUT_DIR / f"fig_nuclear_ratio{tag}.png"
     fig.savefig(f, dpi=150)
     plt.close(fig)
     return f
@@ -128,7 +131,6 @@ def histogram_figure(cells, ch, labels=None, tag="", title_prefix=""):
         return None
     colour = GREEN if ch == "GFP" else MAGENTA
     fig, axs = plt.subplots(len(labels), 2, figsize=(9, 1.75 * len(labels) + 0.8), squeeze=False)
-    base = a.loc[(a.label == C.CYTO_CONTROL[ch]) & a[f"{ch}_expressing"], f"{ch}_nuc_pct"].median()
     for r, l in enumerate(labels):
         s = a[a.label == l]
         # brightness
@@ -155,22 +157,20 @@ def histogram_figure(cells, ch, labels=None, tag="", title_prefix=""):
         _style(ax, ygrid=False)
         # nuclear
         ax = axs[r, 1]
-        e = s.loc[s[f"{ch}_expressing"], f"{ch}_nuc_pct"].dropna()
+        e = s.loc[s[f"{ch}_expressing"], f"{ch}_nuc_ratio"].dropna()
         if len(e):
-            ax.hist(e.clip(0, NUC_XMAX), bins=np.linspace(0, NUC_XMAX, 41), color=colour, alpha=0.75)
-            ax.axvline(e.median(), color=INK, lw=1.2)
-        if np.isfinite(base):
-            ax.axvline(base, color=INK2, ls="--", lw=1)
+            ax.hist(e.clip(0, NUC_RMAX), bins=np.linspace(0, NUC_RMAX, 41), color=colour, alpha=0.75)
+            ax.axvline(e.mean(), color=INK, lw=1.2, ls="--")
         ax.set_yticks([])
-        ax.set_xlim(0, NUC_XMAX)
-        ax.set_title(f"expressing cells n={len(e)}" + (f", median {e.median():.1f}%" if len(e) else ""),
+        ax.set_xlim(0, NUC_RMAX)
+        ax.set_title(f"glowing cells n={len(e)}" + (f", mean ratio {e.mean():.2f}" if len(e) else ""),
                      loc="left", fontsize=8.5)
         _style(ax, ygrid=False)
     axs[-1, 0].set_xlabel("brightness: fold change vs mix reference")
-    axs[-1, 1].set_xlabel("% of cell signal in nucleus region")
+    axs[-1, 1].set_xlabel("nuclear / total cell signal (per cell)")
     fig.suptitle(f"{title_prefix}{CH_NAME[ch]} samples. Left: brightness (grey outline = BY4741 autofluorescence).\n"
-                 f"Right: nuclear localisation, expressing cells only (dashed = ENO2 cytoplasmic control; "
-                 f"values > {NUC_XMAX}% drawn at {NUC_XMAX}%). Solid line = median.",
+                 f"Right: nuclear / total cell signal per glowing cell (values > {NUC_RMAX} drawn at {NUC_RMAX}). "
+                 f"Solid line = median brightness, dashed line = mean ratio.",
                  x=0.01, ha="left", fontsize=9, color=INK)
     fig.tight_layout(rect=(0, 0, 1, 1 - 0.5 / (1.75 * len(labels) + 0.8)))
     f = C.OUT_DIR / f"fig_histograms_{'GFP' if ch == 'GFP' else 'RFP'}{tag}.png"

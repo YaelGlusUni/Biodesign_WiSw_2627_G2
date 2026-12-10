@@ -160,6 +160,8 @@ def derive(cells: pd.DataFrame, ref_fov: pd.DataFrame):
         tot = cells[f"{ch}_net_sum"]
         ok = cells[f"{ch}_expressing"] & (tot > 0)
         cells[f"{ch}_nuc_pct"] = np.where(ok, 100 * nuc_net / tot, np.nan)
+        # main nuclear readout: per-cell ratio nuclear FP signal / total cell FP signal (both AF-subtracted)
+        cells[f"{ch}_nuc_ratio"] = cells[f"{ch}_nuc_pct"] / 100
         cyto_mean = (tot - nuc_net) / (cells.area_px - cells[f"{ch}_nuc_area_px"])
         cells[f"{ch}_nc_ratio"] = np.where(ok, (nuc_net / cells[f"{ch}_nuc_area_px"]) / cyto_mean, np.nan)
         # nuclear % expected for a uniform (cytoplasmic) protein = nucleus disk area / cell area
@@ -169,11 +171,11 @@ def derive(cells: pd.DataFrame, ref_fov: pd.DataFrame):
     cells["strain"] = cells.label.map(strain_name)
     cells["fp_channel"] = cells.label.map(C.fp_channel)
     for col in ("net_mean", "pct_of_ref", "fold_of_ref", "snr_vs_BY4741", "expressing",
-                "nuc_pct", "nc_ratio", "nuc_area_pct"):
+                "nuc_pct", "nuc_ratio", "nc_ratio", "nuc_area_pct"):
         cells[f"fp_{col}"] = [r[f"{r.fp_channel}_{col}"] if isinstance(r.fp_channel, str) else np.nan
                               for _, r in cells.iterrows()]
 
-    # nuclear enrichment relative to the cytoplasmic control (ENO2) in the same channel
+    # nuclear enrichment relative to the non-nuclear reference (ENO2) in the same channel
     cells["fp_nuc_rel_ENO2"] = np.nan
     for ch, ctrl in C.CYTO_CONTROL.items():
         base = cells.loc[(cells.label == ctrl) & cells.use, f"{ch}_nuc_pct"].median()
@@ -220,6 +222,10 @@ def summarize(cells, by):
             "median_snr_vs_BY4741": a.fp_snr_vs_BY4741.median(),
             "median_total_signal": a.fp_net_mean.mul(a.area_px).median(),
             "n_expressing": len(e),
+            "mean_nuc_ratio": e.fp_nuc_ratio.mean(),
+            "sd_nuc_ratio": e.fp_nuc_ratio.std(),
+            "sem_nuc_ratio": e.fp_nuc_ratio.std() / np.sqrt(len(e)) if len(e) > 1 else np.nan,
+            "median_nuc_ratio": e.fp_nuc_ratio.median(),
             "median_nuc_pct": e.fp_nuc_pct.median(),
             "median_nuc_area_pct": e.fp_nuc_area_pct.median(),
             "median_nc_ratio": e.fp_nc_ratio.median(),
@@ -237,7 +243,9 @@ def summarize_strains(cells, well_sum):
                                     rep_mean_of_medians_pct_of_ref=("median_pct_of_ref", "mean"),
                                     rep_sd_of_medians_pct_of_ref=("median_pct_of_ref", "std"),
                                     rep_mean_nuc_pct=("median_nuc_pct", "mean"),
-                                    rep_sd_nuc_pct=("median_nuc_pct", "std"))
+                                    rep_sd_nuc_pct=("median_nuc_pct", "std"),
+                                    rep_mean_nuc_ratio=("mean_nuc_ratio", "mean"),
+                                    rep_sd_nuc_ratio=("mean_nuc_ratio", "std"))
     s = s.merge(reps, on="strain", how="left")
     return s.sort_values(["group", "strain"]).reset_index(drop=True)
 
@@ -256,9 +264,10 @@ def _methods():
         {"step": "4b autofluorescence", "what": "median background-subtracted mean of BY4741 cells, subtracted per channel"},
         {"step": "5 reference", "what": "mean over G07/H07 of (median mix field - median Medium field); "
                                        "pct_of_ref = 100 * net cell mean / reference"},
-        {"step": "6 nuclear %", "what": f"no marker: disk r={C.NUC_RADIUS_UM}um at brightest smoothed spot in cell; "
-                                       "nuc_pct = net nuclear signal / net cell signal; compare to nuc_area_pct "
-                                       "(uniform protein) and to ENO2 (cytoplasmic control); only expressing cells"},
+        {"step": "6 nuclear ratio", "what": f"no marker: disk r={C.NUC_RADIUS_UM}um at brightest smoothed spot in cell; "
+                                       "per cell nuc_ratio = nuclear FP signal / total cell FP signal (both "
+                                       "background- and autofluorescence-subtracted, per channel); averaged per sample "
+                                       "(mean, SD, SEM); glowing (expressing) cells only"},
         {"step": "7 cells analysed", "what": "QC-pass (not edge, not overlap, size ok, not saturated); "
                                             "Syn/TEF constructs additionally BFP+ (integration marker)"},
     ]

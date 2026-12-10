@@ -39,7 +39,7 @@ def is_bfp_construct(label: str):
     s = re.sub(r"^G\d+\s+", "", str(label))        # 'G1 SynGFP 1' -> 'SynGFP 1'
     return s.startswith("Syn") or s.startswith("TEF")
 
-# cytoplasmic control used as "no nuclear enrichment" baseline, per channel (group 2; used for the whole plate)
+# non-nuclear reference: a cytoplasmic protein, = "no nuclear enrichment", per channel (group 2; used for the whole plate)
 CYTO_CONTROL = {"GFP": "ENO2-mNG", "mCh": "ENO2-mSc"}
 
 # construct order inside a group, and the plate groups

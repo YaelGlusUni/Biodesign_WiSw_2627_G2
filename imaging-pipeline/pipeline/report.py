@@ -154,7 +154,6 @@ def _wells_of(wells, label):
 def _rationale(wells, fields, cells):
     by_used = fields[(fields.label == C.PARENTAL) & (fields.excluded == "")]
     by_txt = ", ".join(f"{w} ({n} img)" for w, n in by_used.groupby("well").size().items()) or "none"
-    eno = ", ".join(f"{_wells_of(wells, v)} ({v})" for v in C.CYTO_CONTROL.values())
     steps = [
         ("1. Camera dark subtraction", "Removes the camera's constant offset (~100 counts) so intensities start at 0.",
          C.DARK_FILE.name),
@@ -179,7 +178,9 @@ def _rationale(wells, fields, cells):
          "comparable between experiments.",
          f"{C.REFERENCE}: {_wells_of(wells, C.REFERENCE)} minus {C.BLANK}: {_wells_of(wells, C.BLANK)}"),
         ("10. Nuclear localisation", "No nuclear marker: the nucleus is taken as a 0.9 µm-radius disk at the brightest "
-         "spot of each cell. A cytoplasmic protein gives the baseline.", f"Baseline: {eno}"),
+         "spot of each cell. For every glowing cell: ratio = FP signal in the nucleus / FP signal of the whole cell "
+         "(both after background and autofluorescence subtraction); the ratios are averaged per sample.",
+         "Every glowing cell of every sample"),
     ]
     cards = "".join(
         f"<div class='step'><span class='n'>{a.split('.')[0]}</span><b>{html.escape(a.split('. ', 1)[1])}</b>"
@@ -233,7 +234,9 @@ def _annotation_check(well_sum):
         exp = r.fp_channel if isinstance(r.fp_channel, str) else None
         g, m = r.pct_GFP_pos, r.pct_mCh_pos
         note = ""
-        if exp is None:
+        if r.n_analysed < 30:
+            note = f"too few cells to judge (n={int(r.n_analysed)})"
+        elif exp is None:
             note = "no FP in the name: shown for information"
         else:
             own, other = (g, m) if exp == "GFP" else (m, g)
@@ -242,7 +245,7 @@ def _annotation_check(well_sum):
             elif own < 50:
                 note = "little or no signal in the expected colour"
         if note:
-            rows.append({"Well": r.well, "Group": _gname(r.group), "Sample": r.label,
+            rows.append({"Well": r.well, "Group": _gname(r.group), "Sample": r.label, "Cells": r.n_analysed,
                          "Expected colour": {"GFP": "GFP", "mCh": "RFP"}.get(exp, "none"),
                          "% cells glowing GFP": g, "% cells glowing RFP": m, "% BFP+": r.pct_bfp_positive,
                          "Note": note})
@@ -308,19 +311,20 @@ def _results_table(well_sum):
     w["median fold vs mix"] = w.median_pct_of_ref / 100
     w["IQR fold"] = [f"{a / 100:.3g} – {b / 100:.3g}" if np.isfinite(a) else "–"
                      for a, b in zip(w.iqr_low_pct_of_ref, w.iqr_high_pct_of_ref)]
+    w["nuc ratio"] = [f"{m:.3f} ± {sd:.3f}" if np.isfinite(m) else "–" for m, sd in zip(w.mean_nuc_ratio, w.sd_nuc_ratio)]
     t = w[["well", "label", "Channel", "n_analysed", "pct_bfp_positive", "pct_expressing", "median fold vs mix",
            "IQR fold", "median_pct_of_ref", "median_snr_vs_BY4741", "median_area_um2", "n_expressing",
-           "median_nuc_pct", "median_nuc_area_pct", "median_nc_ratio", "median_nuc_rel_ENO2"]]
+           "nuc ratio", "median_nuc_ratio"]]
     t = t.rename(columns={"well": "Well", "label": "Sample", "n_analysed": "Cells analysed",
                           "pct_bfp_positive": "% BFP+", "pct_expressing": "% expressing",
                           "median_pct_of_ref": "median % of mix", "median_snr_vs_BY4741": "median SNR vs BY4741",
                           "median_area_um2": "median area µm²", "n_expressing": "Expressing cells",
-                          "median_nuc_pct": "median nuclear %", "median_nuc_area_pct": "nucleus area % (uniform)",
-                          "median_nc_ratio": "median N/C ratio", "median_nuc_rel_ENO2": "nuclear % / ENO2"})
+                          "nuc ratio": "nuclear / total (mean ± SD)", "median_nuc_ratio": "nuclear / total (median)"})
     low = t["% expressing"] < 50
     t["Sample"] = [html.escape(l) + ("<span class='chip flag'>low expression</span>" if f else "")
                    for l, f in zip(t.Sample, low)]
-    return _table(t, text_cols=("Well", "Sample", "Channel", "IQR fold"), html_cols=("Sample",),
+    return _table(t, text_cols=("Well", "Sample", "Channel", "IQR fold", "nuclear / total (mean ± SD)"),
+                  html_cols=("Sample",),
                   row_class=lambda r: "warn" if "flag" in r.Sample else "")
 
 
@@ -331,11 +335,10 @@ def _strain_table(strain_sum):
     s["fold vs mix (mean of reps)"] = s.rep_mean_of_medians_pct_of_ref / 100
     s["SD between reps"] = s.rep_sd_of_medians_pct_of_ref / 100
     t = s[["strain", "Channel", "wells", "n_analysed", "pct_expressing", "fold vs mix (mean of reps)",
-           "SD between reps", "pooled_median_nuc_pct", "pooled_median_nc_ratio", "pooled_median_nuc_rel_ENO2"]]
+           "SD between reps", "rep_mean_nuc_ratio", "rep_sd_nuc_ratio"]]
     t = t.rename(columns={"strain": "Strain", "wells": "Wells", "n_analysed": "Cells analysed",
-                          "pct_expressing": "% expressing", "pooled_median_nuc_pct": "median nuclear %",
-                          "pooled_median_nc_ratio": "median N/C ratio",
-                          "pooled_median_nuc_rel_ENO2": "nuclear % / ENO2"})
+                          "pct_expressing": "% expressing", "rep_mean_nuc_ratio": "nuclear / total (mean of reps)",
+                          "rep_sd_nuc_ratio": "nuclear / total, SD between reps"})
     return _table(t, text_cols=("Strain", "Channel", "Wells"))
 
 
@@ -394,15 +397,15 @@ def make_report(wells, cells, well_sum, strain_sum, fields, ref_fov, refs, af, f
         "The <b>dashed line</b> is the no-FP level: bars at or below it are not really glowing.",
         title="Brightness bars")
     bars_nuc_extra = howto(
-        "The height is the share of the glow that sits in the nucleus, for the middle glowing cell.",
-        "The <b>dashed line</b> is ENO2, a protein that stays in the cytoplasm. Above it = collects in the nucleus.",
+        "The height is the <b>nuclear / total ratio</b>: for each glowing cell, the FP signal in the nucleus divided by "
+        "the FP signal of the whole cell, averaged over the cells of the well. 0.3 = 30% of the glow is in the nucleus.",
         "Hollow dots (few glowing cells) are not reliable here.",
         title="Nuclear bars")
     plate_hist_help = howto(
         "One outline per <b>group</b> (colour), replicate wells pooled, for the same construct.",
         "<b>Top, brightness</b> on a log scale: each step to the right is 10× brighter. The <b>grey area</b> is yeast "
         "without FP. An outline sitting on the grey area means the cells do not glow.",
-        "<b>Bottom, nucleus</b>: further right = more of the glow in the nucleus; dashed = ENO2 (cytoplasmic).",
+        "<b>Bottom, nucleus</b>: the per-cell nuclear / total ratio; further right = more of the glow in the nucleus.",
         "Two peaks in one outline usually means the two replicate wells differ (for example one failed).")
     controls_help = howto(
         "Each group also carries its own fusion-protein controls (one well each). Each <b>dot</b> is the middle cell, "
@@ -413,9 +416,9 @@ def make_report(wells, cells, well_sum, strain_sum, fields, ref_fov, refs, af, f
         "peak means the cells behave alike; a wide spread means they differ a lot from each other.",
         "<b>Left, brightness.</b> 1 = as bright as the reference mix, 10 = ten times brighter. The <b>grey outline</b> "
         "is the parent strain (BY4741), which has no FP. Coloured bars on top of the grey outline = not really glowing.",
-        "<b>Right, nucleus.</b> Share of each cell's glow inside the nucleus. The <b>dashed line</b> is ENO2 "
-        "(cytoplasmic): to the right of it = more nuclear. Only glowing cells are counted.",
-        "The <b>black line</b> marks the middle cell (median).")
+        "<b>Right, nucleus.</b> For each glowing cell, the FP signal in the nucleus divided by the FP signal of the "
+        "whole cell. Further right = more of the glow in the nucleus. The <b>dashed line</b> is the sample mean.",
+        "On the left, the <b>black line</b> marks the middle cell (median).")
     fold_help = howto(
         "Each <b>dot is one cell</b>. The box holds the middle half of the cells and the thick line is the middle "
         "cell (median).",
@@ -425,9 +428,12 @@ def make_report(wells, cells, well_sum, strain_sum, fields, ref_fov, refs, af, f
         "with no signal at all sit on the bottom line (0.001).",
         "Compare GFP only with GFP, and RFP only with RFP: each colour has its own reference.")
     nuc_help = howto(
-        "Each <b>dot is one glowing cell</b>; the height is the percent of its glow that sits in the nucleus.",
-        "Even an evenly spread protein puts some glow in the nucleus area, so compare with the <b>dashed ENO2 line</b> "
-        "(cytoplasmic): above = collects in the nucleus, on or below = cytoplasmic.",
+        "Each <b>dot is one glowing cell</b>; the height is its <b>nuclear / total ratio</b>: FP signal in the nucleus "
+        "divided by the FP signal of the whole cell (0.3 = 30% of the glow is in the nucleus).",
+        "The box holds the middle half of the cells, the thick line is the middle cell, and the <b>white diamond</b> "
+        "is the sample mean (the value in the tables).",
+        "Even a protein spread evenly through the cell gives a ratio above 0 (the nucleus region is part of the cell "
+        "and blur adds signal), so compare samples with each other rather than with 0.",
         "Samples with very few glowing cells (failed constructs) give unreliable values here.")
 
     n_low = int((well_sum[well_sum.fp_channel.notna()].pct_expressing < 50).sum())
@@ -491,7 +497,7 @@ groups. Every group is processed with exactly the same corrections and threshold
 <p class='lead'>Which images and cells went into the analysis, whether each well glows in the colour its name says,
 and checks that the corrections worked.</p>
 <h3>Does the signal match the annotation?</h3>
-<p class='note'>Wells where most cells do not glow in the expected colour. Construct failures are kept in the analysis;
+<p class='note'>Wells where most cells do not glow in the expected colour, or that have too few cells to judge. Construct failures are kept in the analysis;
 a well that glows in the <b>other</b> colour may be mislabelled.</p>
 {_annotation_check(well_sum)}
 <h3>Images per sample</h3>
@@ -551,10 +557,9 @@ failed: check the group's per-well table.</p>
 <li><b>fold vs mix</b>: brightness of the middle cell compared with the reference mix (1 = same brightness).
 <b>IQR fold</b>: the range covering the middle half of the cells. <b>% of mix</b> is the same number ×100.</li>
 <li><b>SNR vs BY4741</b>: how many times the signal is larger than the natural noise of cells without FP.</li>
-<li><b>median nuclear %</b>: share of the cell's glow inside the nucleus. <b>nucleus area % (uniform)</b>: the value a
-protein spread evenly through the cell would give.</li>
-<li><b>N/C ratio</b>: brightness in the nucleus divided by brightness in the cytoplasm (1 = even).</li>
-<li><b>nuclear % / ENO2</b>: nuclear % compared with the cytoplasmic control ENO2 (group 2). Above 1 = more nuclear.</li>
+<li><b>nuclear / total</b>: for each glowing cell, FP signal in the nucleus region divided by the FP signal of the
+whole cell (both after background and autofluorescence subtraction, per channel); then the mean ± SD, and the median,
+over the glowing cells of the well. "mean of reps" = average of the two replicate wells.</li>
 <li>GFP and RFP use different references, so fold values cannot be compared between the two colours.</li>
 </ul></details>
 </section>
@@ -564,9 +569,10 @@ protein spread evenly through the cell would give.</li>
 <h2><span class='num'>!</span>Caveats</h2>
 <ul class='caveats'>
 <li>There is no nuclear stain, so the nucleus is estimated as a small disk at the brightest spot of each cell, in 2D
-images. Read nuclear % relative to ENO2, not as an exact fraction.</li>
-<li>ENO2 (the cytoplasmic baseline) is only in group 2; it is used as the baseline for every group. PGK1 (G1) and
-CDC19 (G3) are also cytoplasmic and can be used to check it.</li>
+images, so blur from above and below adds to it. The nuclear / total ratio is best used to compare samples; it is not
+an exact fraction. Cytoplasmic proteins on the plate (ENO2 in G2, PGK1 in G1, CDC19 in G3) show the value a
+non-nuclear protein gives.</li>
+<li>Very dim cells give noisy ratios; only glowing cells are used, and samples with few glowing cells are flagged.</li>
 <li>The two mix wells can differ in brightness (see the reference values); the reference is their average. This
 shifts all fold values of a colour by the same factor, but does not change how samples compare.</li>
 <li>All per-cell data and intermediate tables are in <code>{C.OUT_DIR.name}/results.xlsx</code>. Settings are in

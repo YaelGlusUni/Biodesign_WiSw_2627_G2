@@ -9,6 +9,10 @@ G4 = G–H), columns 1–6, laid out as in the sheet (#1 SynGFP, #2 TEFGFP, #3 S
 four fusion-protein controls). Column 7 (sheet *Annotation*) holds the plate-wide BY4741, Medium and GFPxRFP wells.
 The earlier group-2-only run is kept in `results/` (data in the project folder itself).
 
+In this repository: `results_plate/` (whole plate) and `results_group2/` (the group-2 run, with the slide
+figures) hold the reports, tables and figures. The raw ND2 images, Cellpose masks and per-field QC images are
+not included (several GB); open `report.html` in a browser to see everything.
+
 ## Run
 
 ```powershell
@@ -55,7 +59,7 @@ neither segmented nor measured; extra manual exclusions go in `pipeline/config.p
 ## Caveats
 
 - Nuclear % is marker-free and from 2D widefield images: out-of-focus cytoplasm above and below the nucleus
-  adds to the disk. Compare strains against ENO2 (cytoplasmic) rather than reading the values as true fractions.
+  adds to the disk. Compare strains against the non-nuclear reference ENO2 rather than reading the values as true fractions.
 - GFP and mCh percentages are relative to different references and are not comparable with each other.
 - The two mix wells differ (H07 is ~2x brighter than G07); the reference is their mean.
-- ENO2 (the cytoplasmic baseline for nuclear %) is only in group 2 and is used for all groups.
+- ENO2 (the non-nuclear reference for nuclear %) is only in group 2 and is used for all groups.
