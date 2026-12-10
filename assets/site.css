@@ -105,13 +105,19 @@ body {
 /* ── nav dropdown ─────────────────────────── */
 .nav-group { position: relative; }
 .nav-menu {
-  position: absolute; top: calc(100% + 6px); right: 0;
+  position: absolute; top: calc(100% + 6px); left: 0;
   min-width: 200px; padding: 6px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: 0 8px 24px rgba(27, 35, 40, 0.11);
   display: none; z-index: 60;
+}
+/* an invisible bridge across the gap, so the pointer can travel from
+   "Results" down into the menu without the hover being lost */
+.nav-menu::before {
+  content: ""; position: absolute;
+  left: 0; right: 0; top: -10px; height: 10px;
 }
 .nav-group:hover .nav-menu,
 .nav-group:focus-within .nav-menu { display: block; }
@@ -125,7 +131,7 @@ body {
 /* On a narrow screen the menu still opens on tap-and-hold or focus; a plain tap
    on "Results" goes to the landing page, which offers both families as cards. */
 @media (max-width: 760px) {
-  .nav-menu { right: auto; left: 0; }
+  .nav-menu { left: auto; right: 0; }
 }
 
 /* ── layout ────────────────────────────────── */
