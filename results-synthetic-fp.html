@@ -51,6 +51,8 @@
       microscopy, growth curves and flow cytometry. The short version: the red synthetic promoter works
       reproducibly but weakly, the nuclear localisation works, and two results — the green synthetic
       promoter and the red TEF control — are unresolved because of how the colonies were sampled.
+      Flow cytometry on about 10,000 cells per sample reproduces each of these, and adds that neither
+      synthetic promoter is noisier than the native promoters measured beside it.
     </p>
   </section>
 
@@ -78,6 +80,7 @@
         <ol class="sub">
           <li><a href="#flow-method">Normalisation and controls</a></li>
           <li><a href="#flow-results">Results</a></li>
+          <li><a href="#flow-caveats">Caveats</a></li>
         </ol>
       </li>
       <li><a href="#interpretation">Interpretation across the measurements</a></li>
@@ -439,7 +442,7 @@
 
   <!-- ─────────── flow ─────────── -->
   <section id="flow">
-    <h2><span class="secnum">3</span>Flow cytometry <span class="pill wip">In progress</span></h2>
+    <h2><span class="secnum">3</span>Flow cytometry <span class="pill done">Complete</span></h2>
     <p>
       Flow cytometry on the same four Synthetic FP constructs, giving a fluorescence value for tens of
       thousands of cells per sample. This is the measurement that speaks to cell-to-cell variability,
@@ -447,22 +450,159 @@
       the green one contains a TATA box and the red v3 promoter deliberately does not.
     </p>
     <p>
-      It should also settle the SynGFP replicate disagreement above: a distribution from tens of
-      thousands of cells will show immediately whether the population is bimodal, and whether the two
-      wells differ in the fraction of expressing cells or in the brightness of those cells.
+      It was also meant to settle the SynGFP replicate disagreement above: a distribution from thousands
+      of cells shows whether a population is bimodal, and whether two wells differ in the fraction of
+      expressing cells or in the brightness of those cells.
     </p>
     <div class="subsection">
-          <h3 class="subhead" id="flow-method">How the data will be normalised, and the controls</h3>
-      <p class="muted">
-        To be set out here once the runs are done: the gating, the autofluorescence control, and what each
-        distribution is normalised against. As with the microscopy, values will only be comparable within
-        a channel.
+          <h3 class="subhead" id="flow-method">How the data were normalised, and the controls</h3>
+      <p>
+        <strong>Gating.</strong> One set of gates, applied unchanged to all 13 samples: a polygon around the
+        cell population on FSC-A against SSC-A to remove debris, then a range on SSC-W to keep single cells,
+        since doublets and clumps give longer pulses. Between 6,276 and 13,577 single cells per sample
+        remained, 36–64% of the 16,000–29,000 events recorded. Every number below is computed on these
+        single cells.
+      </p>
+      <p>
+        <strong>Controls.</strong> The same strains as on the microscopy plate. Untransformed
+        <strong>BY4741</strong> gives the autofluorescence floor, and its median — 67 a.u. in the green
+        channel, 17 a.u. in the red — is subtracted from every sample in that channel. The
+        <strong>ENO2</strong> fusions serve as the reference: each construct is given as a percentage of the
+        ENO2 fusion in the same channel, with the <strong>SEM1</strong> fusions as a second, lower reference.
+        Green and red are read by different lasers and detectors, so values are comparable within a
+        channel, never between them.
+      </p>
+      <p>
+        <strong>Noise.</strong> Cell-to-cell variability is given two ways: the robust CV, the spread of the
+        middle 68% of cells relative to the median, which ignores outliers; and CV² = (SD / mean)², the
+        usual measure of gene expression noise, which uses every cell and is therefore sensitive to a few
+        extreme ones.
+      </p>
+      <p class="small muted">
+        BD FACSCanto; GFP channel 488-B-A (488 nm laser), RFP channel 561-C-A (561 nm laser). One tube per
+        well, the same colonies as in the microscopy. Analysed with our
+        <a href="apps.html#flow-cytometry">flow cytometry app</a>; every count and statistic was recomputed
+        independently in Python from the .fcs files and the saved gates, and agreed.
       </p>
     </div>
 
     <div class="subsection">
           <h3 class="subhead" id="flow-results">Results</h3>
-      <p class="muted">Analysis tool and results to follow.</p>
+
+      <h4>Brightness</h4>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 10px">
+        <figure style="margin:0">
+          <img src="flow-cytometry/results/flow-cytometry-results_2026-12-10/plots/GFP_per_sample.png" alt="Bar chart of the background-subtracted median GFP fluorescence per sample: ENO2 mNG about 40,600, SEM1 mNG about 2,200, SynGFP colony 1 about 1,600, SynGFP colony 2 close to zero, and the two TEF-GFP wells about 34,300 and 36,300." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        </figure>
+        <figure style="margin:0">
+          <img src="flow-cytometry/results/flow-cytometry-results_2026-12-10/plots/RFP_per_sample.png" alt="Bar chart of the background-subtracted median RFP fluorescence per sample: ENO2 mSc about 38,900, SEM1 mSc about 440, the two SynRFP colonies about 2,600 and 3,000, and the two TEF-RFP wells close to zero." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        </figure>
+      </div>
+      <p class="small muted" style="margin:0 0 18px">
+        Median fluorescence of the single cells, minus the median of BY4741, one bar per well. For SynGFP and
+        SynRFP the two bars are the two colonies, colony 1 first; for TEF-GFP and TEF-RFP they are two wells
+        of one colony.
+      </p>
+
+      <h4>Distributions</h4>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:0 0 10px">
+        <figure style="margin:0">
+          <img src="flow-cytometry/results/flow-cytometry-results_2026-12-10/plots/GFP_histograms.png" alt="Overlaid GFP histograms on a logarithmic axis. BY4741 and SynGFP colony 2 form overlapping single peaks near 100; SynGFP colony 1 and SEM1 mNG are single peaks near 2,000; ENO2 mNG and both TEF-GFP wells are single peaks near 40,000." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        </figure>
+        <figure style="margin:0">
+          <img src="flow-cytometry/results/flow-cytometry-results_2026-12-10/plots/RFP_histograms.png" alt="Overlaid RFP histograms on a logarithmic axis. BY4741 and both TEF-RFP wells overlap near the background; SEM1 mSc peaks near 450; both SynRFP colonies peak near 3,000 and nearly coincide; ENO2 mSc peaks near 40,000." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        </figure>
+      </div>
+      <p class="small muted" style="margin:0 0 18px">
+        Each curve scaled to its own peak; BY4741 dashed. Every population is a single peak: no sample splits
+        into bright and dark cells.
+      </p>
+
+      <h4 style="margin-top:28px">Group 2 summary</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Sample</th>
+              <th scope="col">Median − background<br><span class="small muted">a.u.</span></th>
+              <th scope="col">vs ENO2 fusion<br><span class="small muted">same channel</span></th>
+              <th scope="col">Robust CV</th>
+              <th scope="col">Noise<br><span class="small muted">CV²</span></th>
+              <th scope="col">Single cells</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="tag-gfp">SynGFP</span> colony 1</td><td>1,609</td><td>4.0%</td><td>24.6%</td><td>0.062</td><td>13,577</td></tr>
+            <tr><td><span class="tag-gfp">SynGFP</span> colony 2</td><td>42</td><td>0.1%</td><td>42.3%</td><td>0.170*</td><td>10,819</td></tr>
+            <tr><td><span class="tag-gfp">TEFGFP</span> well 1</td><td>34,298</td><td>84%</td><td>25.7%</td><td>0.068</td><td>10,492</td></tr>
+            <tr><td><span class="tag-gfp">TEFGFP</span> well 2</td><td>36,336</td><td>90%</td><td>28.2%</td><td>0.071</td><td>11,235</td></tr>
+            <tr><td>ENO2 mNG</td><td>40,594</td><td>100%</td><td>30.1%</td><td>0.090</td><td>7,300</td></tr>
+            <tr><td>SEM1 mNG</td><td>2,185</td><td>5.4%</td><td>22.1%</td><td>0.048</td><td>6,276</td></tr>
+            <tr><td><span class="tag-rfp">SynRFP</span> colony 1</td><td>2,628</td><td>6.8%</td><td>30.4%</td><td>0.096</td><td>10,415</td></tr>
+            <tr><td><span class="tag-rfp">SynRFP</span> colony 2</td><td>2,957</td><td>7.6%</td><td>35.3%</td><td>0.112</td><td>10,864</td></tr>
+            <tr><td><span class="tag-rfp">TEFRFP</span> well 1</td><td>17</td><td>0.04%</td><td>—</td><td>1.70*</td><td>12,716</td></tr>
+            <tr><td><span class="tag-rfp">TEFRFP</span> well 2</td><td>20</td><td>0.05%</td><td>—</td><td>1.60*</td><td>10,593</td></tr>
+            <tr><td>ENO2 mSc</td><td>38,898</td><td>100%</td><td>34.0%</td><td>0.111</td><td>10,802</td></tr>
+            <tr><td>SEM1 mSc</td><td>443</td><td>1.1%</td><td>49.5%</td><td>0.333*</td><td>7,576</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:8px">
+        * Signal at or near the autofluorescence floor, so the spread mostly reflects background, not
+        expression. Robust CV is not given for TEF-RFP because its median is close to zero.
+      </p>
+
+      <p style="margin-top:18px">
+        <strong>The flow cytometry reproduces the microscopy, construct by construct.</strong> TEF-GFP is
+        22 times brighter than SynGFP colony 1, against 21 times in the imaging. The two SynRFP colonies agree
+        within 12%, at about 7% of the ENO2 fusion. TEF-RFP is 17–20 a.u. above the autofluorescence floor —
+        about 0.7% of SynRFP, which is effectively dark.
+      </p>
+      <p>
+        <strong>The SynGFP disagreement is between whole populations, not within them.</strong> The two
+        colonies differ roughly 40-fold, in line with the imaging. Colony 2 forms one peak just above
+        BY4741 and contains no subpopulation of bright cells: if even 1 cell in 1,000 expressed at colony 1's
+        level, its standard deviation would be about 66 a.u. instead of the 46 measured. So colony 2 is not a mixture of
+        expressing and silenced cells. Every cell is dim, which fits a failed or faulty integration better
+        than a weak or variegating promoter. The 49.9% "expressing" in the pooled microscopy is simply one
+        colony that expresses and one that does not.
+      </p>
+      <p>
+        <strong>Neither synthetic promoter is noisier than the native promoters beside it.</strong> In the
+        green channel SynGFP colony 1, the TATA-containing promoter, has a CV² of 0.062, against 0.068 and
+        0.071 for TEF-GFP and 0.090 for the ENO2 fusion. In the red channel SynRFP has 0.096 and 0.112,
+        against 0.111 for the ENO2 fusion. The robust CVs give the same picture. So at this resolution the
+        TATA box is not producing visible extra cell-to-cell variability. The two synthetic promoters
+        cannot be ranked against each other, because they are read in different channels.
+      </p>
+    </div>
+
+    <div class="subsection">
+          <h3 class="subhead" id="flow-caveats">Caveats for this measurement</h3>
+      <div class="note">
+        <p class="small">
+          <strong>What the noise numbers include.</strong> CV² here is the total variability of all single
+          cells: it includes differences in cell size and cell-cycle stage, not just the stochastic
+          expression a TATA box is expected to affect, and no correction for cell size was made. A difference
+          in intrinsic noise smaller than that extrinsic spread would not show. Noise also falls as
+          expression rises, and SynGFP colony 1 is 22 times dimmer than TEF-GFP, so matching TEF-GFP's noise
+          at that level is if anything a point in its favour — but it is one colony.
+        </p>
+        <p class="small">
+          The noise after subtracting autofluorescence is given in the tables for the green channel, where it
+          changes little (0.062 → 0.066 for SynGFP colony 1). It is not used for the red channel: the
+          BY4741 red channel contains a few extreme events that inflate its variance, so subtracting it would
+          mostly subtract those.
+        </p>
+      </div>
+      <div class="note">
+        <p class="small">
+          <strong>The same limits as the microscopy.</strong> One experiment, one tube per well. Each TEF
+          result rests on a single colony, so the tight agreement between its two wells says nothing about
+          other transformants. Values are in arbitrary units of the instrument, not calibrated against beads,
+          and compare only within a channel and within this run.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -479,7 +619,14 @@
       <strong>The red synthetic promoter works, and this is the firmest result here.</strong> 0.2× the
       reference, every cell expressing, in <em>two independent transformants</em> that agree closely. Weak
       compared with a strong native promoter, but working, consistent, and reproducible across separate
-      integration events.
+      integration events. Flow cytometry reproduces it independently: the two colonies within 12% of each
+      other, at about 7% of the ENO2 fusion.
+    </p>
+    <p>
+      <strong>Neither synthetic promoter adds cell-to-cell noise.</strong> In flow cytometry each has a CV²
+      in the same range as the native promoters measured in the same channel, including the
+      TATA-containing green one. Within the resolution of a total-noise measurement, the TATA box has not
+      cost us uniformity.
     </p>
     <p>
       <strong>The nuclear localisation signal works</strong>, giving roughly 2.6-fold enrichment over a
@@ -499,14 +646,17 @@
       35-fold. Colony 1, at roughly 0.6× the reference, is the better candidate for a real measurement;
       colony 2 looks more like a failed or faulty integration than a weak promoter. Colony PCR or
       sequencing across the cassette would settle this, and until it does, averaging the two produces a
-      number that describes neither.
+      number that describes neither. Flow cytometry narrows it: every cell of colony 2 is dim, with no
+      bright subpopulation, so this is not a partly silenced population but one that does not express.
     </p>
     <p>
       <strong>Why our TEF-RFP failed is still unexplained, but it is now clearly ours alone.</strong> The
       whole-plate comparison settles part of it: groups 1, 3 and 4 all built working TEF-RFP constructs,
       so the TEF1 promoter in front of a red reporter plainly works. Both of our wells came from one
       colony, so the data still cannot separate a defect in our construct from a single bad transformant
-      — but it is no longer a question about the design shared across the course.
+      — but it is no longer a question about the design shared across the course. Flow cytometry confirms
+      the failure in over 23,000 single cells: one peak just above the autofluorescence floor, with no
+      bright subpopulation.
     </p>
     <p>
       <strong>Why the synthetic promoters are weak is a design question, not a build accident.</strong> All
@@ -634,8 +784,8 @@
   <section id="data">
     <h2>Data and downloads</h2>
     <p>
-      Analysed outputs only. Raw microscopy files are not published — they are large and of little use
-      without the pipeline — but everything needed to check our numbers is here.
+      Analysed outputs only. Raw microscopy and .fcs files are not published — they are large and of
+      little use without the pipelines — but everything needed to check our numbers is here.
     </p>
     <div class="cards">
       <a class="card" href="data/imaging_report.html">
@@ -662,6 +812,30 @@
           averaged away. CSV.
         </p>
         <span class="card-foot go">Download CSV →</span>
+      </a>
+      <a class="card" href="flow-cytometry/results/flow-cytometry-results_2026-12-10/results.xlsx">
+        <h3>Flow cytometry workbook</h3>
+        <p>
+          One row per sample: events and percentage in each gate, and for both channels the median, the
+          median minus autofluorescence and the noise (CV²). A second sheet per construct. Excel.
+        </p>
+        <span class="card-foot go">Download workbook →</span>
+      </a>
+      <a class="card" href="flow-cytometry/results/flow-cytometry-results_2026-12-10/results_per_sample.csv">
+        <h3>Flow cytometry per sample</h3>
+        <p>
+          The detailed table: every gate count, median, geometric mean, robust CV, percentiles, mean, SD,
+          CV² and Fano factor per sample and channel. CSV.
+        </p>
+        <span class="card-foot go">Download CSV →</span>
+      </a>
+      <a class="card" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/main/flow-cytometry/results/flow-cytometry-results_2026-12-10/">
+        <h3>Flow cytometry export</h3>
+        <p>
+          Everything the analysis produced: tables, the gate file to reapply the same gates, the analysis
+          settings, the sample annotation, and every plot as SVG and PNG.
+        </p>
+        <span class="card-foot go">Open the folder →</span>
       </a>
     </div>
     <p class="small muted" style="margin-top:16px">
