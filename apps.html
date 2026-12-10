@@ -167,7 +167,7 @@
   <section id="flow-cytometry">
     <h2>Flow cytometry data analysis</h2>
     <p class="lead" style="font-size:1.03rem">
-      Analysis of flow cytometry measurements on the four Synthetic FP constructs — in development.
+      Turns a folder of .fcs files into median fluorescence, gene expression noise and figures, in the browser.
     </p>
     <p>
       <strong>What it is for.</strong> Flow cytometry gives a fluorescence value for every cell, tens of
@@ -182,6 +182,38 @@
       higher expression noise. The green synthetic promoter has a TATA box and the red v3 promoter does
       not, so the variability measurement is the one that speaks to that trade-off.
     </p>
+    <p>
+      <strong>How it works.</strong> Six steps. Load the .fcs files; the app reads FCS 2.0, 3.0 and 3.1 and
+      guesses which detector measured which fluorophore (GFP, RFP, YFP, CFP or BFP) from the channel names.
+      Name the samples, mark strains and replicates and the non-fluorescent control — a pasted key or a
+      naming pattern fills the table. Then build the gates yourself: cells on FSC-A against SSC-A, single
+      cells on an SSC-W histogram, drawn by hand or set automatically and adjusted. One set of gates applies
+      unchanged to every sample, so samples are analysed the same way, and outliers in the gate counts are
+      highlighted. Gates can be saved to a file and reused on the next experiment.
+    </p>
+    <p>
+      <strong>What you get out.</strong> Per sample and channel: events and percentage in every gate,
+      median, median minus the control&rsquo;s autofluorescence, geometric mean, robust CV and noise (CV²);
+      per strain, the mean ± SD of the replicates. Dot or bar plots of the medians and overlaid histograms,
+      with matplotlib colour palettes and values optionally relative to a reference strain, as SVG and PNG.
+      A short Excel workbook, and a ZIP with detailed CSV tables, the gate file, a settings record for the
+      lab notebook and optionally the single-cell data.
+    </p>
+    <p>
+      <strong>Checked independently.</strong> A separate Python script reads the files again, applies the
+      saved gates with numpy and recomputes every number. On 13 of our measurements, in both channels,
+      all 25 comparisons agreed: event counts exactly, statistics within 0.01%.
+    </p>
+    <div class="note">
+      <p class="small">
+        <strong>Known limits.</strong> Values are in arbitrary units of the instrument, so they compare
+        within one experiment with the same settings; there is no bead calibration to MEF units. CV² is
+        computed from all gated cells and is sensitive to outliers — a handful of extreme events can raise
+        it markedly, so check the gates before comparing noise. There is no compensation for spectral
+        overlap, which matters only for strains carrying two fluorophores. Gates are fixed across samples
+        by design; a sample that needs its own gate should be analysed separately.
+      </p>
+    </div>
     <div class="note">
       <p class="small">
         <strong>Separate from FACS.</strong> Flow cytometry here means analytical measurement of the four
@@ -189,8 +221,12 @@
         <a href="constructs.html#facs">different construct family</a> and is planned separately.
       </p>
     </div>
+    <p style="margin-top:20px">
+      <a class="btn primary" href="flow-cytometry/">Open the flow cytometry app</a>
+      <a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/main/flow-cytometry">Source code</a>
+    </p>
     <p class="small muted">
-      Status: <span class="pill wip">In development</span>
+      Status: <span class="pill done">Published</span> &nbsp;·&nbsp; One HTML file, works offline &nbsp;·&nbsp; Runs entirely in your browser; your files are never uploaded
     </p>
   </section>
 
