@@ -122,11 +122,10 @@ body {
 }
 .nav-menu a:hover { background: var(--claude-soft); color: var(--claude-deep); }
 .nav-menu a[aria-current="page"] { background: var(--claude-soft); font-weight: 650; }
+/* On a narrow screen the menu still opens on tap-and-hold or focus; a plain tap
+   on "Results" goes to the landing page, which offers both families as cards. */
 @media (max-width: 760px) {
-  .nav-group { position: static; }
-  .nav-menu { position: static; display: block; box-shadow: none; border: 0;
-              padding: 0 0 0 10px; min-width: 0; }
-  .nav-menu a { padding: 6px 12px; font-size: 0.86rem; color: var(--muted); }
+  .nav-menu { right: auto; left: 0; }
 }
 
 /* ── layout ────────────────────────────────── */
