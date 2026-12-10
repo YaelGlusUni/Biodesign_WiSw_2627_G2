@@ -95,33 +95,65 @@
     </p>
   </section>
 
-  <!-- ─────────── codon harmoniser ─────────── -->
-  <section id="codon-harmoniser">
-    <h2>Codon harmoniser</h2>
+  <!-- ─────────── codon optimizer ─────────── -->
+  <section id="codon-optimizer">
+    <h2>Codon Optimizer</h2>
     <p class="lead" style="font-size:1.03rem">
-      A web tool for adapting a coding sequence to a new host — in development.
+      Turns an amino acid sequence into a DNA sequence you can actually order.
     </p>
     <p>
-      <strong>The problem it solves.</strong> Moving a gene into a new organism usually means recoding it,
-      and the obvious approach — swap every codon for the host's favourite — is not always the right one.
-      Codon <em>harmonisation</em> instead tries to preserve the translation-rate pattern of the original
-      gene in the new host, keeping slow stretches slow, since those can matter for how the protein folds.
+      <strong>The problem it solves.</strong> Expressing a protein in a new host means choosing a codon for
+      every residue, and the choice is not free: you want high codon adaptation, a GC content the host and
+      the synthesis vendor will accept, and no restriction sites that would wreck your cloning strategy.
+      Those goals conflict. This tool makes the trade-off explicit and shows you what each step cost.
     </p>
     <p>
-      <strong>Why we care about it.</strong> This is not an abstract concern for us. Our own red construct
-      had to be recoded for manufacturability, which cost about 0.14 of codon adaptation and became an
-      acknowledged confound in comparing green against red — described on the
-      <a href="constructs.html#build">construct designs page</a>. And in yeast, preferred codons are
-      AT-ending, so codon adaptation and GC content pull against each other: optimising one damages the
-      other. A tool that makes those trade-offs visible before you order the DNA would have saved us a
-      revision.
+      <strong>How it works.</strong> Three stages. It first picks the best-adapted codon at every position.
+      It then slides a 60-nucleotide window across the sequence and repairs any window more than ten
+      points off your GC target, worst first — accepting a swap only if it genuinely improves local GC and
+      keeps codon adaptation above a floor you set. Finally it removes forbidden motifs: selectable
+      restriction sites, homopolymer runs of six or more, and internal Shine–Dalgarno sequences for
+      bacterial hosts. Each fix is re-checked so it cannot introduce a new problem next door, and anything
+      it cannot fix is flagged rather than quietly left in.
     </p>
-    <p class="muted">
-      The tool is being built now. Like the Colony Counter, it will run entirely in the browser and be
-      published at its own address, linked from here.
+    <p>
+      <strong>What you get out.</strong> FASTA, length and GC statistics including GC by codon position, the
+      CAI, an SVG sliding-window GC chart, the codon chosen at each residue with its rank among synonyms,
+      a per-step log of what the pipeline did, and a forbidden-sequence report. Input can be single-letter,
+      three-letter or FASTA, including multi-sequence. Non-standard residues are flagged with their
+      positions rather than guessed at.
+    </p>
+    <p>
+      <strong>The codon usage data was computed, not copied.</strong> The four tables come from RefSeq and
+      CCDS coding sequences directly — 35,509 human CDSs, 27,091 mouse, 6,004 yeast and 3,887
+      <em>E. coli</em>, about 40 million codons in total, with zero translation failures on validation. The
+      scripts to re-run or regenerate them are published alongside the app.
+    </p>
+    <div class="note">
+      <p class="small">
+        <strong>Known limits, worth reading before trusting the output.</strong> CAI here is referenced to
+        genome-wide codon usage rather than to a highly-expressed reference set, so values compare between
+        runs of this tool but not with published CAI figures. There is no 5′ mRNA secondary structure
+        minimisation — for bacterial expression that is arguably a bigger determinant of yield than codon
+        adaptation, so check the first ~45 nucleotides by hand. Maximising CAI also removes natural
+        translational pauses, which can matter for co-translational folding; codon
+        <em>harmonisation</em> is not implemented. And the search is greedy and local, not a global optimum.
+      </p>
+    </div>
+    <p>
+      <strong>Why we built it.</strong> Our own red construct had to be recoded for manufacturability, which
+      cost about 0.14 of codon adaptation and became an acknowledged confound when comparing green against
+      red — described on the <a href="constructs.html#build">construct designs page</a>. In yeast,
+      preferred codons are AT-ending, so codon adaptation and GC content pull against each other, and
+      chasing one damages the other. That is exactly the trade-off this tool exposes: a GC target with a
+      CAI floor, and a log of what each repair cost.
+    </p>
+    <p style="margin-top:20px">
+      <a class="btn primary" href="codon-optimizer/">Open the Codon Optimizer</a>
+      <a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/main/codon-optimizer">Source code</a>
     </p>
     <p class="small muted">
-      Status: <span class="pill wip">In development</span>
+      Status: <span class="pill done">Published</span> &nbsp;·&nbsp; One HTML file, no backend, no dependencies &nbsp;·&nbsp; Runs entirely in your browser
     </p>
   </section>
 

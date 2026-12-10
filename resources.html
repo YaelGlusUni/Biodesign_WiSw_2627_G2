@@ -81,17 +81,29 @@
       </p>
     </div>
 
-    <div class="element" id="codon-harmoniser">
-      <h3>Codon harmoniser <span class="pill wip">In development</span></h3>
+    <div class="element" id="codon-optimizer">
+      <h3>Codon Optimizer <span class="pill done">Published</span></h3>
       <p>
-        Web tool for adapting a coding sequence to a new host while preserving the translation-rate
-        pattern of the original, rather than simply maximising codon adaptation.
+        Converts an amino acid sequence into an expression-optimised DNA sequence: CAI selection, then
+        sliding-window GC targeting against a CAI floor, then removal of restriction sites, homopolymer
+        runs and internal Shine–Dalgarno motifs. One HTML file, no backend, runs in the browser.
+      </p>
+      <p>
+        Codon usage tables computed directly from RefSeq and CCDS coding sequences for human, mouse,
+        yeast and <em>E. coli</em> — about 40 million codons, validated with zero translation failures.
+        <code>validation/</code> holds the scripts to regenerate and re-check them, and
+        <code>DATA-SOURCES.md</code> records provenance and the licensing assessment.
       </p>
       <p class="small muted">
         Relevant to: the <a href="constructs.html#build">codon adaptation confound</a> between our green
-        and red constructs.
+        and red constructs. Note it does not implement codon harmonisation — see the
+        <a href="apps.html#codon-optimizer">known limits</a>.
       </p>
-      <p><a class="btn" href="apps.html#codon-harmoniser">What it will do</a></p>
+      <p>
+        <a class="btn primary" href="codon-optimizer/">Launch</a>
+        <a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/main/codon-optimizer">Source</a>
+        <a class="btn" href="apps.html#codon-optimizer">What it does</a>
+      </p>
     </div>
 
     <div class="element" id="flow-tool">
