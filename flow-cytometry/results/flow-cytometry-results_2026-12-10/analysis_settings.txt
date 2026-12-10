@@ -1,0 +1,58 @@
+Yeast flow cytometry analysis: settings
+========================================
+
+Exported:      2026-12-10 17:54
+App build:     2026-12-10 17:21
+Population:    "singlets" (fluorescence values are computed on these events)
+
+Channels
+--------
+GFP: 488-B-A
+RFP: 561-C-A
+
+Files
+-----
+- Samples_G2 #1-2_020.fcs: 16,951 events; name "Syn_GFP"; role sample; GFP; strain / construct ""; replicate 2
+- Samples_G2 #3-2_021.fcs: 16,901 events; name "Syn_RFP"; role sample; RFP; strain / construct ""; replicate 2
+- Samples_G2 #ENO2 mNG_036.fcs: 19,482 events; name "ENO2 mNG"; role sample; GFP; strain / construct ""; replicate 1
+- Samples_G2 #SEM1 mSc_037.fcs: 20,409 events; name "SEM1 mSc"; role sample; RFP; strain / construct ""; replicate 1
+- Samples_G2#1-1_010.fcs: 26,623 events; name "Syn_GFP"; role sample; GFP; strain / construct ""; replicate 1
+- Samples_G2#2-1 #2_029.fcs: 20,481 events; name "TEF_GFP"; role sample; GFP; strain / construct ""; replicate 2
+- Samples_G2#2-1_014.fcs: 19,931 events; name "TEF_GFP"; role sample; GFP; strain / construct ""; replicate 1
+- Samples_G2#3-1_011.fcs: 19,437 events; name "Syn_RFP"; role sample; RFP; strain / construct ""; replicate 1
+- Samples_G2#4-1 #2_015.fcs: 17,672 events; name "TEF_RFP"; role sample; RFP; strain / construct ""; replicate 2
+- Samples_G2#4-1_006.fcs: 29,040 events; name "TEF_RFP"; role sample; RFP; strain / construct ""; replicate 1
+- Samples_G2#ENO2 mSc_045.fcs: 19,161 events; name "ENO2 mSc"; role sample; RFP; strain / construct ""; replicate 1
+- Samples_G2#SEM1 mNG_028.fcs: 16,387 events; name "SEM1 mNG"; role sample; GFP; strain / construct ""; replicate 1
+- Samples_G4 BY4741_046.fcs: 21,424 events; name "BY4741 (WT)"; role control
+
+Gating (one fixed set of gates for all samples)
+-----------------------------------------------
+1. "cells" (parent: All events)
+   SSC-A (biex, w = 10) vs FSC-A (biex, w = 10); polygon with 16 corners, set automatically (89 % of the events of Samples_G2 #1-2_020.fcs)
+2. "singlets" (parent: cells)   <- results population
+   histogram of SSC-W (linear); range 60160.6 to 75041.71
+The exact gates are in gates.json (load it in the Gating step with "Load gates…").
+
+Options
+-------
+Subtract autofluorescence:   yes
+% positive (> control P99):  no
+GFP values relative to:      none (a.u.)
+RFP values relative to:      none (a.u.)
+Plots show:                  each sample
+
+Non-fluorescent control
+-----------------------
+GFP channel: median 67.2, 99th percentile 154 (n = 7,643)
+RFP channel: median 17.16, 99th percentile 132.99 (n = 7,643)
+
+Methods
+-------
+Median and percentiles: linear interpolation between events (as numpy.percentile).
+gMean: geometric mean of the events > 0 (events <= 0 are left out and counted).
+Robust CV: (P84.13 - P15.87) / 2 / median.
+Noise: CV^2 = (SD / mean)^2 of all events of the population; Fano factor = variance / mean.
+Noise minus autofluorescence: (variance - variance of control) / (mean - mean of control)^2.
+Per strain / construct: mean and standard deviation (n - 1) of the replicate medians.
+Fluorescence values are in arbitrary units (a.u.) of the instrument, as stored in the FCS files.

@@ -1,0 +1,9 @@
+﻿fluorophore,channel,population,strain_construct,n_replicates,replicates,median_mean,median_sd,median_minus_autofluorescence_mean,median_minus_autofluorescence_sd,robust_cv_percent_mean,noise_cv2_mean,noise_cv2_sd,noise_cv2_minus_autofluorescence_mean,noise_cv2_minus_autofluorescence_sd
+GFP,488-B-A,singlets,ENO2 mNG,1,ENO2 mNG,40661.6,,40594.4,,30.07673,0.08959618,,0.08988968,
+GFP,488-B-A,singlets,SEM1 mNG,1,SEM1 mNG,2252.6,,2185.4,,22.06829,0.04767424,,0.05039308,
+GFP,488-B-A,singlets,Syn_GFP,2,Syn_GFP | Syn_GFP,892.5,1107.753,825.3,1107.753,33.47632,0.1156044,0.07650739,0.2990249,0.3291285
+GFP,488-B-A,singlets,TEF_GFP,2,TEF_GFP | TEF_GFP,35383.95,1440.872,35316.75,1440.872,26.94204,0.06962939,0.002440308,0.06989542,0.002443352
+RFP,561-C-A,singlets,ENO2 mSc,1,ENO2 mSc,38915.3,,38898.14,,34.02754,0.1108718,,0.1107372,
+RFP,561-C-A,singlets,SEM1 mSc,1,SEM1 mSc,460.46,,443.3,,49.51048,0.3328893,,,
+RFP,561-C-A,singlets,Syn_RFP,2,Syn_RFP | Syn_RFP,2809.95,232.5674,2792.79,232.5674,32.83894,0.1041402,0.01180712,0.0443677,0.02077461
+RFP,561-C-A,singlets,TEF_RFP,2,TEF_RFP | TEF_RFP,35.75,2.022326,18.59,2.022326,138.141,1.649067,0.06587578,,

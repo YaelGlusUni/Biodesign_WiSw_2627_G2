@@ -1,0 +1,14 @@
+﻿file,sample_name,display_name,fluorophore,construct,replicate,role
+Samples_G2 #1-2_020.fcs,G2 #1-2,Syn_GFP,GFP,,2,sample
+Samples_G2 #3-2_021.fcs,G2 #3-2,Syn_RFP,RFP,,2,sample
+Samples_G2 #ENO2 mNG_036.fcs,G2 #ENO2 mNG,ENO2 mNG,GFP,,1,sample
+Samples_G2 #SEM1 mSc_037.fcs,G2 #SEM1 mSc,SEM1 mSc,RFP,,1,sample
+Samples_G2#1-1_010.fcs,G2#1-1,Syn_GFP,GFP,,1,sample
+Samples_G2#2-1 #2_029.fcs,G2#2-1 #2,TEF_GFP,GFP,,2,sample
+Samples_G2#2-1_014.fcs,G2#2-1,TEF_GFP,GFP,,1,sample
+Samples_G2#3-1_011.fcs,G2#3-1,Syn_RFP,RFP,,1,sample
+Samples_G2#4-1 #2_015.fcs,G2#4-1 #2,TEF_RFP,RFP,,2,sample
+Samples_G2#4-1_006.fcs,G2#4-1,TEF_RFP,RFP,,1,sample
+Samples_G2#ENO2 mSc_045.fcs,G2#ENO2 mSc,ENO2 mSc,RFP,,1,sample
+Samples_G2#SEM1 mNG_028.fcs,G2#SEM1 mNG,SEM1 mNG,GFP,,1,sample
+Samples_G4 BY4741_046.fcs,g4 BY4741,BY4741 (WT),none,,1,control
