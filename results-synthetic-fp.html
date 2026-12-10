@@ -57,11 +57,11 @@
   <section class="contents" aria-label="On this page">
     <h2>On this page</h2>
     <ol>
-      <li><a href="#reading">How to read these numbers</a></li>
       <li>
         <a href="#measurements">The measurements</a>
         <ol class="sub">
-          <li><a href="#imaging">Fluorescence microscopy</a></li>
+          <li><a href="#imaging">Fluorescence microscopy</a>
+            <span class="small muted"> — including <a href="#reading">how to read these numbers</a></span></li>
           <li><a href="#growth">Growth curves</a></li>
           <li><a href="#flow">Flow cytometry</a></li>
         </ol>
@@ -71,8 +71,26 @@
     </ol>
   </section>
 
-  <section id="reading">
-    <h2>How to read these numbers</h2>
+  <!-- ─────────── imaging ─────────── -->
+  <section id="measurements">
+    <h2>The measurements</h2>
+    <p class="lead" style="font-size:1.05rem">
+      Three measurements on the same four constructs: how much reporter each makes and where it sits in
+      the cell, whether carrying the construct costs the cells any growth, and how uniform expression is
+      across a population.
+    </p>
+  </section>
+
+  <section id="imaging" class="subsection">
+    <h3 class="subhead">Fluorescence microscopy <span class="pill done">Complete</span></h3>
+    <p>
+      60× widefield imaging of GFP, mCherry, BFP and brightfield channels. Cells were segmented with
+      Cellpose on the brightfield image, with touching pairs classified as either mother-and-bud —
+      merged into one cell — or optical overlap, in which case both cells were excluded. Processed with
+      our <a href="apps.html#pipelines">imaging pipeline</a>.
+    </p>
+
+    <h4 id="reading" style="margin-top:28px">How to read these numbers</h4>
     <p>
       Signal is reported as a percentage of a <strong>mix reference</strong> — wells containing a
       GFP×RFP mixed population imaged on the same plate — rather than in raw camera units, so that
@@ -101,7 +119,7 @@
       </p>
     </div>
 
-    <h3 style="margin-top:30px">What the two wells of each construct actually are</h3>
+    <h4 style="margin-top:28px">What the two wells of each construct actually are</h4>
     <p>
       This differs between the synthetic and the TEF constructs, and it governs what the pair of wells
       can tell us. It applies to our group's wells specifically.
@@ -144,26 +162,6 @@
         BFP-positive and still carry a misassembled or truncated reporter cassette.
       </p>
     </div>
-  </section>
-
-  <!-- ─────────── imaging ─────────── -->
-  <section id="measurements">
-    <h2>The measurements</h2>
-    <p class="lead" style="font-size:1.05rem">
-      Three measurements on the same four constructs: how much reporter each makes and where it sits in
-      the cell, whether carrying the construct costs the cells any growth, and how uniform expression is
-      across a population.
-    </p>
-  </section>
-
-  <section id="imaging" class="subsection">
-    <h3 class="subhead">Fluorescence microscopy <span class="pill done">Complete</span></h3>
-    <p>
-      60× widefield imaging of GFP, mCherry, BFP and brightfield channels. Cells were segmented with
-      Cellpose on the brightfield image, with touching pairs classified as either mother-and-bud —
-      merged into one cell — or optical overlap, in which case both cells were excluded. Processed with
-      our <a href="apps.html#pipelines">imaging pipeline</a>.
-    </p>
 
     <h4 style="margin-top:28px">Per-cell signal, green channel</h4>
     <figure style="margin:0 0 10px">
