@@ -7,7 +7,7 @@
 <title>Synthetic FP results — Biodesign WiSe 2026/27, Group 2</title>
 <meta name="description" content="Imaging, growth curve and flow cytometry results for the four Synthetic FP constructs, with interpretation.">
 <link rel="icon" href="assets/yeast-pair.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
 
@@ -58,31 +58,36 @@
     <h2>On this page</h2>
     <ol>
       <li>
-        <a href="#measurements">The measurements</a>
+        <a href="#imaging">Fluorescence microscopy</a>
         <ol class="sub">
-          <li><a href="#imaging">Fluorescence microscopy</a>
-            <span class="small muted"> — including <a href="#reading">how to read these numbers</a></span></li>
-          <li><a href="#growth">Growth curves</a></li>
-          <li><a href="#flow">Flow cytometry</a></li>
+          <li><a href="#reading">Normalisation and controls</a></li>
+          <li><a href="#imaging-results">Results</a></li>
+          <li><a href="#imaging-caveats">Caveats</a></li>
         </ol>
       </li>
-      <li><a href="#interpretation">Interpretation</a></li>
+      <li>
+        <a href="#growth">Growth curves</a>
+        <ol class="sub">
+          <li><a href="#growth-method">Normalisation and controls</a></li>
+          <li><a href="#growth-results">Results</a></li>
+          <li><a href="#growth-caveats">Caveats</a></li>
+        </ol>
+      </li>
+      <li>
+        <a href="#flow">Flow cytometry</a>
+        <ol class="sub">
+          <li><a href="#flow-method">Normalisation and controls</a></li>
+          <li><a href="#flow-results">Results</a></li>
+        </ol>
+      </li>
+      <li><a href="#interpretation">Interpretation across the measurements</a></li>
       <li><a href="#data">Data and downloads</a></li>
     </ol>
   </section>
 
   <!-- ─────────── imaging ─────────── -->
-  <section id="measurements">
-    <h2>The measurements</h2>
-    <p class="lead" style="font-size:1.05rem">
-      Three measurements on the same four constructs: how much reporter each makes and where it sits in
-      the cell, whether carrying the construct costs the cells any growth, and how uniform expression is
-      across a population.
-    </p>
-  </section>
-
-  <section id="imaging" class="subsection">
-    <h3 class="subhead">Fluorescence microscopy <span class="pill done">Complete</span></h3>
+  <section id="imaging">
+    <h2><span class="secnum">1</span>Fluorescence microscopy <span class="pill done">Complete</span></h2>
     <p>
       60× widefield imaging of GFP, mCherry, BFP and brightfield channels. Cells were segmented with
       Cellpose on the brightfield image, with touching pairs classified as either mother-and-bud —
@@ -90,32 +95,25 @@
       our <a href="apps.html#pipelines">imaging pipeline</a>.
     </p>
 
-    <h4 id="reading" style="margin-top:28px">How to read these numbers</h4>
+    <h3 id="reading">How the data were normalised, and the controls</h3>
     <p>
       Signal is reported as a percentage of a <strong>mix reference</strong> — wells containing a
       GFP×RFP mixed population imaged on the same plate — rather than in raw camera units, so that
       values are comparable between fields and sessions. Every image is dark-corrected and flat-field
       corrected, and the autofluorescence of untransformed BY4741 cells is subtracted.
     </p>
+    <p>
+      <strong>The controls on the plate.</strong> Untransformed <strong>BY4741</strong> gives the
+      autofluorescence floor, subtracted from every channel. <strong>ENO2</strong> fusions are
+      cytoplasmic and set the baseline for the nuclear measurement in each channel.
+      <strong>SEM1</strong> fusions provide a second, lower-expressing reference, and the
+      <strong>GFP×RFP mix</strong> wells are the reference every percentage is measured against.
+    </p>
     <div class="note">
-      <p>
-        <strong>Three things to keep in mind.</strong>
-      </p>
       <p class="small">
-        <strong>1.</strong> GFP and mCherry percentages are relative to <em>different</em> references and are
-        not comparable with each other. A green construct at 100% and a red construct at 100% are not
-        equally bright — only comparisons within a channel are meaningful.
-      </p>
-      <p class="small">
-        <strong>2.</strong> Nuclear percentage is marker-free, measured as the signal in a 0.9 µm disk at
-        the brightest spot in each cell, from 2D widefield images. Out-of-focus cytoplasm above and below
-        the nucleus adds to that disk. Read these values against the cytoplasmic ENO2 control in the same
-        channel, not as true nuclear fractions.
-      </p>
-      <p class="small">
-        <strong>3.</strong> Only cells passing quality control are analysed: not at the image edge, not
-        optically overlapping, 8–100 µm², not saturated, and for the Syn and TEF constructs also
-        BFP-positive.
+        <strong>Which cells are counted.</strong> Only cells passing quality control: not at the image
+        edge, not optically overlapping, 8–100 µm², not saturated, and for the Syn and TEF constructs
+        also BFP-positive.
       </p>
     </div>
 
@@ -154,16 +152,9 @@
       </p>
     </div>
 
-    <div class="note">
-      <p class="small">
-        <strong>What BFP-positive does and does not prove.</strong> The TagBFP marker sits on fragment p1f1,
-        not on our cassette p1f2. A BFP-positive cell therefore shows that integration at the locus
-        happened — but it does not show that <em>our</em> fragment assembled correctly. A colony can be
-        BFP-positive and still carry a misassembled or truncated reporter cassette.
-      </p>
-    </div>
+    <h3 id="imaging-results" style="margin-top:34px">Results</h3>
 
-    <h4 style="margin-top:28px">Per-cell signal, green channel</h4>
+    <h4>Per-cell signal, green channel</h4>
     <figure style="margin:0 0 10px">
       <img src="figures/fig_fold_change_GFP.png" alt="Box and scatter plot of per-cell GFP signal as fold change against the mix reference, for SynGFP replicates 1 and 2, TEFGFP replicates 1 and 2, and the ENO2-mNG and SEM1-mNG fusion controls, on a log scale." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
       <figcaption class="small muted" style="margin-top:8px">
@@ -308,15 +299,43 @@
       is not a meaningful single value. The TEF rows are one colony seeded into two wells.
       Full per-well and per-strain tables are <a href="#data">below</a>.
     </p>
+
+    <h3 id="imaging-caveats" style="margin-top:34px">Caveats for this measurement</h3>
+    <div class="note">
+      <p class="small">
+        <strong>Green and red cannot be compared with each other.</strong> GFP and mCherry percentages are
+        relative to <em>different</em> references. A green construct at 100% and a red construct at 100%
+        are not equally bright — only comparisons within a channel are meaningful.
+      </p>
+      <p class="small">
+        <strong>Nuclear percentage is marker-free.</strong> It is the signal in a 0.9 µm disk at the
+        brightest spot in each cell, from 2D widefield images, so out-of-focus cytoplasm above and below
+        the nucleus adds to that disk. Read these values against the cytoplasmic ENO2 control in the same
+        channel, not as true nuclear fractions.
+      </p>
+      <p class="small">
+        <strong>BFP-positive does not verify our cassette.</strong> The TagBFP marker sits on fragment
+        p1f1, not on our cassette p1f2. A BFP-positive cell shows that integration at the locus happened,
+        but not that <em>our</em> fragment assembled correctly — a colony can be BFP-positive and still
+        carry a misassembled or truncated reporter cassette.
+      </p>
+    </div>
+
   </section>
 
   <!-- ─────────── growth ─────────── -->
-  <section id="growth" class="subsection">
-    <h3 class="subhead">Growth curves <span class="pill wip">First plate measured</span></h3>
+  <section id="growth">
+    <h2><span class="secnum">2</span>Growth curves <span class="pill wip">First plate measured</span></h2>
     <p>
       Exponential-phase doubling times from a Tecan Spark OD600 time course, to check whether carrying
       and expressing a reporter construct costs the cells anything in growth rate — which would confound
       the fluorescence comparison if the strains grew at different speeds.
+    </p>
+    <h3 id="growth-method">How the data were normalised, and the controls</h3>
+    <p>
+      <strong>Blank.</strong> Well B6 was used as the blank and subtracted at every time point — never
+      divided by, which would distort the exponential fit. <strong>Control strain.</strong> Untransformed
+      BY4741 in wells A5 and A6 gives the wild-type growth rate the four constructs are measured against.
     </p>
     <p class="small muted">
       24-well plate, one culture per well, 30 °C, read every 5 minutes for 19.9 hours, started
@@ -327,7 +346,9 @@
       and no well was flagged.
     </p>
 
-    <h4 style="margin-top:28px">Doubling times</h4>
+    <h3 id="growth-results" style="margin-top:34px">Results</h3>
+
+    <h4>Doubling times</h4>
     <figure style="margin:0 0 18px">
       <img src="figures/fig_doubling_times.png" alt="Bar chart of exponential-phase doubling time per strain: syn-GFP 1.31 hours, TEF-GFP 1.31, syn-RFP 1.35, TEF-RFP 1.33, and wild-type BY4741 1.35 hours, with the two wild-type wells shown as individual points." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
       <figcaption class="small muted" style="margin-top:8px">
@@ -361,6 +382,7 @@
       lag rather than slower growth.
     </p>
 
+    <h3 id="growth-caveats" style="margin-top:34px">Caveats for this measurement</h3>
     <div class="note">
       <p class="small">
         <strong>What this rules out, and what it does not.</strong> It rules out growth rate as an explanation
@@ -394,8 +416,8 @@
   </section>
 
   <!-- ─────────── flow ─────────── -->
-  <section id="flow" class="subsection">
-    <h3 class="subhead">Flow cytometry <span class="pill wip">In progress</span></h3>
+  <section id="flow">
+    <h2><span class="secnum">3</span>Flow cytometry <span class="pill wip">In progress</span></h2>
     <p>
       Flow cytometry on the same four Synthetic FP constructs, giving a fluorescence value for tens of
       thousands of cells per sample. This is the measurement that speaks to cell-to-cell variability,
@@ -407,12 +429,20 @@
       thousands of cells will show immediately whether the population is bimodal, and whether the two
       wells differ in the fraction of expressing cells or in the brightness of those cells.
     </p>
+    <h3 id="flow-method">How the data will be normalised, and the controls</h3>
+    <p class="muted">
+      To be set out here once the runs are done: the gating, the autofluorescence control, and what each
+      distribution is normalised against. As with the microscopy, values will only be comparable within
+      a channel.
+    </p>
+
+    <h3 id="flow-results" style="margin-top:34px">Results</h3>
     <p class="muted">Analysis tool and results to follow.</p>
   </section>
 
   <!-- ─────────── facs ─────────── -->
   <section id="interpretation">
-    <h2>Interpretation</h2>
+    <h2>Interpretation across the measurements</h2>
     <p>
       How much weight each result carries depends on how many independent colonies stand behind it, so
       that is stated with each one.
