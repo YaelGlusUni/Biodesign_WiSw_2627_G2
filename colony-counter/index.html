@@ -62,6 +62,7 @@
         <button data-mode="plate">Plate edge</button>
         <button data-mode="edit">Add / remove</button>
         <button data-mode="region">Mark fraction</button>
+        <button data-mode="exclude">Exclude</button>
       </div>
       <div class="seg small" id="shapeSeg" hidden>
         <button data-shape="free">Freehand</button>
@@ -97,6 +98,11 @@
         <button id="btnCount" class="btn primary">Count colonies</button>
       </div>
       <div id="countNote" class="muted small"></div>
+      <div id="exclRow" class="excl-row" hidden>
+        <span id="exclText"></span>
+        <button id="btnClearExcl" class="linkbtn">Restore all</button>
+      </div>
+      <p class="muted small tip">Writing or a label counted as colonies? Use <b>Exclude</b> and draw around it.</p>
       <details id="settings">
         <summary>Detection settings</summary>
         <div class="setting"><span>Colonies are</span>
@@ -110,11 +116,10 @@
         <label class="setting"><span>Smallest colony <b id="vMin"></b></span>
           <input type="range" id="sMin" min="2" max="40" step="1"></label>
         <label class="setting"><span>Largest colony <b id="vMax"></b></span>
-          <input type="range" id="sMax" min="20" max="300" step="5"></label>
+          <input type="range" id="sMax" min="20" max="400" step="5"></label>
         <label class="setting"><span>Ignore plate rim <b id="vEdge"></b></span>
           <input type="range" id="sEdge" min="0" max="15" step="1"></label>
         <label class="check"><input type="checkbox" id="cSplit"> Split touching colonies (estimated by size)</label>
-        <label class="check"><input type="checkbox" id="cSmooth"> Ignore tiny specks</label>
         <button id="btnResetSettings" class="linkbtn">Reset to defaults</button>
       </details>
     </div>

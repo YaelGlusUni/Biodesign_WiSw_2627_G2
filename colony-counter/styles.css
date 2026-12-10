@@ -134,6 +134,9 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .big { font-size: 2.6rem; font-weight: 720; line-height: 1.1; font-variant-numeric: tabular-nums; }
 #countNote { margin-top: 4px; min-height: 1.1em; }
 #countNote.warn { color: #a86400; font-weight: 600; }
+.excl-row { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; color: #b03a2e; font-weight: 600; }
+.excl-row .linkbtn { min-height: 36px; padding: 4px; }
+.tip { margin: 6px 0 0; }
 
 details { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 6px; }
 summary { min-height: 40px; display: flex; align-items: center; font-weight: 600; color: var(--accent); cursor: pointer; list-style: none; }

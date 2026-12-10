@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colony Counter – accuracy tests</title>
+<style>
+  body { font: 14px system-ui, sans-serif; margin: 20px; }
+  table { border-collapse: collapse; margin-top: 10px; }
+  td, th { border: 1px solid #ccc; padding: 5px 10px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  canvas { max-width: 420px; margin: 6px; border: 1px solid #ccc; }
+</style>
+</head>
+<body>
+<h1>Colony detection accuracy (synthetic plates)</h1>
+<p>Each plate has known colony positions. A detection counts as correct if it lies within a colony; extra detections are false positives (FP); missed colonies are false negatives (FN).</p>
+<table id="out"><tr><th>Plate</th><th>Truth</th><th>Counted</th><th>Correct</th><th>FP</th><th>FP on text</th><th>FN</th><th>Error</th><th>ms</th></tr></table>
+<div id="pics"></div>
+<script src="../counter.js"></script>
+<script>
+'use strict';
+// ?old → the original app defaults; otherwise the current defaults
+const OLD = { polarity: 'auto', sensitivity: 6, minDiam: 5, maxDiam: 90, edgeMargin: 4, split: true, smooth: true };
+const Q = new URLSearchParams(location.search);
+const NEW = { polarity: 'auto', sensitivity: 6, minDiam: +(Q.get('min') || 3), maxDiam: +(Q.get('maxd') || 120), edgeMargin: 4, split: true };
+const SETTINGS = Q.has('old') ? OLD : NEW;
+const MAX_SIDE = +(Q.get('max') || 2000);
+
+function makePlate(o) {
+  const W = o.W || 4000, H = o.H || 3000, R = o.R || 1300, cx = W / 2 + 20, cy = H / 2 - 10;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  let seed = o.seed || 1;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  g.fillStyle = '#1d2226'; g.fillRect(0, 0, W, H);
+  g.beginPath(); g.arc(cx, cy, R + 40, 0, 7); g.fillStyle = '#5d6469'; g.fill();
+  g.beginPath(); g.arc(cx, cy, R + 20, 0, 7); g.fillStyle = '#9aa1a4'; g.fill();
+  const agar = g.createRadialGradient(cx - R * 0.2, cy - R * 0.25, 40, cx, cy, R);
+  agar.addColorStop(0, o.agar0 || '#d9b36a'); agar.addColorStop(1, o.agar1 || '#b38a45');
+  g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fillStyle = agar; g.fill();
+
+  // handwritten label on the plate (seen through the agar: dark, slightly blurred)
+  const boxes = [];
+  if (o.text) {
+    g.save();
+    g.filter = 'blur(2px)';
+    g.fillStyle = o.ink || 'rgba(20,28,60,0.85)';
+    g.textBaseline = 'top';
+    const lines = o.text;
+    lines.forEach((t, i) => {
+      const size = R * (i ? 0.09 : 0.12);
+      g.font = `bold ${size}px "Segoe Print","Comic Sans MS",cursive`;
+      const x = cx - R * 0.6, y = cy - R * 0.55 + i * size * 1.5;
+      g.fillText(t, x, y);
+      boxes.push({ x0: x - 10, y0: y - 10, x1: x + g.measureText(t).width + 10, y1: y + size * 1.3 + 10 });
+    });
+    g.restore();
+  }
+  const onText = (x, y, pad = 0) => boxes.some(b => x > b.x0 - pad && x < b.x1 + pad && y > b.y0 - pad && y < b.y1 + pad);
+
+  const truth = [];
+  let tries = 0;
+  while (truth.length < o.n && tries++ < o.n * 200) {
+    let x, y; const r = o.rMin + rnd() * (o.rMax - o.rMin);
+    if (truth.length && rnd() < (o.touch || 0.12)) {
+      const p = truth[Math.floor(rnd() * truth.length)], a = rnd() * Math.PI * 2;
+      x = p.x + Math.cos(a) * (p.r + r) * 0.92; y = p.y + Math.sin(a) * (p.r + r) * 0.92;
+    } else {
+      const a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * (R - 50);
+      x = cx + Math.cos(a) * d; y = cy + Math.sin(a) * d;
+    }
+    if (Math.hypot(x - cx, y - cy) > R * 0.94 - r) continue;
+    if (onText(x, y, r + 6)) continue;
+    if (truth.some(p => Math.hypot(p.x - x, p.y - y) < (p.r + r) * 0.82)) continue;
+    truth.push({ x, y, r });
+    const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+    gr.addColorStop(0, o.col0 || '#fffaf0'); gr.addColorStop(0.75, o.col1 || '#f0e2bc'); gr.addColorStop(1, 'rgba(235,220,180,0.35)');
+    g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = gr; g.fill();
+  }
+  const id = g.getImageData(0, 0, W, H), d = id.data;
+  for (let i = 0; i < d.length; i += 4) { const e = (rnd() - 0.5) * (o.noise || 14); d[i] += e; d[i + 1] += e; d[i + 2] += e; }
+  g.putImageData(id, 0, 0);
+  // downscale exactly like the app does
+  const k = Math.min(1, MAX_SIDE / Math.max(W, H));
+  const wc = document.createElement('canvas'); wc.width = Math.round(W * k); wc.height = Math.round(H * k);
+  const wg = wc.getContext('2d', { willReadFrequently: true }); wg.drawImage(c, 0, 0, wc.width, wc.height);
+  const sc = (b) => ({ x0: b.x0 * k, y0: b.y0 * k, x1: b.x1 * k, y1: b.y1 * k });
+  const kb = boxes.map(sc);
+  return {
+    canvas: wc, imageData: wg.getImageData(0, 0, wc.width, wc.height),
+    plate: { cx: cx * k, cy: cy * k, r: (R + 6) * k },
+    truth: truth.map(t => ({ x: t.x * k, y: t.y * k, r: t.r * k })),
+    onText: (x, y, pad = 0) => kb.some(b => x > b.x0 - pad && x < b.x1 + pad && y > b.y0 - pad && y < b.y1 + pad),
+  };
+}
+
+function score(det, truth, onText) {
+  const used = new Uint8Array(truth.length);
+  let tp = 0, fp = 0, fpText = 0;
+  for (const c of det) {
+    let best = -1, bd = Infinity;
+    truth.forEach((t, i) => { if (used[i]) return; const d = Math.hypot(t.x - c.x, t.y - c.y); if (d < Math.max(t.r * 1.05, 3) && d < bd) { bd = d; best = i; } });
+    if (best >= 0) { used[best] = 1; tp++; } else { fp++; if (onText(c.x, c.y, 15)) fpText++; }
+  }
+  return { tp, fp, fpText, fn: truth.length - tp };
+}
+
+const CASES = [
+  { name: 'Sparse, no text', n: 160, rMin: 12, rMax: 32, seed: 3 },
+  { name: 'Sparse + marker text', n: 160, rMin: 12, rMax: 32, seed: 5, text: ['E. coli 10-4 #2', '10.12 YG'] },
+  { name: 'Dense small colonies', n: 900, rMin: 5, rMax: 10, seed: 11, touch: 0.25 },
+  { name: 'Dense small + text', n: 800, rMin: 5, rMax: 10, seed: 13, touch: 0.25, text: ['B. sub 10-6', 'rep 3 / LB'] },
+  { name: 'Very dense tiny', n: 1600, rMin: 4, rMax: 7, seed: 17, touch: 0.3 },
+  { name: 'Faint small colonies', n: 600, rMin: 4, rMax: 9, seed: 23, touch: 0.2, col0: '#ecd29c', col1: '#e2c487' },
+  { name: 'Dark colonies + black marker', n: 300, rMin: 6, rMax: 22, seed: 19, touch: 0.2, text: ['S. aureus', 'plate 4'], ink: 'rgba(10,10,15,0.9)', col0: '#7a5426', col1: '#8c6330' },
+  { name: 'Mixed sizes + red ink', n: 400, rMin: 4, rMax: 28, seed: 29, touch: 0.2, text: ['K12 dil 10-5', 'YG 3'], ink: 'rgba(150,20,30,0.85)' },
+];
+
+window.results = [];
+for (const cs of CASES) {
+  const P = makePlate(cs);
+  const t0 = performance.now();
+  const res = ColonyCounter.detect(P.imageData, P.plate, SETTINGS);
+  const ms = Math.round(performance.now() - t0);
+  const det = res.colonies.flatMap(c => Array.from({ length: c.n }, () => c));
+  const s = score(det, P.truth, P.onText);
+  const counted = det.length, err = ((counted - P.truth.length) / P.truth.length * 100).toFixed(1) + '%';
+  window.results.push({ name: cs.name, truth: P.truth.length, counted, ...s, err, ms });
+  const tr = document.createElement('tr');
+  tr.innerHTML = [cs.name, P.truth.length, counted, s.tp, s.fp, s.fpText, s.fn, err, ms].map(v => `<td>${v}</td>`).join('');
+  document.querySelector('#out').appendChild(tr);
+  // picture with detections
+  const g = P.canvas.getContext('2d');
+  g.lineWidth = 3;
+  for (const c of res.colonies) { g.strokeStyle = '#00e676'; g.beginPath(); g.arc(c.x, c.y, Math.max(c.r + 3, 6), 0, 7); g.stroke(); }
+  const pic = document.createElement('canvas'); pic.width = 1100; pic.height = 1000;
+  pic.getContext('2d').drawImage(P.canvas, 0, 0, 1100, 1000);
+  pic.title = cs.name; pic.id = 'pic' + window.results.length;
+  document.querySelector('#pics').appendChild(pic);
+}
+// debugging helper: dbg(caseIndex) → details of false positives / misses
+window.dbg = (ci, set = SETTINGS) => {
+  const P = makePlate(CASES[ci]); const res = ColonyCounter.detect(P.imageData, P.plate, set);
+  const used = new Set(), fps = [];
+  for (const c of res.colonies) { const t = P.truth.findIndex((t, j) => !used.has(j) && Math.hypot(t.x - c.x, t.y - c.y) < Math.max(t.r * 1.05, 3)); if (t < 0) fps.push(c); else used.add(t); }
+  const fns = P.truth.filter((t, j) => !used.has(j));
+  const q = a => a.length ? [Math.min(...a), a.sort((x, y) => x - y)[a.length >> 1], Math.max(...a)].map(v => +v.toFixed(1)) : [];
+  const dd = P.imageData.data, W = P.imageData.width;
+  const gray = (x, y) => { const p = (Math.round(y) * W + Math.round(x)) * 4; return 0.299 * dd[p] + 0.587 * dd[p + 1] + 0.114 * dd[p + 2]; };
+  return { stats: res.stats, fp: fps.length, fpR: q(fps.map(c => c.r)), fpSample: fps.slice(0, 5).map(c => [c.x | 0, c.y | 0, +c.r.toFixed(1), c.area | 0]),
+    fn: fns.length, fnR: q(fns.map(t => t.r)), truthR: q(P.truth.map(t => t.r)),
+    fnContrast: q(fns.map(t => gray(t.x, t.y) - gray(t.x + t.r * 2.5, t.y))), allContrast: q(P.truth.map(t => gray(t.x, t.y) - gray(t.x + t.r * 2.5, t.y))),
+    fnDistFromCentre: q(fns.map(t => Math.hypot(t.x - P.plate.cx, t.y - P.plate.cy) / P.plate.r)) };
+};
+document.title = 'done';
+</script>
+</body>
+</html>

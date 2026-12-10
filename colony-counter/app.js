@@ -3,10 +3,11 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
 
-  const MAX_SIDE = 2000;   // working resolution (long side, px)
+  const MAX_SIDE = 2800;   // working resolution (long side, px) – high enough for tiny colonies
   const COLORS = ['#ff4d8d', '#3da5ff', '#ffb020', '#a070ff', '#19c3b0', '#ff7a3d', '#9be03c'];
-  const DEFAULTS = { polarity: 'auto', sensitivity: 6, minDiam: 5, maxDiam: 90, edgeMargin: 4, split: true, smooth: true };
+  const DEFAULTS = { polarity: 'auto', sensitivity: 6, minDiam: 4, maxDiam: 150, edgeMargin: 4, split: true };
   const HINTS = {
+    exclude: 'Draw around writing, labels or scratches to ignore them · tap an excluded area to bring it back',
     view: 'Drag to move · pinch or scroll to zoom',
     plate: 'Drag the yellow circle onto the inside edge of the plate · drag the handle or the edge to resize',
     edit: 'Tap a marked colony to remove it · tap empty agar to add a missed colony',
@@ -17,7 +18,7 @@
   /* ───────────── state ───────────── */
   const S = {
     img: null, imgData: null, W: 0, H: 0,
-    plate: null, colonies: [], removed: [], regions: [],
+    plate: null, colonies: [], removed: [], regions: [], excluded: [],
     counted: false, stale: false, stats: null,
     mode: 'view', shape: 'free',
     view: { s: 1, tx: 0, ty: 0 }, needFit: false,
@@ -203,6 +204,23 @@
       }
     }
 
+    // excluded areas (writing, labels, scratches)
+    for (const ex of S.excluded) {
+      c.beginPath();
+      ex.forEach((p, j) => (j ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)));
+      c.closePath();
+      c.fillStyle = 'rgba(15,15,18,0.55)'; c.fill();
+      c.save(); c.clip();
+      const b = bbox(ex), stp = 10 * px;
+      c.beginPath();
+      for (let t = b.x0 - (b.y1 - b.y0); t < b.x1; t += stp) { c.moveTo(t, b.y1); c.lineTo(t + (b.y1 - b.y0), b.y0); }
+      c.lineWidth = 1.5 * px; c.strokeStyle = 'rgba(255,90,90,0.55)'; c.stroke();
+      c.restore();
+      c.setLineDash([6 * px, 4 * px]); c.lineWidth = 2 * px; c.strokeStyle = '#ff5a5a';
+      c.beginPath(); ex.forEach((p, j) => (j ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y))); c.closePath(); c.stroke();
+      c.setLineDash([]);
+    }
+
     // fractions
     for (const r of S.regions) {
       c.beginPath();
@@ -357,6 +375,32 @@
       return pan;
     }
     if (S.mode === 'edit') return { type: 'edit', move: panMove, end(q) { if (isTap(q)) toggleColony(ip); } };
+    if (S.mode === 'exclude') {
+      S.draft = { type: 'free', pts: [ip] };
+      return {
+        type: 'draw',
+        move(q) {
+          if (Math.hypot(q.x - p.x, q.y - p.y) > 8) moved = true;
+          const iq = toImg(q), last = S.draft.pts[S.draft.pts.length - 1];
+          if (Math.hypot(iq.x - last.x, iq.y - last.y) * S.view.s > 3) { S.draft.pts.push(iq); draw(); }
+        },
+        end(q) {
+          const pts = S.draft.pts; S.draft = null;
+          if (isTap(q)) {                     // tap inside an excluded area → restore it
+            const i = S.excluded.findIndex((ex) => pip(ip.x, ip.y, ex));
+            if (i >= 0) { pushUndo(); S.excluded.splice(i, 1); runCount({ undo: false }); }
+            else draw();
+            return;
+          }
+          if (pts.length >= 6 && polyArea(pts) * S.view.s * S.view.s > 300) {
+            pushUndo();
+            S.excluded.push(decimate(pts));
+            runCount({ undo: false });
+          } else { draw(); toast('Draw a loop around the writing you want to ignore'); }
+        },
+        cancel() { S.draft = null; draw(); },
+      };
+    }
     if (S.mode === 'region') {
       if (S.shape === 'circle') {
         S.draft = { type: 'circle', c: ip, r: 0 };
@@ -389,7 +433,7 @@
   }
 
   /* ───────────── editing ───────────── */
-  function snapshot() { return JSON.stringify({ c: S.colonies, rm: S.removed, rg: S.regions, n: S.regionNum }); }
+  function snapshot() { return JSON.stringify({ c: S.colonies, rm: S.removed, rg: S.regions, n: S.regionNum, ex: S.excluded }); }
   function pushUndo() {
     S.undo.push(snapshot());
     if (S.undo.length > 50) S.undo.shift();
@@ -400,7 +444,7 @@
     const s = S.undo.pop();
     if (!s) return;
     const o = JSON.parse(s);
-    S.colonies = o.c; S.removed = o.rm; S.regions = o.rg; S.regionNum = o.n;
+    S.colonies = o.c; S.removed = o.rm; S.regions = o.rg; S.regionNum = o.n; S.excluded = o.ex || [];
     $('#btnUndo').disabled = !S.undo.length;
     markDirty(); refresh();
   }
@@ -453,13 +497,13 @@
   function refresh() { recalc(); updatePanel(); draw(); }
 
   /* ───────────── counting ───────────── */
-  async function runCount() {
+  async function runCount({ undo = true } = {}) {
     if (!S.img || !S.plate) return;
     busy(true, 'Counting colonies…');
     await nextFrame();
     try {
-      const res = ColonyCounter.detect(S.imgData, S.plate, S.settings);
-      if (S.counted) pushUndo(); else markDirty();
+      const res = ColonyCounter.detect(S.imgData, S.plate, { ...S.settings, exclude: S.excluded });
+      if (S.counted && undo) pushUndo(); else markDirty();
       const manual = S.colonies.filter((c) => c.src === 'manual');
       const auto = res.colonies.filter((c) => !S.removed.some((r) => Math.hypot(r.x - c.x, r.y - c.y) < Math.max(c.r, 5)));
       S.colonies = auto.concat(manual);
@@ -491,6 +535,9 @@
       if (S.stats && S.stats.polarity) parts.push(`colonies ${S.stats.polarity > 0 ? 'lighter' : 'darker'} than agar`);
       note.textContent = parts.join(' · ');
     } else note.textContent = '';
+    const nx = S.excluded.length;
+    $('#exclRow').hidden = !nx;
+    $('#exclText').textContent = `${nx} area${nx > 1 ? 's' : ''} excluded from counting`;
     renderRegions();
   }
 
@@ -542,7 +589,7 @@
     $('#sMin').value = st.minDiam; $('#vMin').textContent = st.minDiam + ' px';
     $('#sMax').value = st.maxDiam; $('#vMax').textContent = st.maxDiam + ' px';
     $('#sEdge').value = st.edgeMargin; $('#vEdge').textContent = st.edgeMargin + '%';
-    $('#cSplit').checked = st.split; $('#cSmooth').checked = st.smooth;
+    $('#cSplit').checked = st.split;
     for (const b of $$('#polSeg button')) b.classList.toggle('on', b.dataset.pol === st.polarity);
   }
   function settingChanged() {
@@ -555,7 +602,10 @@
     $(id).addEventListener('change', settingChanged);
   }
   $('#cSplit').addEventListener('change', (e) => { S.settings.split = e.target.checked; settingChanged(); });
-  $('#cSmooth').addEventListener('change', (e) => { S.settings.smooth = e.target.checked; settingChanged(); });
+  $('#btnClearExcl').addEventListener('click', () => {
+    if (!S.excluded.length) return;
+    pushUndo(); S.excluded = []; runCount({ undo: false });
+  });
   $('#polSeg').addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
     S.settings.polarity = b.dataset.pol; settingChanged();
@@ -626,7 +676,7 @@
   async function startNew(src, meta = {}) {
     setImage(src);
     S.rec = { id: null, name: meta.name || '', notes: meta.notes || '', dilution: '', volume: '', created: Date.now() };
-    S.colonies = []; S.removed = []; S.regions = []; S.regionNum = 1;
+    S.colonies = []; S.removed = []; S.regions = []; S.excluded = []; S.regionNum = 1;
     S.counted = false; S.stale = false; S.stats = null; S.undo = []; S.draft = null;
     S.settings = { ...DEFAULTS };
     $('#btnUndo').disabled = true;
@@ -696,7 +746,7 @@
         ...S.rec, id: S.rec.id || uid(), image, updated: Date.now(),
         plate: { ...S.plate }, colonies: S.colonies.map(plainColony), removed: S.removed,
         regions: S.regions.map((r) => ({ name: r.name, color: r.color, pts: r.pts, frac: r.frac })),
-        regionNum: S.regionNum, settings: S.settings, counted: S.counted, stats: S.stats,
+        regionNum: S.regionNum, excluded: S.excluded, settings: S.settings, counted: S.counted, stats: S.stats,
         total: sumN(S.colonies), thumb: makeThumb(),
       };
       await DB.put(rec);
@@ -722,6 +772,7 @@
       S.rec = rec; S.plate = { ...rec.plate };
       S.colonies = rec.colonies.map((c) => ({ ...c })); S.removed = rec.removed || [];
       S.regions = rec.regions.map((r) => ({ ...r })); S.regionNum = rec.regionNum || S.regions.length + 1;
+      S.excluded = rec.excluded || [];
       S.settings = { ...DEFAULTS, ...rec.settings }; S.stats = rec.stats || null;
       S.counted = rec.counted !== false; S.stale = false; S.undo = []; S.draft = null;
       $('#btnUndo').disabled = true;
@@ -886,6 +937,17 @@
     const agar = g.createRadialGradient(cx - 120, cy - 140, 40, cx, cy, R);
     agar.addColorStop(0, '#d9b36a'); agar.addColorStop(1, '#b38a45');
     g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = agar; g.fill();
+    // handwritten label on the plate bottom, seen through the agar
+    g.save();
+    g.filter = 'blur(1px)';
+    g.fillStyle = 'rgba(20,28,60,0.85)';
+    g.textBaseline = 'top';
+    g.font = 'bold 64px "Segoe Print", "Comic Sans MS", cursive';
+    g.fillText('E. coli 10-4', cx - 330, cy - 300);
+    g.font = 'bold 46px "Segoe Print", "Comic Sans MS", cursive';
+    g.fillText('rep 2  YG', cx - 330, cy - 205);
+    g.restore();
+    const onLabel = (x, y, r) => x > cx - 350 - r && x < cx + 120 + r && y > cy - 315 - r && y < cy - 130 + r;
     const placed = [];
     let n = 0;
     while (n < 160) {
@@ -898,6 +960,7 @@
         x = cx + Math.cos(a) * d; y = cy + Math.sin(a) * d;
       }
       if (Math.hypot(x - cx, y - cy) > R - 30) continue;
+      if (onLabel(x, y, r + 4)) continue;
       if (placed.some((o) => Math.hypot(o.x - x, o.y - y) < (o.r + r) * 0.8)) continue;
       placed.push({ x, y, r }); n++;
       const gr = g.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
