@@ -113,16 +113,25 @@
     </div>
 
     <div class="element" id="flow-tool">
-      <h3>Flow cytometry data analysis <span class="pill wip">In development</span></h3>
+      <h3>Flow cytometry data analysis <span class="pill done">Published</span></h3>
       <p>
-        Analysis of per-cell fluorescence distributions from flow cytometry: expressing fraction,
-        distribution shape and cell-to-cell variability.
+        Browser app for .fcs files: channel mapping, sample annotation, user-built gates applied identically
+        to every sample, then median, background-subtracted median, robust CV and noise (CV²) per sample and
+        per strain, with plots and an Excel export. One HTML file, no backend, runs in the browser.
+      </p>
+      <p>
+        <code>validation/compare_flowcal.py</code> recomputes the counts and statistics independently in
+        Python from the .fcs files and the saved gates; <code>tests/tests.html</code> holds the unit tests.
       </p>
       <p class="small muted">
         Will produce: <a href="results-synthetic-fp.html#flow">flow cytometry results</a> for the four reporter
         constructs.
       </p>
-      <p><a class="btn" href="apps.html#flow-cytometry">What it will do</a></p>
+      <p>
+        <a class="btn primary" href="flow-cytometry/">Launch</a>
+        <a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/main/flow-cytometry">Source</a>
+        <a class="btn" href="apps.html#flow-cytometry">What it does</a>
+      </p>
     </div>
   </section>
 
