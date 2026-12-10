@@ -52,13 +52,17 @@
     <h2>On this page</h2>
     <ol>
       <li><a href="#families">The two construct families</a></li>
-      <li><a href="#matrix">The four reporter constructs</a></li>
-      <li><a href="#cassette">Shared cassette architecture</a></li>
-      <li><a href="#elements">The elements, one by one</a></li>
-      <li><a href="#promoters">The three promoters</a></li>
-      <li><a href="#comparison">Green vs red — what the pair can test</a></li>
-      <li><a href="#build">Build, revisions and ordering</a></li>
-      <li><a href="#unverified">What has not been verified</a></li>
+      <li>
+        <a href="#matrix">The reporter construct family</a>
+        <ol class="sub">
+          <li><a href="#cassette">Shared cassette architecture</a></li>
+          <li><a href="#elements">The elements, one by one</a></li>
+          <li><a href="#promoters">The three promoters</a></li>
+          <li><a href="#comparison">Green vs red — what the pair can test</a></li>
+          <li><a href="#build">Build, revisions and ordering</a></li>
+          <li><a href="#unverified">What has not been verified</a></li>
+        </ol>
+      </li>
       <li><a href="#facs">FACS construct family</a></li>
       <li><a href="#references">References</a></li>
     </ol>
@@ -95,7 +99,8 @@
 
   <!-- ─────────── matrix ─────────── -->
   <section id="matrix">
-    <h2>The four reporter constructs</h2>
+    <h2>The reporter construct family</h2>
+    <p class="lead" style="font-size:1.05rem">Four constructs, one shared cassette. Everything from here to the FACS family describes this design at a different level of detail.</p>
     <p>
       Two reporters crossed with two promoters. The synthetic promoters differ between green and red —
       they were designed in separate rounds, and the second round repaired defects found in the first.
@@ -157,8 +162,8 @@
   </section>
 
   <!-- ─────────── cassette ─────────── -->
-  <section id="cassette">
-    <h2>Shared cassette architecture</h2>
+  <section id="cassette" class="subsection">
+    <h3 class="subhead">Shared cassette architecture</h3>
     <p>
       Both reporter cassettes follow the same plan: fixed homology arms at each end, a promoter,
       a 5′ leader, then a single open reading frame in which a nuclear localisation signal and a
@@ -189,7 +194,7 @@
       <span><i style="background:#d7ecf4"></i>terminator / 3′ UTR</span>
     </div>
 
-    <h3 style="margin-top:30px">Coordinates — version 1 cassettes</h3>
+    <h4 style="margin-top:30px">Coordinates — version 1 cassettes</h4>
     <p class="small muted">
       Positions in the assembled cassette. Elements 1–6 and 8–10 are base-identical between green and
       red in this version, so differences in output are attributable to the reporter ORFs. The red
@@ -226,8 +231,8 @@
   </section>
 
   <!-- ─────────── elements ─────────── -->
-  <section id="elements">
-    <h2>The elements, one by one</h2>
+  <section id="elements" class="subsection">
+    <h3 class="subhead">The elements, one by one</h3>
     <p>
       Each element carries a label saying how well the literature supports the choice. These labels are
       the point of this section: a design is only as good as its weakest justified part, and several of
@@ -241,7 +246,7 @@
     </div>
 
     <div class="element" id="el-arms">
-      <h3>Homology arms <span class="claim untested">Fixed by course</span></h3>
+      <h4>Homology arms <span class="claim untested">Fixed by course</span></h4>
       <p>
         80 bp left and 60 bp right, byte-identical to the sequences specified in the course script.
         They are homology to p1f1 and p1f3 — two further synthetic fragments — not to the genome,
@@ -255,7 +260,7 @@
     </div>
 
     <div class="element" id="el-leader">
-      <h3>5′ UTR — native RPS3 leader, 18 nt <span class="claim mixed">Mixed</span></h3>
+      <h4>5′ UTR — native RPS3 leader, 18 nt <span class="claim mixed">Mixed</span></h4>
       <div class="seqline">AGCAAACAAACTACAAAA</div>
       <p style="margin-top:12px">
         The native transcript leader of RPS3 (YNL178W), a ribosomal protein gene and therefore among
@@ -279,7 +284,7 @@
     </div>
 
     <div class="element" id="el-nls">
-      <h3>Bipartite SV40 NLS, 57 bp <span class="claim supported">Supported</span></h3>
+      <h4>Bipartite SV40 NLS, 57 bp <span class="claim supported">Supported</span></h4>
       <div class="seqline">KRTADGSEFESPKKKRKVE &nbsp;(19 aa)</div>
       <p style="margin-top:12px">
         Chosen over the classical monopartite signal on direct yeast measurement. Affinities for
@@ -314,7 +319,7 @@
     </div>
 
     <div class="element" id="el-linker">
-      <h3>(GGGGS)₂ linker, 30 bp <span class="claim untested">Untested</span></h3>
+      <h4>(GGGGS)₂ linker, 30 bp <span class="claim untested">Untested</span></h4>
       <p>
         <strong>That a linker is needed is supported.</strong> Direct NLS–fluorophore fusion with no spacer
         impaired nuclear accumulation; short, small-residue linkers restored import
@@ -333,7 +338,7 @@
     </div>
 
     <div class="element" id="el-red">
-      <h3><span class="tag-rfp">ymScarlet-I3</span> — red reporter <span class="claim supported">Supported</span></h3>
+      <h4><span class="tag-rfp">ymScarlet-I3</span> — red reporter <span class="claim supported">Supported</span></h4>
       <p>
         In a side-by-side characterisation in budding yeast, ymScarlet-I3 was the brightest newly tested
         red fluorescent protein, and yeast codon optimisation improved its practical brightness further
@@ -358,7 +363,7 @@
     </div>
 
     <div class="element" id="el-green">
-      <h3><span class="tag-gfp">ymNeonGreen</span> — green reporter <span class="claim mixed">Mixed</span></h3>
+      <h4><span class="tag-gfp">ymNeonGreen</span> — green reporter <span class="claim mixed">Mixed</span></h4>
       <p>
         Two yeast studies disagree, and the disagreement is informative.
       </p>
@@ -395,7 +400,7 @@
     </div>
 
     <div class="element" id="el-term">
-      <h3>Terminator / 3′ UTR — T03, 52 bp <span class="claim supported">Supported</span></h3>
+      <h4>Terminator / 3′ UTR — T03, 52 bp <span class="claim supported">Supported</span></h4>
       <p>
         In yeast the terminator <em>is</em> the 3′ UTR: the transcribed region from stop codon to poly(A)
         site, with the processing elements inside it. No separate 3′ UTR element is required.
@@ -423,8 +428,8 @@
   </section>
 
   <!-- ─────────── promoters ─────────── -->
-  <section id="promoters">
-    <h2>The three promoters</h2>
+  <section id="promoters" class="subsection">
+    <h3 class="subhead">The three promoters</h3>
     <p>
       Two were designed from scratch and one is native. Both synthetic promoters reconstruct a documented
       native architecture rather than stacking sites arbitrarily: REB1, RAP1 and GCR1 act in concert to
@@ -434,7 +439,7 @@
     </p>
 
     <div class="element" id="prom-green">
-      <h3><span class="tag-gfp">P01_fixed</span> — green synthetic promoter, 190 bp</h3>
+      <h4><span class="tag-gfp">P01_fixed</span> — green synthetic promoter, 190 bp</h4>
       <p>
         Designed de novo, with no extended homology to the yeast genome. Sites were specified as
         consensus strings and every motif was regex-verified against its stated consensus independently
@@ -466,7 +471,7 @@
         most yeast start sites carry an adenine 8 bp upstream, and TFIIB recognises that −8A during
         start-site selection.
       </p>
-      <h3 style="font-size:1.02rem;margin-top:22px">Three honest caveats</h3>
+      <h4 style="font-size:1.02rem;margin-top:22px">Three honest caveats</h4>
       <p>
         <strong>1. The Gcr1 sites are contested</strong> <span class="claim challenged">Challenged</span>
         CATCC was shown to be a Gcr1 site by in vivo methylation protection that was lost in a gcr1
@@ -504,7 +509,7 @@
     </div>
 
     <div class="element" id="prom-red">
-      <h3><span class="tag-rfp">v3</span> — red synthetic promoter, 371 bp, TATA-less</h3>
+      <h4><span class="tag-rfp">v3</span> — red synthetic promoter, 371 bp, TATA-less</h4>
       <p>
         The red promoter was rebuilt because the first design carried four weaknesses. Three are repaired
         in v3.
@@ -560,7 +565,7 @@
     </div>
 
     <div class="element" id="prom-tef1">
-      <h3>TEF1 — native control promoter, shared by both reporters</h3>
+      <h4>TEF1 — native control promoter, shared by both reporters</h4>
       <p>
         The control arm of the design. TEF1 is a strong, well-characterised constitutive yeast promoter,
         and because the same TEF1 fragment drives both reporters, it is the one point in the set where
@@ -579,8 +584,8 @@
   </section>
 
   <!-- ─────────── comparison ─────────── -->
-  <section id="comparison">
-    <h2>Green vs red — what the pair can and cannot test</h2>
+  <section id="comparison" class="subsection">
+    <h3 class="subhead">Green vs red — what the pair can and cannot test</h3>
     <p>
       Because the two synthetic promoters were designed in different rounds by different methods, they
       differ in more than one way at once. This section exists so that any green–red difference in the
@@ -630,10 +635,10 @@
   </section>
 
   <!-- ─────────── build ─────────── -->
-  <section id="build">
-    <h2>Build, revisions and ordering</h2>
+  <section id="build" class="subsection">
+    <h3 class="subhead">Build, revisions and ordering</h3>
 
-    <h3>Revision history</h3>
+    <h4>Revision history</h4>
     <div class="table-wrap">
       <table>
         <thead>
@@ -649,7 +654,7 @@
       </table>
     </div>
 
-    <h3 style="margin-top:28px">Manufacturability — the binding constraint</h3>
+    <h4 style="margin-top:28px">Manufacturability — the binding constraint</h4>
     <p>
       Synthesis scoring produced two distinct failure modes, and mapping them empirically was one of the
       more useful things this design process produced.
@@ -680,7 +685,7 @@
       rule-based warnings and in doing so pushed the construct over the model's threshold.
     </p>
 
-    <h3 style="margin-top:28px">Codon adaptation — an acknowledged confound</h3>
+    <h4 style="margin-top:28px">Codon adaptation — an acknowledged confound</h4>
     <p>
       Green ORF CAI 0.673 against red 0.560, so red will translate somewhat less efficiently per mRNA.
       This is a confound for any direct green-versus-red fluorescence comparison and is stated rather
@@ -689,7 +694,7 @@
       whole construct to 34.9% GC, well below a composition already rejected as unbuildable.
     </p>
 
-    <h3 style="margin-top:28px">Ordered fragments</h3>
+    <h4 style="margin-top:28px">Ordered fragments</h4>
     <div class="table-wrap">
       <table>
         <thead>
@@ -712,8 +717,8 @@
   </section>
 
   <!-- ─────────── unverified ─────────── -->
-  <section id="unverified">
-    <h2>What has not been verified</h2>
+  <section id="unverified" class="subsection">
+    <h3 class="subhead">What has not been verified</h3>
     <p>
       Stated plainly, because a design document that lists only its strengths is not much use to anyone
       reading the results.

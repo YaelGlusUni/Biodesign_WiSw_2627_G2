@@ -109,7 +109,7 @@ section { margin-top: 56px; }
 section:first-of-type { margin-top: 40px; }
 
 /* ── headings ──────────────────────────────── */
-h1, h2, h3 { font-family: var(--sans); font-weight: 700; letter-spacing: 0; }
+h1, h2, h3, h4 { font-family: var(--sans); font-weight: 700; letter-spacing: 0; }
 
 h1 {
   font-size: clamp(2rem, 1.3rem + 2.6vw, 2.9rem);
@@ -128,6 +128,23 @@ h2 {
 }
 
 h3 { font-size: 1.14rem; color: var(--ink); margin: 0 0 8px; }
+h4 { font-size: 1.1rem; color: var(--ink); margin: 0 0 8px; font-weight: 700; }
+
+/* ── subsections (a section nested under its parent) ─── */
+.subsection {
+  margin-top: 34px;
+  padding-left: 26px;
+  border-left: 3px solid #f3dcd2;
+}
+@media (max-width: 640px) { .subsection { padding-left: 15px; } }
+
+h3.subhead {
+  font-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
+  color: var(--claude-deep);
+  margin: 0 0 14px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
 
 p { margin: 0 0 16px; max-width: 72ch; }
 .lead { font-size: 1.12rem; color: var(--ink-2); max-width: 68ch; }
@@ -291,6 +308,12 @@ tbody tr:last-child td { border-bottom: 0; }
   color: var(--muted); border: 0; padding: 0; margin: 0 0 10px; font-weight: 700;
 }
 .contents ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 32px; }
+.contents ol.sub {
+  columns: 1; padding-left: 16px; margin: 5px 0 9px;
+  list-style: lower-alpha; color: var(--muted);
+}
+.contents ol.sub li { font-size: 0.89rem; margin-bottom: 3px; }
+.contents > ol > li { break-inside: avoid; }
 .contents li { margin-bottom: 5px; font-size: 0.93rem; }
 @media (max-width: 620px) { .contents ol { columns: 1; } }
 
@@ -359,7 +382,7 @@ tbody tr:last-child td { border-bottom: 0; }
   padding: 22px 24px;
   margin-bottom: 18px;
 }
-.element h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px; }
+.element h4 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px; }
 .element > p:last-child, .element > div:last-child { margin-bottom: 0; }
 .seqline {
   font-family: var(--mono); font-size: 0.82rem;
