@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yeast flow cytometry analysis</title>
+<style>
+/*@CSS*/
+</style>
+</head>
+<body>
+<header class="app-header">
+  <h1>Yeast flow cytometry <span class="subtitle">fluorescent reporter analysis</span></h1>
+  <p class="privacy">🔒 Runs entirely in your browser. Your files are never uploaded anywhere.</p>
+</header>
+
+<nav id="stepper" class="stepper" aria-label="Analysis steps"></nav>
+
+<main id="step-content"></main>
+
+<footer class="app-footer">
+  Build @BUILD@ · <span id="engine-mode">starting analysis engine…</span>
+</footer>
+
+<!-- Web Worker source, started from a Blob URL so the app works as a single local file -->
+<script type="text/plain" id="worker-src">
+/*@WORKER*/
+</script>
+
+<!--@SCRIPTS-->
+</body>
+</html>

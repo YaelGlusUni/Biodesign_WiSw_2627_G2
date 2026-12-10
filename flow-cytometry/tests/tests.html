@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flow cytometry app – tests</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; margin: 2rem; color: #222; }
+  h2 { font-size: 1rem; margin: 1.2rem 0 .3rem; }
+  .pass { color: #1a7f37; }
+  .fail { color: #b42318; font-weight: 600; }
+  #summary { font-size: 1.2rem; }
+</style>
+</head>
+<body>
+<h1>Unit tests</h1>
+<p id="summary">running…</p>
+<div id="results"></div>
+
+<!-- app sources (same files that build.py inlines) -->
+<script src="../src/core/ns.js"></script>
+<script src="../src/fcs/parser.js"></script>
+<script src="../src/fcs/writer.js"></script>
+<script src="../src/demo/synthetic.js"></script>
+<script src="../src/core/transforms.js"></script>
+<script src="../src/core/hist2d.js"></script>
+<script src="../src/core/gating.js"></script>
+<script src="../src/core/stats.js"></script>
+<script src="../src/core/axes.js"></script>
+<script src="../src/plots/svgplots.js"></script>
+  <script src="../src/plots/palettes.js"></script>
+<script src="../src/worker/engine.js"></script>
+<script src="../src/app/engine-client.js"></script>
+<script src="../src/core/channels.js"></script>
+<script src="../src/core/csv.js"></script>
+<script src="../src/core/annotations.js"></script>
+  <script src="../src/core/zip.js"></script>
+  <script src="../src/core/xlsx.js"></script>
+  <script src="../src/core/export.js"></script>
+
+<!-- tests -->
+<script src="runner.js"></script>
+<script src="fcs.test.js"></script>
+<script src="engine.test.js"></script>
+<script src="channels.test.js"></script>
+<script src="annotations.test.js"></script>
+<script src="plotting.test.js"></script>
+<script src="gating.test.js"></script>
+<script src="stats.test.js"></script>
+  <script src="export.test.js"></script>
+<script>runTests();</script>
+</body>
+</html>

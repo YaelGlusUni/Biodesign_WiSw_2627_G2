@@ -1,0 +1,12 @@
+# Raw measurement data never goes into the repository
+data/
+*.fcs
+*.FCS
+*.lmd
+*.LMD
+
+# Local tooling
+.claude/
+__pycache__/
+.DS_Store
+Thumbs.db
