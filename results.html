@@ -296,24 +296,82 @@
 
   <!-- ─────────── growth ─────────── -->
   <section id="growth">
-    <h2>Growth curves <span class="pill wip">In progress</span></h2>
+    <h2>Growth curves <span class="pill wip">First plate measured</span></h2>
     <p>
-      Exponential-phase doubling times from Tecan Spark OD600 kinetic reads, to check whether carrying
-      and expressing a reporter construct costs the cells anything in growth rate — a confound for any
-      fluorescence comparison if the strains grow at different speeds.
+      Exponential-phase doubling times from a Tecan Spark OD600 time course, to check whether carrying
+      and expressing a reporter construct costs the cells anything in growth rate — which would confound
+      the fluorescence comparison if the strains grew at different speeds.
     </p>
-    <p>
-      The <a href="apps.html#pipelines">analysis pipeline</a> is written and validated against simulated
-      growth curves. Measurements are under way.
+    <p class="small muted">
+      24-well plate, one culture per well, 30 °C, read every 5 minutes for 19.9 hours, started
+      8 December 2026. The plate carried all four course groups' strains; ours are column 2. Analysed
+      with our <a href="apps.html#pipelines">growth curve pipeline</a>: blank subtracted at every time
+      point, points used between OD 0.05 and 0.8, a 60-minute window slid along ln(OD) keeping fits with
+      R² ≥ 0.98, and the steepest accepted window taken as the growth rate. 23 growing wells were fitted
+      and no well was flagged.
     </p>
+
+    <h3 style="margin-top:28px">Doubling times</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Strain</th><th scope="col">Well</th>
+            <th scope="col">µ (1/h)</th><th scope="col">Doubling time</th><th scope="col">R²</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag-gfp">syn-GFP</span></td><td>A2</td><td>0.528</td><td>1.31 h</td><td>0.9997</td></tr>
+          <tr><td><span class="tag-gfp">TEF-GFP</span></td><td>B2</td><td>0.528</td><td>1.31 h</td><td>0.9997</td></tr>
+          <tr><td><span class="tag-rfp">syn-RFP</span></td><td>C2</td><td>0.514</td><td>1.35 h</td><td>0.9997</td></tr>
+          <tr><td><span class="tag-rfp">TEF-RFP</span></td><td>D2</td><td>0.521</td><td>1.33 h</td><td>0.9998</td></tr>
+          <tr><td>WT (BY4741)</td><td>A5, A6</td><td>0.512</td><td>1.35 ± 0.01 h</td><td>0.9996</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="margin-top:18px">
+      <strong>No growth burden is visible.</strong> All four reporter strains double in 1.31–1.35 hours
+      against 1.35 hours for wild-type BY4741. The spread across every strain is at most 0.04 hours,
+      about 3%. On the log-scale growth curves all strains run parallel through exponential phase from
+      roughly 2 to 8 hours; the wild-type curve is shifted to the right, which reflects starting OD or
+      lag rather than slower growth.
+    </p>
+
     <div class="note">
       <p class="small">
-        <strong>A known issue with the first plate.</strong> On the 8 December 2026 plate, well B6 — used as
-        the blank — contained cells that cannot grow under selection rather than medium alone, so
-        subtracting it also removes the inoculum OD. Absolute doubling times from that plate may be a few
-        percent short; comparisons between strains are unaffected. Later plates use medium-only blanks.
+        <strong>What this rules out, and what it does not.</strong> It rules out growth rate as an explanation
+        for the fluorescence differences: the strains grow alike, so a dim construct is not dim because
+        its cells are struggling. That matters most for <a href="#imaging">TEF-RFP</a>, which is at the
+        detection limit optically — its cells grow normally, so whatever is wrong is not general
+        sickness or toxicity.
+      </p>
+      <p class="small">
+        It does not resolve differences of a few percent. Each of our strains is a single well in a single
+        experiment, so the ranking within 1.31–1.35 hours carries no weight; biological replicates would
+        be needed for that.
       </p>
     </div>
+
+    <div class="note">
+      <p class="small">
+        <strong>A known issue with the blank on this plate.</strong> Well B6 held YDK901-1 cells, which cannot
+        grow under selection, rather than medium alone — so the background is slightly overestimated and
+        the absolute doubling times come out slightly short. Had the true background been 0.120 or 0.110
+        instead, the median doubling time would be 1.37 or 1.42 hours rather than 1.34. Comparisons
+        between strains are unaffected, which is what this experiment was for. Future plates use
+        medium-only blanks.
+      </p>
+    </div>
+
+    <p style="margin-top:18px">
+      <a class="btn primary" href="growth-curve/Growth_rate_presentation.pdf">Full growth-rate presentation (PDF)</a>
+    </p>
+    <p class="small muted">
+      Nine slides: the plate layout with every fitted well, why ln(OD) is used, why the blank is
+      subtracted rather than divided, how the sliding window picks the steepest straight section, the
+      analysis settings and quality checks, the growth curves, the doubling times, and the limitations.
+    </p>
   </section>
 
   <!-- ─────────── flow ─────────── -->
