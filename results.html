@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d97757">
+<title>Results — Biodesign WiSe 2026/27, Group 2</title>
+<meta name="description" content="Imaging, growth curve, flow cytometry and FACS results for the Group 2 reporter constructs, with interpretation.">
+<link rel="icon" href="assets/yeast-pair.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/yeast-pair.svg" alt="" width="64" height="34">
+      <span class="brand-text">
+        <span class="brand-name">Biodesign · Group 2</span>
+        <span class="brand-sub">Heidelberg University · WiSe 2026/27</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="constructs.html">Construct designs</a>
+      <a href="apps.html">Apps &amp; websites</a>
+      <a href="results.html" aria-current="page">Results</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <span class="eyebrow">
+      <img src="assets/yeast-pair.svg" alt="" width="26" height="14" class="eyebrow-pix">
+      Results
+    </span>
+    <h1>What the measurements showed</h1>
+    <p class="lead">
+      The four <a href="constructs.html#matrix">reporter constructs</a> measured by fluorescence
+      microscopy, growth curves and flow cytometry. The short version: the red synthetic promoter works
+      reproducibly but weakly, the nuclear localisation works, and two results — the green synthetic
+      promoter and the red TEF control — are unresolved because of how the colonies were sampled.
+    </p>
+  </section>
+
+  <section class="contents" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol>
+      <li><a href="#reading">How to read these numbers</a></li>
+      <li><a href="#imaging">Fluorescence microscopy</a></li>
+      <li><a href="#growth">Growth curves</a></li>
+      <li><a href="#flow">Flow cytometry</a></li>
+      <li><a href="#facs">FACS</a></li>
+      <li><a href="#interpretation">Interpretation</a></li>
+      <li><a href="#data">Data and downloads</a></li>
+    </ol>
+  </section>
+
+  <!-- ─────────── how to read ─────────── -->
+  <section id="reading">
+    <h2>How to read these numbers</h2>
+    <p>
+      Signal is reported as a percentage of a <strong>mix reference</strong> — wells containing a
+      GFP×RFP mixed population imaged on the same plate — rather than in raw camera units, so that
+      values are comparable between fields and sessions. Every image is dark-corrected and flat-field
+      corrected, and the autofluorescence of untransformed BY4741 cells is subtracted.
+    </p>
+    <div class="note">
+      <p>
+        <strong>Three things to keep in mind.</strong>
+      </p>
+      <p class="small">
+        <strong>1.</strong> GFP and mCherry percentages are relative to <em>different</em> references and are
+        not comparable with each other. A green construct at 100% and a red construct at 100% are not
+        equally bright — only comparisons within a channel are meaningful.
+      </p>
+      <p class="small">
+        <strong>2.</strong> Nuclear percentage is marker-free, measured as the signal in a 0.9 µm disk at
+        the brightest spot in each cell, from 2D widefield images. Out-of-focus cytoplasm above and below
+        the nucleus adds to that disk. Read these values against the cytoplasmic ENO2 control in the same
+        channel, not as true nuclear fractions.
+      </p>
+      <p class="small">
+        <strong>3.</strong> Only cells passing quality control are analysed: not at the image edge, not
+        optically overlapping, 8–100 µm², not saturated, and for the Syn and TEF constructs also
+        BFP-positive.
+      </p>
+    </div>
+
+    <h3 style="margin-top:30px">What the two wells of each construct actually are</h3>
+    <p>
+      This differs between the synthetic and the TEF constructs, and it governs what the pair of wells
+      can tell us. It applies to our group's wells specifically.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Construct</th><th scope="col">The two wells are</th><th scope="col">So a difference between them reflects</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-gfp">SynGFP</span> and <span class="tag-rfp">SynRFP</span></td>
+            <td><strong>Two different colonies</strong> — two independent transformants</td>
+            <td>Everything that can differ between transformants, including whether the construct integrated correctly, as well as culture and measurement variation</td>
+          </tr>
+          <tr>
+            <td><span class="tag-gfp">TEFGFP</span> and <span class="tag-rfp">TEFRFP</span></td>
+            <td><strong>One colony, seeded twice</strong> into medium</td>
+            <td>Culture and measurement variation only — both wells carry the same integration event</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note" style="margin-top:18px">
+      <p class="small">
+        <strong>Two consequences, and they cut in opposite directions.</strong> For the synthetic constructs,
+        agreement between the wells is strong evidence, because it holds across independent integration
+        events — and disagreement may be about the integration rather than about the promoter. For the
+        TEF constructs the opposite holds: tight agreement between the two wells says nothing about
+        reproducibility across transformants, because there is only one transformant. Each TEF result
+        below rests on a single colony.
+      </p>
+    </div>
+
+    <div class="note">
+      <p class="small">
+        <strong>What BFP-positive does and does not prove.</strong> The TagBFP marker sits on fragment p1f1,
+        not on our cassette p1f2. A BFP-positive cell therefore shows that integration at the locus
+        happened — but it does not show that <em>our</em> fragment assembled correctly. A colony can be
+        BFP-positive and still carry a misassembled or truncated reporter cassette.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────── imaging ─────────── -->
+  <section id="imaging">
+    <h2>Fluorescence microscopy <span class="pill done">Complete</span></h2>
+    <p>
+      60× widefield imaging of GFP, mCherry, BFP and brightfield channels. Cells were segmented with
+      Cellpose on the brightfield image, with touching pairs classified as either mother-and-bud —
+      merged into one cell — or optical overlap, in which case both cells were excluded. Processed with
+      our <a href="apps.html#pipelines">imaging pipeline</a>.
+    </p>
+
+    <h3 style="margin-top:28px">Per-cell signal, green channel</h3>
+    <figure style="margin:0 0 10px">
+      <img src="figures/fig_fold_change_GFP.png" alt="Box and scatter plot of per-cell GFP signal as fold change against the mix reference, for SynGFP replicates 1 and 2, TEFGFP replicates 1 and 2, and the ENO2-mNG and SEM1-mNG fusion controls, on a log scale." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+      <figcaption class="small muted" style="margin-top:8px">
+        Each point is one cell. Box shows median and interquartile range. The shaded band is the 99th
+        percentile of untransformed BY4741 autofluorescence — points inside it are indistinguishable from
+        background.
+      </figcaption>
+    </figure>
+    <p>
+      <strong>TEF-driven ymNeonGreen expresses strongly</strong> at about 13× the mix reference in both
+      wells, close to the ENO2-mNeonGreen fusion control at roughly 18×. The green reporter and the
+      cassette around it clearly work. Both wells come from one colony, so this is one working
+      integration measured twice, not two independent confirmations.
+    </p>
+    <p>
+      <strong>The two SynGFP colonies disagree about 35-fold.</strong> Colony 1 sits at roughly 0.6× the
+      reference; colony 2 at roughly 0.016×, with a large fraction of its cells down in the
+      autofluorescence band. Pooled across both, only 51% of cells register as expressing at all — but
+      that pooled figure mixes two populations that are not the same, and should not be read as a
+      property of the construct.
+    </p>
+    <div class="note">
+      <p class="small">
+        <strong>These are two independent transformants, which makes integration the leading explanation.</strong>
+        The two wells are different colonies, so they differ in every way two transformants can differ —
+        including whether the reporter cassette assembled correctly at the locus. Both are BFP-positive,
+        but the BFP marker sits on a neighbouring fragment and does not verify our cassette, so a
+        correctly marked colony carrying a faulty reporter construct is entirely possible. The green
+        bimodality in colony 2 — many cells at background, some well above it — is also the shape a
+        mixed or unstable population produces.
+      </p>
+      <p class="small">
+        Until the colonies are checked, the honest reading is that <strong>colony 1 is the better estimate of
+        what this promoter does</strong>, at roughly 0.6× the reference, and colony 2 is a candidate failed
+        integration rather than a measurement of promoter strength. Confirming that needs colony PCR or
+        sequencing across the cassette, which would settle it directly.
+      </p>
+    </div>
+
+    <h3 style="margin-top:32px">Per-cell signal, red channel</h3>
+    <figure style="margin:0 0 10px">
+      <img src="figures/fig_fold_change_RFP.png" alt="Box and scatter plot of per-cell mCherry-channel signal as fold change against the mix reference, for SynRFP replicates 1 and 2, TEFRFP replicates 1 and 2, and the ENO2-mSc and SEM1-mSc fusion controls, on a log scale." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+      <figcaption class="small muted" style="margin-top:8px">
+        Same layout as the green panel. Note that the red reference differs from the green one, so the
+        two figures cannot be compared with each other.
+      </figcaption>
+    </figure>
+    <p>
+      <strong>Here the pattern reverses — and this is the most solid result on the page.</strong> SynRFP sits
+      at about 0.2× the reference in both wells, tightly, with 100% of cells expressing. Those wells are
+      two independent colonies, so the red synthetic promoter reproduces across separate integration
+      events. That is a stronger claim than anything the TEF wells can support.
+    </p>
+    <p>
+      <strong>TEF-RFP, by contrast, sits essentially at the detection limit</strong> — a median of 0.0009× the
+      reference, with only 10% of cells scoring as expressing. The same TEF1 promoter fragment plainly
+      works in front of ymNeonGreen, so this is not a promoter problem.
+    </p>
+    <div class="note">
+      <p class="small">
+        <strong>But this result rests on a single colony.</strong> Both TEF-RFP wells were seeded from the same
+        transformant, so the measurement cannot distinguish "the TEF-RFP construct does not express" from
+        "this particular colony does not express it". A failed or misassembled integration in one colony
+        would look exactly like this, and BFP-positivity does not rule it out, since that marker is on a
+        neighbouring fragment. Before this is reported as a property of the construct, it needs more
+        colonies — the cheapest useful experiment available on this data set.
+      </p>
+      <p class="small">
+        If it survives that test, the leading candidate is the red construct's
+        <a href="constructs.html#build">codon adaptation</a>, which is substantially lower than green's —
+        though that would be expected to reduce output, not to eliminate it.
+      </p>
+    </div>
+
+    <h3 style="margin-top:32px">Nuclear localisation</h3>
+    <figure style="margin:0 0 10px">
+      <img src="figures/fig_nuclear_pct.png" alt="Two panels showing the percentage of cell signal in the nucleus region for green and red constructs, each against its cytoplasmic ENO2 control line." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+      <figcaption class="small muted" style="margin-top:8px">
+        Percentage of each cell's signal falling inside the nucleus disk, expressing cells only. The
+        dashed line is the cytoplasmic ENO2 fusion control in the same channel — the value a protein with
+        no nuclear targeting gives under this measurement.
+      </figcaption>
+    </figure>
+    <p>
+      <strong>The nuclear localisation signal works.</strong> SynRFP reaches about 29% against a
+      cytoplasmic ENO2-mScarlet baseline of 10.3% — roughly 2.8× enrichment, and in both colonies, so
+      this holds across independent integration events. SynGFP colony 1 reaches about 26% against an
+      ENO2-mNeonGreen baseline of 15.8%. Both synthetic-promoter constructs are clearly enriched in the
+      nucleus relative to a cytoplasmic protein measured the same way.
+    </p>
+    <p>
+      The enrichment is <em>partial</em>, not nuclear-only, with a visible cytoplasmic pool throughout —
+      which is what the <a href="constructs.html#el-nls">design rationale predicted</a>. Our fusion is
+      roughly 29–30 kDa, at or below the passive diffusion limit of the nuclear pore, where the
+      construct used to validate this NLS was about 55 kDa precisely to slow that diffusion back out. The
+      ceiling here is cargo size, not NLS strength.
+    </p>
+
+    <h3 style="margin-top:32px">Summary table</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Strain</th>
+            <th scope="col">Cells analysed</th>
+            <th scope="col">Expressing</th>
+            <th scope="col">Median signal<br><span class="small muted">% of mix reference</span></th>
+            <th scope="col">Nuclear<br><span class="small muted">% of cell signal</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag-gfp">SynGFP</span> <span class="small muted">2 colonies</span></td><td>3 730</td><td>50.9%</td>
+            <td>4.1% <span class="small muted">(colonies 60% and 1.6%)</span></td><td>24.6%</td>
+          </tr>
+          <tr>
+            <td><span class="tag-gfp">TEFGFP</span> <span class="small muted">1 colony</span></td><td>1 231</td><td>100%</td>
+            <td>1 363%</td><td>12.8%</td>
+          </tr>
+          <tr>
+            <td><span class="tag-rfp">SynRFP</span> <span class="small muted">2 colonies</span></td><td>2 705</td><td>100%</td>
+            <td>19.7%</td><td>28.5%</td>
+          </tr>
+          <tr>
+            <td><span class="tag-rfp">TEFRFP</span> <span class="small muted">1 colony</span></td><td>2 105</td><td>10.1%</td>
+            <td>0.09%</td><td>22.9%</td>
+          </tr>
+          <tr>
+            <td colspan="5" style="background:#f8f9fa;font-size:0.86rem;font-weight:650;color:var(--muted)">Controls</td>
+          </tr>
+          <tr><td>ENO2-mNeonGreen <span class="small muted">cytoplasmic</span></td><td>186</td><td>100%</td><td>1 819%</td><td>15.8%</td></tr>
+          <tr><td>ENO2-mScarlet <span class="small muted">cytoplasmic</span></td><td>1 498</td><td>100%</td><td>264%</td><td>10.3%</td></tr>
+          <tr><td>SEM1-mNeonGreen</td><td>383</td><td>100%</td><td>93.6%</td><td>23.1%</td></tr>
+          <tr><td>SEM1-mScarlet</td><td>1 310</td><td>99.5%</td><td>3.9%</td><td>39.7%</td></tr>
+          <tr><td>BY4741 <span class="small muted">autofluorescence</span></td><td>502</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:12px">
+      Green and red percentages use different references and are not comparable across channels. The
+      Syn rows pool two independent colonies — for SynGFP those two differ 35-fold, so its pooled median
+      is not a meaningful single value. The TEF rows are one colony seeded into two wells.
+      Full per-well and per-strain tables are <a href="#data">below</a>.
+    </p>
+  </section>
+
+  <!-- ─────────── growth ─────────── -->
+  <section id="growth">
+    <h2>Growth curves <span class="pill wip">In progress</span></h2>
+    <p>
+      Exponential-phase doubling times from Tecan Spark OD600 kinetic reads, to check whether carrying
+      and expressing a reporter construct costs the cells anything in growth rate — a confound for any
+      fluorescence comparison if the strains grow at different speeds.
+    </p>
+    <p>
+      The <a href="apps.html#pipelines">analysis pipeline</a> is written and validated against simulated
+      growth curves. Measurements are under way.
+    </p>
+    <div class="note">
+      <p class="small">
+        <strong>A known issue with the first plate.</strong> On the 8 December 2026 plate, well B6 — used as
+        the blank — contained cells that cannot grow under selection rather than medium alone, so
+        subtracting it also removes the inoculum OD. Absolute doubling times from that plate may be a few
+        percent short; comparisons between strains are unaffected. Later plates use medium-only blanks.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────── flow ─────────── -->
+  <section id="flow">
+    <h2>Flow cytometry <span class="pill wip">In progress</span></h2>
+    <p>
+      Flow cytometry on the same four reporter constructs, giving a fluorescence value for tens of
+      thousands of cells per sample. This is the measurement that speaks to cell-to-cell variability,
+      one of the design objectives — and to the trade-off built into our two synthetic promoters, since
+      the green one contains a TATA box and the red v3 promoter deliberately does not.
+    </p>
+    <p>
+      It should also settle the SynGFP replicate disagreement above: a distribution from tens of
+      thousands of cells will show immediately whether the population is bimodal, and whether the two
+      wells differ in the fraction of expressing cells or in the brightness of those cells.
+    </p>
+    <p class="muted">Analysis tool and results to follow.</p>
+  </section>
+
+  <!-- ─────────── facs ─────────── -->
+  <section id="facs">
+    <h2>FACS <span class="pill planned">Planned</span></h2>
+    <p>
+      Cell sorting, using the <a href="constructs.html#facs">separate FACS construct family</a> rather
+      than the four reporter constructs above. Constructs are still being designed.
+    </p>
+  </section>
+
+  <!-- ─────────── interpretation ─────────── -->
+  <section id="interpretation">
+    <h2>Interpretation</h2>
+    <p>
+      How much weight each result carries depends on how many independent colonies stand behind it, so
+      that is stated with each one.
+    </p>
+
+    <h3>What the data support</h3>
+    <p>
+      <strong>The red synthetic promoter works, and this is the firmest result here.</strong> 0.2× the
+      reference, every cell expressing, in <em>two independent transformants</em> that agree closely. Weak
+      compared with a strong native promoter, but working, consistent, and reproducible across separate
+      integration events.
+    </p>
+    <p>
+      <strong>The nuclear localisation signal works</strong>, giving roughly 2.8-fold enrichment over a
+      cytoplasmic control in the red channel — again in both colonies. Its partial character was
+      predicted in advance from cargo size, and the measurement matches the prediction.
+    </p>
+    <p>
+      <strong>The cassette can support strong expression.</strong> TEF-GFP at 13× the reference, every cell
+      expressing, shows the architecture is sound. This rests on one colony, so it demonstrates that the
+      design <em>can</em> work rather than that it reliably does.
+    </p>
+
+    <h3 style="margin-top:26px">What is unresolved</h3>
+    <p>
+      <strong>The green synthetic promoter has no single measured strength.</strong> Its two colonies differ
+      35-fold. Colony 1, at roughly 0.6× the reference, is the better candidate for a real measurement;
+      colony 2 looks more like a failed or faulty integration than a weak promoter. Colony PCR or
+      sequencing across the cassette would settle this, and until it does, averaging the two produces a
+      number that describes neither.
+    </p>
+    <p>
+      <strong>Whether TEF-RFP fails as a construct is not established.</strong> It failed in the one colony
+      we measured. Because both of its wells came from that colony, the data cannot separate a construct
+      defect from a single bad transformant. More colonies would settle it — and if the failure is real,
+      it is striking, since the same TEF1 fragment drives green successfully.
+    </p>
+    <div class="note">
+      <p class="small">
+        <strong>The design lesson from the replicate structure itself.</strong> The two constructs with
+        independent colonies are the two that produced interpretable results — SynRFP convincingly, SynGFP
+        by revealing a problem that a single colony would have hidden. The two constructs measured in
+        duplicate from one colony each produced tight numbers that cannot distinguish construct behaviour
+        from colony behaviour. Where it matters, independent transformants are worth more than extra
+        wells from the same one.
+      </p>
+    </div>
+
+    <h3 style="margin-top:26px">Why the synthetic promoters are weak — ranked hypotheses</h3>
+    <p>
+      These come from a sequence-level diagnosis of the ordered constructs, cross-checked against the
+      literature. They address the promoters being weak, which is not in doubt — both sit far below the
+      TEF1 control in the channel where it worked. They do <em>not</em> explain the SynGFP colony
+      disagreement or the TEF-RFP failure, both of which are more likely to be integration-level problems
+      than design-level ones.
+    </p>
+
+    <div class="element">
+      <h3>H1 — The nucleosome-depleted region was neutralised by a manufacturability rule <span class="claim supported">Strongest</span></h3>
+      <p>
+        The intended NDR is 32 bp and 100% A/T, but its longest pure run is 5 nt, with ten A↔T switches —
+        a direct consequence of applying the vendor's "maximum homopolymer 5" rule to a functional
+        element. Nucleosome exclusion by poly(dA:dT) is steeply dependent on run length and purity:
+        perfect tracts give roughly 1.5–2× depletion at 5–8 bp, about 5× at 15 bp and about 10× at 20 bp.
+        A cluster of interrupted 5-mers is explicitly the weak case, so this element probably delivers
+        around 2× depletion where a real NDR delivers 10×.
+      </p>
+      <p>
+        That predicts both observed problems at once: low mean fluorescence, because the transcription
+        factor sites and the TATA box sit in partly nucleosomal DNA, and high cell-to-cell variability,
+        because promoter poly(dA:dT) tracts also suppress transcriptional noise.
+        This was <a href="constructs.html#prom-green">flagged as a caveat at design time</a> — the honest
+        position then was that the contribution was "uncertain and probably reduced". The data are
+        consistent with it being largely absent.
+      </p>
+    </div>
+
+    <div class="element">
+      <h3>H2 — The start codon lies inside the scanning window <span class="claim mixed">Testable</span></h3>
+      <p>
+        Yeast Pol II scans downstream from the core promoter and initiates 40–140 nt away. In the v1
+        design the TATA box ends at position 210 and the start codon is at 289 — only 78 nt downstream,
+        in the middle of that window rather than past it. Scanning for strong initiator contexts finds
+        four of eight downstream of the start codon, inside the ORF.
+      </p>
+      <p>
+        Transcripts initiating there have no start codon at 289; the first downstream in-frame ATG
+        produces an N-terminally trimmed barrel that very likely still folds and fluoresces — but has
+        lost the NLS entirely. The predicted signature is moderate fluorescence plus a persistent diffuse
+        cytoplasmic pool depressing the nuclear ratio, which is what we see. Testable directly by TSS
+        mapping on the existing strains. Note that the red v3 promoter already fixes this, moving
+        TATA→ATG from 78 to 188 nt.
+      </p>
+    </div>
+
+    <div class="element">
+      <h3>H3 — Nuclear enrichment is capped by cargo size <span class="claim supported">Predicted in advance</span></h3>
+      <p>
+        The fusions are 29.5 kDa green and 28.7 kDa red, well below the nuclear pore's passive diffusion
+        limit, so cargo leaks back out continuously and the steady-state ratio is set by import against
+        diffusion rather than by import alone. One bipartite NLS on a 29 kDa cargo is the textbook
+        configuration for <em>partial</em> accumulation. Fixes would be two or three tandem NLS copies, or
+        raising the cargo above the diffusion limit with a tandem fluorescent protein.
+      </p>
+    </div>
+
+    <div class="element">
+      <h3>H4 — The red construct is handicapped by codon choice <span class="claim mixed">Contributing</span></h3>
+      <p>
+        Red ORF CAI 0.560 against green 0.673. This is not only a translation-rate effect: non-optimal
+        codons are actively sensed by Dhh1p, which targets the mRNA for decapping and decay, so the red
+        transcript is likely both less stable and less efficiently translated. If the TEF-RFP failure
+        proves real across more colonies, this is the leading design-level candidate — though it is hard
+        to see how it alone reduces output to the detection limit, which is part of why an integration
+        problem in that single colony remains the simpler explanation. Re-optimising the red ORF is the
+        cheapest available fix either way.
+      </p>
+    </div>
+
+    <div class="element">
+      <h3>H5 — The 3′ end has little room to work <span class="claim untested">Lowest confidence</span></h3>
+      <p>
+        T03 is 52 bp and serves as the entire 3′ UTR. Its efficiency element is correctly placed
+        immediately after the stop codon, but the strongest-effect position for such an element is about
+        38–40 bp upstream of the poly(A) site — and with only 52 bp before the homology arm, the actual
+        cleavage site probably falls in p1f3 sequence we did not design. 3′ end sequences span more than
+        12-fold in expression and act by modulating burst size, so they set noise as well as level.
+        Hardest to verify from sequence alone; would need 3′ RACE.
+      </p>
+    </div>
+
+    <div class="element">
+      <h3>H6 — The promoter is underbuilt relative to the budget <span class="claim mixed">Structural</span></h3>
+      <p>
+        The green promoter uses 190 bp of an available 400 bp. Core promoter sequence alone correlates
+        r = 0.78 with whole-promoter activity in ribosomal-protein promoters — the highest-leverage
+        region was the one left smallest. The red v3 promoter, at 371 bp, is the response to this.
+      </p>
+    </div>
+
+    <div class="note" style="margin-top:22px">
+      <p class="small">
+        <strong>What this set cannot tell us.</strong> Green and red differ in promoter architecture, TATA
+        presence, leader, NDR, Gcr1 strategy and reporter ORF simultaneously, so no green–red difference
+        can be attributed to a single element — as set out under
+        <a href="constructs.html#comparison">what the pair can test</a>. The cleanest next experiment is
+        TATA-present against TATA-less on an otherwise identical v3 backbone: four substitutions apart,
+        and already designed.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────── data ─────────── -->
+  <section id="data">
+    <h2>Data and downloads</h2>
+    <p>
+      Analysed outputs only. Raw microscopy files are not published — they are large and of little use
+      without the pipeline — but everything needed to check our numbers is here.
+    </p>
+    <div class="cards">
+      <a class="card" href="data/imaging_report.html">
+        <h3>Full imaging report</h3>
+        <p>
+          The pipeline's automatic report: rationale and samples per step, quality control, flat-field
+          and reference checks, per-sample histograms, segmentation examples. Single file, figures
+          embedded.
+        </p>
+        <span class="card-foot go">Open the report →</span>
+      </a>
+      <a class="card" href="data/per_strain_summary.csv">
+        <h3>Per-strain summary</h3>
+        <p>
+          One row per strain: cells analysed, percentage expressing, pooled medians and IQRs, nuclear
+          measurements, replicate means and standard deviations. CSV.
+        </p>
+        <span class="card-foot go">Download CSV →</span>
+      </a>
+      <a class="card" href="data/per_well_summary.csv">
+        <h3>Per-well summary</h3>
+        <p>
+          One row per well, so replicate disagreements like the SynGFP one are visible rather than
+          averaged away. CSV.
+        </p>
+        <span class="card-foot go">Download CSV →</span>
+      </a>
+    </div>
+    <p class="small muted" style="margin-top:16px">
+      Per-cell measurements (about 15 MB) and the full results workbook (about 10 MB) are not published
+      here to keep the repository light. They can be regenerated from the raw images with the
+      <a href="apps.html#pipelines">imaging pipeline</a>, or requested from us.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p><strong>Group 2</strong> — Y.G., P.M.</p>
+      <p>Biodesign Master Course, Heidelberg University, winter semester 2026/27.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2">Project repository on GitHub</a></p>
+      <p class="small">Site and analysis code built with Claude Code.</p>
+    </div>
+    <div class="footer-mark">
+      <img src="assets/yeast-pair.svg" alt="" width="44" height="24">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

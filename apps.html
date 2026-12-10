@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d97757">
+<title>Apps &amp; websites — Biodesign WiSe 2026/27, Group 2</title>
+<meta name="description" content="Tools built by Group 2: the Colony Counter tablet app, a codon harmoniser, flow cytometry data analysis, and our analysis pipelines.">
+<link rel="icon" href="assets/yeast-pair.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/yeast-pair.svg" alt="" width="64" height="34">
+      <span class="brand-text">
+        <span class="brand-name">Biodesign · Group 2</span>
+        <span class="brand-sub">Heidelberg University · WiSe 2026/27</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="constructs.html">Construct designs</a>
+      <a href="apps.html" aria-current="page">Apps &amp; websites</a>
+      <a href="results.html">Results</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <span class="eyebrow">
+      <img src="assets/yeast-red.svg" alt="" width="16" height="16" class="eyebrow-pix">
+      Apps &amp; websites
+    </span>
+    <h1>Tools you can use</h1>
+    <p class="lead">
+      We wrote software for the parts of our own work that were slow, error-prone or tedious by hand.
+      All of it is free to use and the source is open. Nothing here needs an account, and the web apps
+      send no data anywhere — everything runs in your own browser.
+    </p>
+  </section>
+
+  <!-- ─────────── colony counter ─────────── -->
+  <section id="colony-counter">
+    <h2>Colony Counter</h2>
+    <p class="lead" style="font-size:1.03rem">
+      Counts colonies on a photograph of a petri dish, on a tablet, at the bench.
+    </p>
+    <p>
+      <strong>The problem it solves.</strong> Counting colonies by eye is slow, and two people rarely get
+      the same number. Photographing a plate takes seconds; this app counts what's in the photo, lets
+      you fix whatever it got wrong, and exports the numbers as a spreadsheet so the count is a record
+      rather than a note in a lab book.
+    </p>
+    <p>
+      <strong>How it works.</strong> Take a photo in the app or pick an existing one. It finds the plate
+      edge, corrects uneven background lighting, detects light or dark colonies automatically and splits
+      colonies that touch. Marker writing on the plate is normally ignored. You can draw around anything
+      it shouldn't count — labels, scratches, bubbles — and tap to add or remove individual colonies.
+      For dense plates, draw a loop around part of the dish: it counts that fraction, reports what
+      percentage of the plate it covers, and estimates the whole-plate count from it.
+    </p>
+    <p>
+      <strong>What you get out.</strong> A CSV with plate name, date, counts per area, area percentage,
+      estimated whole-plate count and notes. Give it a dilution factor and a plated volume and it
+      computes CFU/mL for you. Plates are saved on the device, so you can reopen and edit a count later,
+      and you can export several plates at once.
+    </p>
+    <p>
+      <strong>It installs like an app.</strong> It's a progressive web app: open the link on a tablet and
+      add it to the home screen — Share → Add to Home Screen on iPad, menu → Install app on Android.
+      After that it works offline, with no connection at the bench. Nothing is uploaded; the image
+      analysis runs on the tablet itself.
+    </p>
+    <div class="note">
+      <p class="small">
+        <strong>Photo tips.</strong> Shoot straight down with the dish filling the frame, on a dark matte
+        background, with diffuse light and no glare. Take the lid off if you can. Very dense confluent
+        plates cannot be counted reliably by any image method — count a fraction instead.
+      </p>
+    </div>
+    <p style="margin-top:20px">
+      <a class="btn primary" href="colony-counter/">Open the Colony Counter</a>
+      <a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/colony-counter/colony-counter">Source code</a>
+    </p>
+    <p class="small muted">
+      Status: <span class="pill done">Published</span> &nbsp;·&nbsp; Runs in the browser, no installation required &nbsp;·&nbsp; Built for tablets, works on a laptop too
+    </p>
+  </section>
+
+  <!-- ─────────── codon harmoniser ─────────── -->
+  <section id="codon-harmoniser">
+    <h2>Codon harmoniser</h2>
+    <p class="lead" style="font-size:1.03rem">
+      A web tool for adapting a coding sequence to a new host — in development.
+    </p>
+    <p>
+      <strong>The problem it solves.</strong> Moving a gene into a new organism usually means recoding it,
+      and the obvious approach — swap every codon for the host's favourite — is not always the right one.
+      Codon <em>harmonisation</em> instead tries to preserve the translation-rate pattern of the original
+      gene in the new host, keeping slow stretches slow, since those can matter for how the protein folds.
+    </p>
+    <p>
+      <strong>Why we care about it.</strong> This is not an abstract concern for us. Our own red construct
+      had to be recoded for manufacturability, which cost about 0.14 of codon adaptation and became an
+      acknowledged confound in comparing green against red — described on the
+      <a href="constructs.html#build">construct designs page</a>. And in yeast, preferred codons are
+      AT-ending, so codon adaptation and GC content pull against each other: optimising one damages the
+      other. A tool that makes those trade-offs visible before you order the DNA would have saved us a
+      revision.
+    </p>
+    <p class="muted">
+      The tool is being built now. Like the Colony Counter, it will run entirely in the browser and be
+      published at its own address, linked from here.
+    </p>
+    <p class="small muted">
+      Status: <span class="pill wip">In development</span>
+    </p>
+  </section>
+
+  <!-- ─────────── flow cytometry ─────────── -->
+  <section id="flow-cytometry">
+    <h2>Flow cytometry data analysis</h2>
+    <p class="lead" style="font-size:1.03rem">
+      Analysis of flow cytometry measurements on the four reporter constructs — in development.
+    </p>
+    <p>
+      <strong>What it is for.</strong> Flow cytometry gives a fluorescence value for every cell, tens of
+      thousands per sample. The interesting quantities are not just the mean but the shape of the
+      distribution: how much cell-to-cell variability a promoter produces, whether a population is
+      uniform or splits into bright and dark subpopulations, and how much of the apparent signal is
+      autofluorescence.
+    </p>
+    <p>
+      <strong>Why that matters for our constructs.</strong> Low cell-to-cell variability is one of the design
+      objectives, and it is in direct tension with one of our choices: TATA-containing promoters can show
+      higher expression noise. The green synthetic promoter has a TATA box and the red v3 promoter does
+      not, so the variability measurement is the one that speaks to that trade-off.
+    </p>
+    <div class="note">
+      <p class="small">
+        <strong>Separate from FACS.</strong> Flow cytometry here means analytical measurement of the four
+        <a href="constructs.html#matrix">reporter constructs</a>. FACS — sorting — uses a
+        <a href="constructs.html#facs">different construct family</a> and is planned separately.
+      </p>
+    </div>
+    <p class="small muted">
+      Status: <span class="pill wip">In development</span>
+    </p>
+  </section>
+
+  <!-- ─────────── pipelines ─────────── -->
+  <section id="pipelines">
+    <h2>Analysis pipelines</h2>
+    <p>
+      These are command-line tools rather than web apps — written for our own data, but documented and
+      reusable if your data looks like ours.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Growth curve analysis</h3>
+        <p>
+          Calculates exponential-phase doubling times from a Tecan Spark OD600 kinetic export, and plots
+          selected strains. It subtracts a blank, filters to the usable OD range, slides a one-hour
+          window along ln(OD) and takes the steepest fit with R² ≥ 0.98. Wells that fail are flagged
+          rather than silently reported.
+        </p>
+        <p>
+          Validated against simulated growth curves with known doubling times, recovered within about
+          2% on average.
+        </p>
+        <span class="card-foot">
+          <a href="resources.html#growth-curve">Details and source →</a>
+        </span>
+      </div>
+
+      <div class="card">
+        <h3>Imaging pipeline</h3>
+        <p>
+          Processes microscopy images from raw ND2 files through to figures: flat-field and dark-noise
+          correction, cell segmentation, per-cell measurement of GFP and RFP, quality control, and
+          generation of the summary tables and plots used in the results.
+        </p>
+        <p>
+          Produces per-cell, per-well and per-strain tables alongside the figures, so a number in a
+          figure can be traced back to the cells behind it.
+        </p>
+        <span class="card-foot">
+          <a href="resources.html#imaging-pipeline">Details and source →</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── note ─────────── -->
+  <section id="using">
+    <h2>Using and reusing these</h2>
+    <p>
+      Everything here was written for a student project, and is offered as it is: tested on our own data,
+      not hardened for every case. Where a tool has known limits we have said so on this page rather than
+      in a footnote — the dense-plate limit on the Colony Counter, the window-length limit on slow growers
+      in the growth curve analysis.
+    </p>
+    <p>
+      The source for each is linked from the <a href="resources.html">Resources</a> page. If you find a
+      problem or want to adapt one of these for your own experiments, the repository is the place to start.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p><strong>Group 2</strong> — Y.G., P.M.</p>
+      <p>Biodesign Master Course, Heidelberg University, winter semester 2026/27.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2">Project repository on GitHub</a></p>
+      <p class="small">Site and analysis code built with Claude Code.</p>
+    </div>
+    <div class="footer-mark">
+      <img src="assets/yeast-pair.svg" alt="" width="44" height="24">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

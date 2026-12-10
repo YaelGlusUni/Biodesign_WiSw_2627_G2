@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d97757">
+<title>Resources — Biodesign WiSe 2026/27, Group 2</title>
+<meta name="description" content="Complete index of Group 2's apps, analysis code, design files, data and references.">
+<link rel="icon" href="assets/yeast-pair.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/yeast-pair.svg" alt="" width="64" height="34">
+      <span class="brand-text">
+        <span class="brand-name">Biodesign · Group 2</span>
+        <span class="brand-sub">Heidelberg University · WiSe 2026/27</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="constructs.html">Construct designs</a>
+      <a href="apps.html">Apps &amp; websites</a>
+      <a href="results.html">Results</a>
+      <a href="resources.html" aria-current="page">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <span class="eyebrow">
+      <img src="assets/yeast-green.svg" alt="" width="16" height="16" class="eyebrow-pix">
+      Resources
+    </span>
+    <h1>Everything, indexed</h1>
+    <p class="lead">
+      One place for every app, script, data table and document in the project. Each entry says what it
+      is, where it lives, and which part of the work it was used for — so you can arrive here from a
+      link in the text, or browse and find your way back into the text.
+    </p>
+  </section>
+
+  <section class="contents" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#pipelines">Analysis pipelines</a></li>
+      <li><a href="#design-code">Design scripts</a></li>
+      <li><a href="#design-files">Design files and documents</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#references">References</a></li>
+      <li><a href="#availability">What is not published</a></li>
+    </ol>
+  </section>
+
+  <!-- ─────────── apps ─────────── -->
+  <section id="apps">
+    <h2>Apps</h2>
+
+    <div class="element" id="colony-counter">
+      <h3>Colony Counter <span class="pill done">Published</span></h3>
+      <p>
+        Tablet web app that counts colonies on a petri-dish photo, supports sub-counts on fractions of
+        the plate, and exports CSV with CFU/mL. Runs entirely in the browser; installable and works
+        offline.
+      </p>
+      <p class="small muted">
+        Used in: app development only — no results on this site depend on it.
+      </p>
+      <p>
+        <a class="btn primary" href="colony-counter/">Launch</a>
+        <a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/colony-counter/colony-counter">Source</a>
+        <a class="btn" href="apps.html#colony-counter">What it does</a>
+      </p>
+    </div>
+
+    <div class="element" id="codon-harmoniser">
+      <h3>Codon harmoniser <span class="pill wip">In development</span></h3>
+      <p>
+        Web tool for adapting a coding sequence to a new host while preserving the translation-rate
+        pattern of the original, rather than simply maximising codon adaptation.
+      </p>
+      <p class="small muted">
+        Relevant to: the <a href="constructs.html#build">codon adaptation confound</a> between our green
+        and red constructs.
+      </p>
+      <p><a class="btn" href="apps.html#codon-harmoniser">What it will do</a></p>
+    </div>
+
+    <div class="element" id="flow-tool">
+      <h3>Flow cytometry data analysis <span class="pill wip">In development</span></h3>
+      <p>
+        Analysis of per-cell fluorescence distributions from flow cytometry: expressing fraction,
+        distribution shape and cell-to-cell variability.
+      </p>
+      <p class="small muted">
+        Will produce: <a href="results.html#flow">flow cytometry results</a> for the four reporter
+        constructs.
+      </p>
+      <p><a class="btn" href="apps.html#flow-cytometry">What it will do</a></p>
+    </div>
+  </section>
+
+  <!-- ─────────── pipelines ─────────── -->
+  <section id="pipelines">
+    <h2>Analysis pipelines</h2>
+
+    <div class="element" id="imaging-pipeline">
+      <h3>Imaging pipeline <span class="pill done">Complete</span></h3>
+      <p>
+        Processes 60× widefield ND2 images through to figures and tables. Python, with Cellpose for
+        segmentation.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Module</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>io_utils.py</code></td><td>Reads ND2 stacks and the well annotation</td></tr>
+            <tr><td><code>corrections.py</code></td><td>Camera dark subtraction and flat-field illumination correction</td></tr>
+            <tr><td><code>segmentation.py</code></td><td>Cellpose-SAM segmentation on brightfield; mother-and-bud versus optical-overlap logic</td></tr>
+            <tr><td><code>qc.py</code></td><td>Automatic focus detection, so unfocused fields are never measured</td></tr>
+            <tr><td><code>measure.py</code></td><td>Per-field background and per-cell measurement, including the marker-free nucleus disk</td></tr>
+            <tr><td><code>analysis.py</code></td><td>Runs corrections and measurements over all wells; builds the output tables</td></tr>
+            <tr><td><code>plots.py</code>, <code>plate_plots.py</code>, <code>slide_figs.py</code></td><td>Summary figures, whole-plate figures, slide-deck figures</td></tr>
+            <tr><td><code>report.py</code></td><td>Builds the self-contained HTML report with figures embedded</td></tr>
+            <tr><td><code>config.py</code></td><td>Every tunable threshold, in one place</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:12px">
+        Produced: <a href="results.html#imaging">all imaging results</a> and the
+        <a href="data/imaging_report.html">full report</a>.
+      </p>
+      <p><a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/colony-counter/imaging-pipeline">Source</a></p>
+    </div>
+
+    <div class="element" id="growth-curve">
+      <h3>Growth curve analysis <span class="pill done">Written and validated</span></h3>
+      <p>
+        Calculates exponential-phase doubling times from a Tecan Spark OD600 kinetic export, and plots
+        selected strains.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">File</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>growth_rate.py</code></td><td>Reads the export, subtracts the blank, fits every well, writes a results table and one plot per well</td></tr>
+            <tr><td><code>plot_selection.py</code></td><td>Growth curves on a log OD axis and a doubling-time bar chart for chosen wells or groups</td></tr>
+            <tr><td><code>test_growth_rate.py</code></td><td>Validation against simulated growth curves of known doubling time</td></tr>
+            <tr><td><code>plate_layout.csv</code></td><td>Well → label → group mapping; wells sharing a group are replicates</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px">
+        <strong>Method in brief.</strong> Blank subtracted (never divided); points filtered to blank-corrected
+        OD 0.05–0.8; a one-hour sliding window fitted to ln(OD), keeping windows with R² ≥ 0.98 and taking
+        the steepest; doubling time = ln 2 / slope. Wells that fail any check are flagged rather than
+        quietly reported. Replicates are averaged after fitting, not before.
+      </p>
+      <p class="small muted">
+        Will produce: <a href="results.html#growth">growth curve results</a>.
+      </p>
+      <p>
+        <a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/growth-curve/growth-curve">Source</a>
+        <a class="btn" href="apps.html#pipelines">Summary</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────── design code ─────────── -->
+  <section id="design-code">
+    <h2>Design scripts</h2>
+    <p>
+      The Python written to design, check and order the constructs. These produced the files behind the
+      <a href="constructs.html">construct designs page</a>.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Script</th><th scope="col">What it does</th><th scope="col">Feeds into</th></tr></thead>
+        <tbody>
+          <tr><td><code>annotate_p1f2.py</code></td><td>Emits annotated GenBank files and the per-element table</td><td><a href="constructs.html#cassette">Cassette coordinates</a></td></tr>
+          <tr><td><code>check_promoters.py</code></td><td>Checks promoter designs against the course rules</td><td><a href="constructs.html#promoters">Promoters</a></td></tr>
+          <tr><td><code>check_terminators.py</code></td><td>Checks the synthetic terminator candidates against the constraints</td><td><a href="constructs.html#el-term">T03 terminator</a></td></tr>
+          <tr><td><code>budget.py</code></td><td>Works out the longest promoter that still fits the 1.2 kbp cap</td><td><a href="constructs.html#build">Length budget</a></td></tr>
+          <tr><td><code>assemble_p1f2.py</code> <span class="small muted">not published</span></td><td>Assembles and verifies the complete fragments</td><td><a href="constructs.html#build">Ordered fragments</a></td></tr>
+          <tr><td><code>fix_twist_flags.py</code> <span class="small muted">not published</span></td><td>Repairs manufacturability warnings on the constructs</td><td><a href="constructs.html#build">Revision history</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:12px">
+      The last two embed construct sequences, so they are not published — see
+      <a href="#availability">what is not published</a>. The other four are in the repository.
+    </p>
+    <p><a class="btn" href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2/tree/colony-counter/design-scripts">Source</a></p>
+  </section>
+
+  <!-- ─────────── design files ─────────── -->
+  <section id="design-files">
+    <h2>Design files and documents</h2>
+
+    <div class="element" id="annotation-table">
+      <h3>Per-element annotation table</h3>
+      <p>
+        Every element of both constructs with its start, end, length, type, label and a note on why it is
+        there: homology arms, each transcription factor binding site, the NDR, TATA box, TSS, leader,
+        start codon, NLS, linker, ORF, stop, terminator elements.
+      </p>
+      <p class="small muted">
+        Summarised on the <a href="constructs.html#cassette">construct designs page</a>. The table
+        includes sequences, so it is not published as a download — see
+        <a href="#availability">what is not published</a>.
+      </p>
+    </div>
+
+    <div class="element">
+      <h3>Design rationale documents</h3>
+      <p>
+        Four documents recording the reasoning, with every claim marked as supported, mixed, challenged
+        or untested, and full reference lists.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Document</th><th scope="col">Contents</th><th scope="col">On this site</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Annotated design claims</td>
+              <td>Each design claim judged against the literature: both reporters, the NLS, the linker</td>
+              <td><a href="constructs.html#elements">The elements, one by one</a></td>
+            </tr>
+            <tr>
+              <td>Element-by-element rationale</td>
+              <td>The v1 cassette element by element, with the revision history and manufacturability analysis</td>
+              <td><a href="constructs.html#cassette">Cassette</a>, <a href="constructs.html#build">build</a></td>
+            </tr>
+            <tr>
+              <td>Red v3 element rationale</td>
+              <td>Why the red promoter was rebuilt, how it was built, and the methodological flaw found in the process</td>
+              <td><a href="constructs.html#prom-red">Red v3 promoter</a></td>
+            </tr>
+            <tr>
+              <td>Green vs red promoter comparison</td>
+              <td>Side-by-side comparison, and what the pair can and cannot test</td>
+              <td><a href="constructs.html#comparison">Green vs red</a></td>
+            </tr>
+            <tr>
+              <td>Failure hypotheses</td>
+              <td>Ranked mechanistic hypotheses for why the constructs underperformed</td>
+              <td><a href="results.html#interpretation">Interpretation</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:12px">
+        These documents quote construct sequences, so they are not published as files. Their content is
+        reproduced in the pages linked above.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────── data ─────────── -->
+  <section id="data">
+    <h2>Data</h2>
+    <p>Analysed outputs, downloadable. Raw instrument files are not published.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">File</th><th scope="col">What is in it</th><th scope="col">Used in</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="data/imaging_report.html">imaging_report.html</a></td>
+            <td>The pipeline's full automatic report: rationale per step, QC, all figures, per-sample histograms, segmentation examples</td>
+            <td><a href="results.html#imaging">Imaging</a></td>
+          </tr>
+          <tr>
+            <td><a href="data/per_strain_summary.csv">per_strain_summary.csv</a></td>
+            <td>One row per strain: cells analysed, expressing fraction, pooled medians and IQRs, nuclear measurements, replicate spread</td>
+            <td><a href="results.html#imaging">Summary table</a></td>
+          </tr>
+          <tr>
+            <td><a href="data/per_well_summary.csv">per_well_summary.csv</a></td>
+            <td>One row per well — where the SynGFP replicate disagreement is visible</td>
+            <td><a href="results.html#imaging">Imaging</a></td>
+          </tr>
+          <tr>
+            <td><a href="figures/fig_fold_change_GFP.png">fig_fold_change_GFP.png</a></td>
+            <td>Per-cell green signal against the mix reference, all strains</td>
+            <td><a href="results.html#imaging">Green channel</a></td>
+          </tr>
+          <tr>
+            <td><a href="figures/fig_fold_change_RFP.png">fig_fold_change_RFP.png</a></td>
+            <td>Per-cell red signal against the mix reference, all strains</td>
+            <td><a href="results.html#imaging">Red channel</a></td>
+          </tr>
+          <tr>
+            <td><a href="figures/fig_nuclear_pct.png">fig_nuclear_pct.png</a></td>
+            <td>Nuclear percentage per cell, both channels, against the cytoplasmic ENO2 controls</td>
+            <td><a href="results.html#imaging">Nuclear localisation</a></td>
+          </tr>
+          <tr>
+            <td><a href="figures/fig_histograms_GFP.png">fig_histograms_GFP.png</a></td>
+            <td>Per-sample green intensity distributions</td>
+            <td><a href="data/imaging_report.html">Full report</a></td>
+          </tr>
+          <tr>
+            <td><a href="figures/fig_histograms_RFP.png">fig_histograms_RFP.png</a></td>
+            <td>Per-sample red intensity distributions</td>
+            <td><a href="data/imaging_report.html">Full report</a></td>
+          </tr>
+          <tr>
+            <td><a href="figures/flatfields_GFP_mCh.png">flatfields_GFP_mCh.png</a></td>
+            <td>Flat-field illumination correction fields for both channels — a quality control figure</td>
+            <td><a href="data/imaging_report.html">Full report</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ─────────── references ─────────── -->
+  <section id="references">
+    <h2>References</h2>
+    <p>
+      The literature behind the design is cited in place, with DOI links, in the
+      <a href="constructs.html#references">construct designs reference list</a> — 28 works covering
+      reporter choice, the nuclear localisation signal, transcription factor sites, nucleosome
+      architecture, 3′ end processing and synthetic promoter design.
+    </p>
+    <p class="small muted">
+      We do not redistribute publisher PDFs. Every reference is given with enough detail to find the
+      paper, and a DOI link to the publisher's copy.
+    </p>
+  </section>
+
+  <!-- ─────────── availability ─────────── -->
+  <section id="availability">
+    <h2>What is not published, and why</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Not published</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Construct sequences — GenBank and FASTA files, the annotation table, the rationale documents as files, and the two design scripts that embed sequences</td>
+            <td>Our decision. The site shows part maps, coordinates and the reasoning instead.</td>
+          </tr>
+          <tr>
+            <td>Raw microscopy images (ND2) and raw instrument exports</td>
+            <td>Large, and of little use without the pipeline. Results are reproducible from them on request.</td>
+          </tr>
+          <tr>
+            <td>Per-cell measurements (~15 MB) and the full results workbook (~10 MB)</td>
+            <td>Kept out to keep the repository light. Regenerable from the raw images with the pipeline.</td>
+          </tr>
+          <tr>
+            <td>The course script</td>
+            <td>Written by the course, not by us — not ours to republish.</td>
+          </tr>
+          <tr>
+            <td>Publisher PDFs of cited papers</td>
+            <td>Copyright. Cited with DOI links instead.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px">
+      If you need something that is not here — for teaching, for a follow-up experiment, or to check our
+      analysis — ask us.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p><strong>Group 2</strong> — Y.G., P.M.</p>
+      <p>Biodesign Master Course, Heidelberg University, winter semester 2026/27.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2">Project repository on GitHub</a></p>
+      <p class="small">Site and analysis code built with Claude Code.</p>
+    </div>
+    <div class="footer-mark">
+      <img src="assets/yeast-pair.svg" alt="" width="44" height="24">
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

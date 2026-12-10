@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" role="img" aria-label="Red yeast cell">
+  <title>ymScarlet-I3 yeast</title>
+  <!-- bud -->
+  <circle cx="7" cy="7.5" r="5.2" fill="#eeb3ad"/>
+  <circle cx="7" cy="7.5" r="5.2" fill="none" stroke="#d68e88" stroke-width="1.1"/>
+  <!-- mother cell -->
+  <ellipse cx="16" cy="17" rx="10" ry="9.4" fill="#f3c6c1"/>
+  <ellipse cx="16" cy="17" rx="10" ry="9.4" fill="none" stroke="#d68e88" stroke-width="1.2"/>
+  <!-- cheeks -->
+  <ellipse cx="10.6" cy="19.4" rx="2.2" ry="1.5" fill="#e5a49d" opacity="0.7"/>
+  <ellipse cx="21.4" cy="19.4" rx="2.2" ry="1.5" fill="#e5a49d" opacity="0.7"/>
+  <!-- eyes -->
+  <ellipse cx="12.8" cy="15.4" rx="1.35" ry="1.6" fill="#7a3b39"/>
+  <ellipse cx="19.2" cy="15.4" rx="1.35" ry="1.6" fill="#7a3b39"/>
+  <circle cx="13.2" cy="14.9" r="0.45" fill="#ffffff"/>
+  <circle cx="19.6" cy="14.9" r="0.45" fill="#ffffff"/>
+  <!-- smile -->
+  <path d="M14.2 19 Q 16 20.8, 17.8 19" fill="none" stroke="#7a3b39" stroke-width="1.15" stroke-linecap="round"/>
+</svg>

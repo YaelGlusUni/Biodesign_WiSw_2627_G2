@@ -2,9 +2,205 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=colony-counter/">
-<title>Colony Counter</title>
-<script>location.replace('colony-counter/' + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d97757">
+<title>Biodesign WiSe 2026/27 — Group 2</title>
+<meta name="description" content="Project site of Group 2, Biodesign Master Course, Heidelberg University, winter semester 2026/27: construct designs, analysis tools and results.">
+<link rel="icon" href="assets/yeast-pair.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body><p><a href="colony-counter/">Open Colony Counter</a></p></body>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/yeast-pair.svg" alt="" width="64" height="34">
+      <span class="brand-text">
+        <span class="brand-name">Biodesign · Group 2</span>
+        <span class="brand-sub">Heidelberg University · WiSe 2026/27</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="constructs.html">Construct designs</a>
+      <a href="apps.html">Apps &amp; websites</a>
+      <a href="results.html">Results</a>
+      <a href="resources.html">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">
+        <img src="assets/yeast-green.svg" alt="" width="16" height="16" class="eyebrow-pix">
+        Biodesign Master Course · Heidelberg University
+      </span>
+      <h1>Group 2 — winter semester 2026/27</h1>
+      <p class="lead">
+        We are Group 2 of the Biodesign Master Course at Heidelberg University. This site collects
+        everything our project produced: the constructs we designed, the software we wrote to analyse
+        our measurements, and the results those measurements gave.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the project is about</h2>
+    <p>
+      We designed fluorescent reporter constructs for <em>Saccharomyces cerevisiae</em> to ask how much
+      of a reporter's output is set by the promoter driving it. Two yeast codon-optimised fluorescent
+      proteins — <span class="tag-gfp">ymNeonGreen</span> and <span class="tag-rfp">ymScarlet-I3</span> —
+      were each placed under a synthetic promoter designed from scratch, and under the native
+      <strong>TEF1</strong> promoter as a control. That gives four constructs sharing the same cassette
+      architecture, so differences in output can be attributed to the promoter and the reporter rather
+      than to anything else.
+    </p>
+    <p>
+      A second, separate construct family was designed for FACS and is documented alongside the reporter set.
+      Measurements on the reporter constructs are by fluorescence microscopy, growth curves and flow cytometry.
+      Alongside the wet-lab work we built analysis software, which is published here for anyone to use.
+    </p>
+    <div class="note">
+      <p class="small">
+        <strong>About the data on this site.</strong> We publish analysed results — summary tables and
+        figures — rather than raw instrument files, and construct architecture as part maps and annotation
+        tables rather than downloadable sequences. Published literature is cited with DOI links rather than
+        redistributed.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Explore</h2>
+    <div class="cards">
+
+      <a class="card" href="constructs.html">
+        <span class="card-num">01</span>
+        <h3>Construct designs</h3>
+        <p>
+          The four reporter constructs and the separate FACS family: cassette architecture,
+          promoter design, the reasoning behind each element and what the literature does and
+          does not support.
+        </p>
+        <span class="card-foot go">See the designs →</span>
+      </a>
+
+      <a class="card" href="apps.html">
+        <span class="card-num">02</span>
+        <h3>Apps &amp; websites</h3>
+        <p>
+          Tools we built and published: the Colony Counter, a codon harmoniser, and
+          flow cytometry data analysis. Free to use, with the source available.
+        </p>
+        <span class="card-foot go">Open the tools →</span>
+      </a>
+
+      <a class="card" href="results.html">
+        <span class="card-num">03</span>
+        <h3>Results</h3>
+        <p>
+          What the measurements showed: imaging, growth curves and flow cytometry on the
+          reporter constructs, FACS to follow, and what we make of them together.
+        </p>
+        <span class="card-foot go">See the results →</span>
+      </a>
+
+      <a class="card" href="resources.html">
+        <span class="card-num">04</span>
+        <h3>Resources</h3>
+        <p>
+          The full index: every app, script, analysis pipeline, data table, design document
+          and reference, each linked from the text that uses it.
+        </p>
+        <span class="card-foot go">Browse everything →</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the project stands</h2>
+    <p>
+      The project is still running, so some parts of this site are complete and others are filling in.
+      This table says honestly which is which.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Part</th>
+            <th scope="col">Constructs</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reporter construct design</td>
+            <td>Reporter set (4)</td>
+            <td><span class="pill done">Complete</span></td>
+          </tr>
+          <tr>
+            <td>Fluorescence microscopy</td>
+            <td>Reporter set (4)</td>
+            <td><span class="pill done">Complete</span></td>
+          </tr>
+          <tr>
+            <td>Growth curves</td>
+            <td>Reporter set (4)</td>
+            <td><span class="pill wip">In progress</span></td>
+          </tr>
+          <tr>
+            <td>Flow cytometry</td>
+            <td>Reporter set (4)</td>
+            <td><span class="pill wip">In progress</span></td>
+          </tr>
+          <tr>
+            <td>FACS construct design</td>
+            <td>FACS family</td>
+            <td><span class="pill wip">In progress</span></td>
+          </tr>
+          <tr>
+            <td>FACS measurements</td>
+            <td>FACS family</td>
+            <td><span class="pill planned">Planned</span></td>
+          </tr>
+          <tr>
+            <td>Colony Counter app</td>
+            <td>—</td>
+            <td><span class="pill done">Published</span></td>
+          </tr>
+          <tr>
+            <td>Codon harmoniser app</td>
+            <td>—</td>
+            <td><span class="pill wip">In development</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <p><strong>Group 2</strong> — Y.G., P.M.</p>
+      <p>Biodesign Master Course, Heidelberg University, winter semester 2026/27.</p>
+    </div>
+    <div>
+      <p><a href="https://github.com/YaelGlusUni/Biodesign_WiSw_2627_G2">Project repository on GitHub</a></p>
+      <p class="small">Site and analysis code built with Claude Code.</p>
+    </div>
+    <div class="footer-mark">
+      <img src="assets/yeast-pair.svg" alt="" width="44" height="24">
+    </div>
+  </div>
+</footer>
+
+</body>
 </html>
