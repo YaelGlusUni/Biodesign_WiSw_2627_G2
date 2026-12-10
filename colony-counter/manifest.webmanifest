@@ -1,0 +1,14 @@
+{
+  "name": "Colony Counter",
+  "short_name": "Colonies",
+  "description": "Count bacterial colonies on petri-dish photos, mark fractions and export CSV.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f7",
+  "theme_color": "#0e5c55",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

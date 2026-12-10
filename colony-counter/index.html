@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0e5c55">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Colonies">
+<title>Colony Counter</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button id="btnBack" class="ghost" hidden>‹ Plates</button>
+  <div class="brand"><img src="icon.svg" alt=""><span>Colony Counter</span></div>
+  <div class="spacer"></div>
+  <span id="saveState" class="save-state"></span>
+</header>
+
+<!-- ───────────── Home ───────────── -->
+<section id="home" class="view">
+  <div class="start">
+    <h1>Count colonies on a plate</h1>
+    <p class="muted">Photograph the dish from straight above, on a dark, even background, without glare. Remove the lid if you can.</p>
+    <div class="start-actions">
+      <button id="btnCamera" class="tile primary">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span>Take photo</span>
+      </button>
+      <button id="btnGallery" class="tile">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="M4 17l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span>Choose existing photo</span>
+      </button>
+    </div>
+    <button id="btnSample" class="linkbtn">or try a sample plate</button>
+    <input id="fileCamera" type="file" accept="image/*" capture="environment" hidden>
+    <input id="fileGallery" type="file" accept="image/*" hidden>
+  </div>
+
+  <div class="saved">
+    <div class="saved-head">
+      <h2>Saved plates</h2>
+      <div class="spacer"></div>
+      <label class="check"><input type="checkbox" id="selAll"> Select all</label>
+      <button id="btnExportSel" class="btn" disabled>Export selected (.csv)</button>
+    </div>
+    <ul id="plateList" class="plate-list"></ul>
+    <p id="emptyMsg" class="muted empty">No saved plates yet. Plates you count and save will be listed here, ready to export together.</p>
+  </div>
+</section>
+
+<!-- ───────────── Workspace ───────────── -->
+<section id="work" class="view" hidden>
+  <div class="stage-col">
+    <div class="toolbar">
+      <div class="seg" id="modeSeg" role="tablist">
+        <button data-mode="view">Move</button>
+        <button data-mode="plate">Plate edge</button>
+        <button data-mode="edit">Add / remove</button>
+        <button data-mode="region">Mark fraction</button>
+      </div>
+      <div class="seg small" id="shapeSeg" hidden>
+        <button data-shape="free">Freehand</button>
+        <button data-shape="circle">Circle</button>
+      </div>
+      <div class="spacer"></div>
+      <button id="btnUndo" class="btn" disabled>Undo</button>
+      <button id="btnFit" class="btn">Fit</button>
+    </div>
+    <div id="stage"><canvas id="cv"></canvas><div id="hint"></div></div>
+  </div>
+
+  <aside class="panel">
+    <div class="card">
+      <label class="field"><span>Plate name</span>
+        <input id="plateName" type="text" placeholder="e.g. E. coli 10⁻⁴ rep 2" autocomplete="off"></label>
+      <div class="row2">
+        <label class="field"><span>Dilution factor <i>(optional)</i></span>
+          <input id="plateDil" type="text" inputmode="decimal" placeholder="e.g. 10000"></label>
+        <label class="field"><span>Volume plated, mL <i>(optional)</i></span>
+          <input id="plateVol" type="text" inputmode="decimal" placeholder="e.g. 0.1"></label>
+      </div>
+      <label class="field"><span>Notes</span>
+        <input id="plateNotes" type="text" autocomplete="off"></label>
+    </div>
+
+    <div class="card">
+      <div class="count-head">
+        <div>
+          <div class="label">Colonies on plate</div>
+          <div id="total" class="big">–</div>
+        </div>
+        <button id="btnCount" class="btn primary">Count colonies</button>
+      </div>
+      <div id="countNote" class="muted small"></div>
+      <details id="settings">
+        <summary>Detection settings</summary>
+        <div class="setting"><span>Colonies are</span>
+          <div class="seg small" id="polSeg">
+            <button data-pol="auto">Auto</button><button data-pol="light">Lighter</button><button data-pol="dark">Darker</button>
+          </div>
+          <span class="muted small">than the agar</span>
+        </div>
+        <label class="setting"><span>Sensitivity <b id="vSens"></b></span>
+          <input type="range" id="sSens" min="1" max="10" step="1"></label>
+        <label class="setting"><span>Smallest colony <b id="vMin"></b></span>
+          <input type="range" id="sMin" min="2" max="40" step="1"></label>
+        <label class="setting"><span>Largest colony <b id="vMax"></b></span>
+          <input type="range" id="sMax" min="20" max="300" step="5"></label>
+        <label class="setting"><span>Ignore plate rim <b id="vEdge"></b></span>
+          <input type="range" id="sEdge" min="0" max="15" step="1"></label>
+        <label class="check"><input type="checkbox" id="cSplit"> Split touching colonies (estimated by size)</label>
+        <label class="check"><input type="checkbox" id="cSmooth"> Ignore tiny specks</label>
+        <button id="btnResetSettings" class="linkbtn">Reset to defaults</button>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h3>Fractions</h3>
+        <button id="btnAddRegion" class="btn">+ Mark fraction</button>
+      </div>
+      <ul id="regionList" class="region-list"></ul>
+      <p id="regionEmpty" class="muted small">Circle part of the plate to get a count for just that area, plus an estimate for the whole plate.</p>
+    </div>
+
+    <div class="card actions">
+      <button id="btnSave" class="btn primary">Save plate</button>
+      <button id="btnExport" class="btn">Export CSV</button>
+      <button id="btnImage" class="btn">Save marked image</button>
+    </div>
+  </aside>
+</section>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="busy" hidden><div class="spinner"></div><div id="busyMsg">Working…</div></div>
+
+<script src="counter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
