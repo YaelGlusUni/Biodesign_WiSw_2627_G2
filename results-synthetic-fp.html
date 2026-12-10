@@ -95,232 +95,237 @@
       our <a href="apps.html#pipelines">imaging pipeline</a>.
     </p>
 
-    <h3 id="reading">How the data were normalised, and the controls</h3>
-    <p>
-      Signal is reported as a percentage of a <strong>mix reference</strong> — wells containing a
-      GFP×RFP mixed population imaged on the same plate — rather than in raw camera units, so that
-      values are comparable between fields and sessions. Every image is dark-corrected and flat-field
-      corrected, and the autofluorescence of untransformed BY4741 cells is subtracted.
-    </p>
-    <p>
-      <strong>The controls on the plate.</strong> Untransformed <strong>BY4741</strong> gives the
-      autofluorescence floor, subtracted from every channel. <strong>ENO2</strong> fusions are
-      cytoplasmic and set the baseline for the nuclear measurement in each channel.
-      <strong>SEM1</strong> fusions provide a second, lower-expressing reference, and the
-      <strong>GFP×RFP mix</strong> wells are the reference every percentage is measured against.
-    </p>
-    <div class="note">
-      <p class="small">
-        <strong>Which cells are counted.</strong> Only cells passing quality control: not at the image
-        edge, not optically overlapping, 8–100 µm², not saturated, and for the Syn and TEF constructs
-        also BFP-positive.
+    <div class="subsection">
+          <h3 class="subhead" id="reading">How the data were normalised, and the controls</h3>
+      <p>
+        Signal is reported as a percentage of a <strong>mix reference</strong> — wells containing a
+        GFP×RFP mixed population imaged on the same plate — rather than in raw camera units, so that
+        values are comparable between fields and sessions. Every image is dark-corrected and flat-field
+        corrected, and the autofluorescence of untransformed BY4741 cells is subtracted.
+      </p>
+      <p>
+        <strong>The controls on the plate.</strong> Untransformed <strong>BY4741</strong> gives the
+        autofluorescence floor, subtracted from every channel. <strong>ENO2</strong> fusions are
+        cytoplasmic and set the baseline for the nuclear measurement in each channel.
+        <strong>SEM1</strong> fusions provide a second, lower-expressing reference, and the
+        <strong>GFP×RFP mix</strong> wells are the reference every percentage is measured against.
+      </p>
+      <div class="note">
+        <p class="small">
+          <strong>Which cells are counted.</strong> Only cells passing quality control: not at the image
+          edge, not optically overlapping, 8–100 µm², not saturated, and for the Syn and TEF constructs
+          also BFP-positive.
+        </p>
+      </div>
+  
+      <h4 style="margin-top:28px">What the two wells of each construct actually are</h4>
+      <p>
+        This differs between the synthetic and the TEF constructs, and it governs what the pair of wells
+        can tell us. It applies to our group's wells specifically.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Construct</th><th scope="col">The two wells are</th><th scope="col">So a difference between them reflects</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag-gfp">SynGFP</span> and <span class="tag-rfp">SynRFP</span></td>
+              <td><strong>Two different colonies</strong> — two independent transformants</td>
+              <td>Everything that can differ between transformants, including whether the construct integrated correctly, as well as culture and measurement variation</td>
+            </tr>
+            <tr>
+              <td><span class="tag-gfp">TEFGFP</span> and <span class="tag-rfp">TEFRFP</span></td>
+              <td><strong>One colony, seeded twice</strong> into medium</td>
+              <td>Culture and measurement variation only — both wells carry the same integration event</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note" style="margin-top:18px">
+        <p class="small">
+          <strong>Two consequences, and they cut in opposite directions.</strong> For the synthetic constructs,
+          agreement between the wells is strong evidence, because it holds across independent integration
+          events — and disagreement may be about the integration rather than about the promoter. For the
+          TEF constructs the opposite holds: tight agreement between the two wells says nothing about
+          reproducibility across transformants, because there is only one transformant. Each TEF result
+          below rests on a single colony.
+        </p>
+      </div>
+    </div>
+
+    <div class="subsection">
+          <h3 class="subhead" id="imaging-results">Results</h3>
+  
+      <h4>Per-cell signal, green channel</h4>
+      <figure style="margin:0 0 10px">
+        <img src="figures/fig_fold_change_GFP.png" alt="Box and scatter plot of per-cell GFP signal as fold change against the mix reference, for SynGFP replicates 1 and 2, TEFGFP replicates 1 and 2, and the ENO2-mNG and SEM1-mNG fusion controls, on a log scale." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <figcaption class="small muted" style="margin-top:8px">
+          Each point is one cell. Box shows median and interquartile range. The shaded band is the 99th
+          percentile of untransformed BY4741 autofluorescence — points inside it are indistinguishable from
+          background.
+        </figcaption>
+      </figure>
+      <p>
+        <strong>TEF-driven ymNeonGreen expresses strongly</strong> at about 13× the mix reference in both
+        wells, close to the ENO2-mNeonGreen fusion control at roughly 18×. The green reporter and the
+        cassette around it clearly work. Both wells come from one colony, so this is one working
+        integration measured twice, not two independent confirmations.
+      </p>
+      <p>
+        <strong>The two SynGFP colonies disagree about 35-fold.</strong> Colony 1 sits at roughly 0.6× the
+        reference; colony 2 at roughly 0.016×, with a large fraction of its cells down in the
+        autofluorescence band. Pooled across both, only 51% of cells register as expressing at all — but
+        that pooled figure mixes two populations that are not the same, and should not be read as a
+        property of the construct.
+      </p>
+      <div class="note">
+        <p class="small">
+          <strong>These are two independent transformants, which makes integration the leading explanation.</strong>
+          The two wells are different colonies, so they differ in every way two transformants can differ —
+          including whether the reporter cassette assembled correctly at the locus. Both are BFP-positive,
+          but the BFP marker sits on a neighbouring fragment and does not verify our cassette, so a
+          correctly marked colony carrying a faulty reporter construct is entirely possible. The green
+          bimodality in colony 2 — many cells at background, some well above it — is also the shape a
+          mixed or unstable population produces.
+        </p>
+        <p class="small">
+          Until the colonies are checked, the honest reading is that <strong>colony 1 is the better estimate of
+          what this promoter does</strong>, at roughly 0.6× the reference, and colony 2 is a candidate failed
+          integration rather than a measurement of promoter strength. Confirming that needs colony PCR or
+          sequencing across the cassette, which would settle it directly.
+        </p>
+      </div>
+  
+      <h4 style="margin-top:32px">Per-cell signal, red channel</h4>
+      <figure style="margin:0 0 10px">
+        <img src="figures/fig_fold_change_RFP.png" alt="Box and scatter plot of per-cell mCherry-channel signal as fold change against the mix reference, for SynRFP replicates 1 and 2, TEFRFP replicates 1 and 2, and the ENO2-mSc and SEM1-mSc fusion controls, on a log scale." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <figcaption class="small muted" style="margin-top:8px">
+          Same layout as the green panel. Note that the red reference differs from the green one, so the
+          two figures cannot be compared with each other.
+        </figcaption>
+      </figure>
+      <p>
+        <strong>Here the pattern reverses — and this is the most solid result on the page.</strong> SynRFP sits
+        at about 0.2× the reference in both wells, tightly, with 100% of cells expressing. Those wells are
+        two independent colonies, so the red synthetic promoter reproduces across separate integration
+        events. That is a stronger claim than anything the TEF wells can support.
+      </p>
+      <p>
+        <strong>TEF-RFP, by contrast, sits essentially at the detection limit</strong> — a median of 0.0009× the
+        reference, with only 10% of cells scoring as expressing. The same TEF1 promoter fragment plainly
+        works in front of ymNeonGreen, so this is not a promoter problem.
+      </p>
+      <div class="note">
+        <p class="small">
+          <strong>But this result rests on a single colony.</strong> Both TEF-RFP wells were seeded from the same
+          transformant, so the measurement cannot distinguish "the TEF-RFP construct does not express" from
+          "this particular colony does not express it". A failed or misassembled integration in one colony
+          would look exactly like this, and BFP-positivity does not rule it out, since that marker is on a
+          neighbouring fragment. Before this is reported as a property of the construct, it needs more
+          colonies — the cheapest useful experiment available on this data set.
+        </p>
+        <p class="small">
+          If it survives that test, the leading candidate is the red construct's
+          <a href="constructs.html#build">codon adaptation</a>, which is substantially lower than green's —
+          though that would be expected to reduce output, not to eliminate it.
+        </p>
+      </div>
+  
+      <h4 style="margin-top:32px">Nuclear localisation</h4>
+      <figure style="margin:0 0 10px">
+        <img src="figures/fig_nuclear_pct.png" alt="Two panels showing the percentage of cell signal in the nucleus region for green and red constructs, each against its cytoplasmic ENO2 control line." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <figcaption class="small muted" style="margin-top:8px">
+          Percentage of each cell's signal falling inside the nucleus disk, expressing cells only. The
+          dashed line is the cytoplasmic ENO2 fusion control in the same channel — the value a protein with
+          no nuclear targeting gives under this measurement.
+        </figcaption>
+      </figure>
+      <p>
+        <strong>The nuclear localisation signal works.</strong> SynRFP reaches about 29% against a
+        cytoplasmic ENO2-mScarlet baseline of 10.3% — roughly 2.8× enrichment, and in both colonies, so
+        this holds across independent integration events. SynGFP colony 1 reaches about 26% against an
+        ENO2-mNeonGreen baseline of 15.8%. Both synthetic-promoter constructs are clearly enriched in the
+        nucleus relative to a cytoplasmic protein measured the same way.
+      </p>
+      <p>
+        The enrichment is <em>partial</em>, not nuclear-only, with a visible cytoplasmic pool throughout —
+        which is what the <a href="constructs.html#el-nls">design rationale predicted</a>. Our fusion is
+        roughly 29–30 kDa, at or below the passive diffusion limit of the nuclear pore, where the
+        construct used to validate this NLS was about 55 kDa precisely to slow that diffusion back out. The
+        ceiling here is cargo size, not NLS strength.
+      </p>
+  
+      <h4 style="margin-top:32px">Summary table</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Strain</th>
+              <th scope="col">Cells analysed</th>
+              <th scope="col">Expressing</th>
+              <th scope="col">Median signal<br><span class="small muted">% of mix reference</span></th>
+              <th scope="col">Nuclear<br><span class="small muted">% of cell signal</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag-gfp">SynGFP</span> <span class="small muted">2 colonies</span></td><td>3 730</td><td>50.9%</td>
+              <td>4.1% <span class="small muted">(colonies 60% and 1.6%)</span></td><td>24.6%</td>
+            </tr>
+            <tr>
+              <td><span class="tag-gfp">TEFGFP</span> <span class="small muted">1 colony</span></td><td>1 231</td><td>100%</td>
+              <td>1 363%</td><td>12.8%</td>
+            </tr>
+            <tr>
+              <td><span class="tag-rfp">SynRFP</span> <span class="small muted">2 colonies</span></td><td>2 705</td><td>100%</td>
+              <td>19.7%</td><td>28.5%</td>
+            </tr>
+            <tr>
+              <td><span class="tag-rfp">TEFRFP</span> <span class="small muted">1 colony</span></td><td>2 105</td><td>10.1%</td>
+              <td>0.09%</td><td>22.9%</td>
+            </tr>
+            <tr>
+              <td colspan="5" style="background:#f8f9fa;font-size:0.86rem;font-weight:650;color:var(--muted)">Controls</td>
+            </tr>
+            <tr><td>ENO2-mNeonGreen <span class="small muted">cytoplasmic</span></td><td>186</td><td>100%</td><td>1 819%</td><td>15.8%</td></tr>
+            <tr><td>ENO2-mScarlet <span class="small muted">cytoplasmic</span></td><td>1 498</td><td>100%</td><td>264%</td><td>10.3%</td></tr>
+            <tr><td>SEM1-mNeonGreen</td><td>383</td><td>100%</td><td>93.6%</td><td>23.1%</td></tr>
+            <tr><td>SEM1-mScarlet</td><td>1 310</td><td>99.5%</td><td>3.9%</td><td>39.7%</td></tr>
+            <tr><td>BY4741 <span class="small muted">autofluorescence</span></td><td>502</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:12px">
+        Green and red percentages use different references and are not comparable across channels. The
+        Syn rows pool two independent colonies — for SynGFP those two differ 35-fold, so its pooled median
+        is not a meaningful single value. The TEF rows are one colony seeded into two wells.
+        Full per-well and per-strain tables are <a href="#data">below</a>.
       </p>
     </div>
 
-    <h4 style="margin-top:28px">What the two wells of each construct actually are</h4>
-    <p>
-      This differs between the synthetic and the TEF constructs, and it governs what the pair of wells
-      can tell us. It applies to our group's wells specifically.
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Construct</th><th scope="col">The two wells are</th><th scope="col">So a difference between them reflects</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="tag-gfp">SynGFP</span> and <span class="tag-rfp">SynRFP</span></td>
-            <td><strong>Two different colonies</strong> — two independent transformants</td>
-            <td>Everything that can differ between transformants, including whether the construct integrated correctly, as well as culture and measurement variation</td>
-          </tr>
-          <tr>
-            <td><span class="tag-gfp">TEFGFP</span> and <span class="tag-rfp">TEFRFP</span></td>
-            <td><strong>One colony, seeded twice</strong> into medium</td>
-            <td>Culture and measurement variation only — both wells carry the same integration event</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="subsection">
+          <h3 class="subhead" id="imaging-caveats">Caveats for this measurement</h3>
+      <div class="note">
+        <p class="small">
+          <strong>Green and red cannot be compared with each other.</strong> GFP and mCherry percentages are
+          relative to <em>different</em> references. A green construct at 100% and a red construct at 100%
+          are not equally bright — only comparisons within a channel are meaningful.
+        </p>
+        <p class="small">
+          <strong>Nuclear percentage is marker-free.</strong> It is the signal in a 0.9 µm disk at the
+          brightest spot in each cell, from 2D widefield images, so out-of-focus cytoplasm above and below
+          the nucleus adds to that disk. Read these values against the cytoplasmic ENO2 control in the same
+          channel, not as true nuclear fractions.
+        </p>
+        <p class="small">
+          <strong>BFP-positive does not verify our cassette.</strong> The TagBFP marker sits on fragment
+          p1f1, not on our cassette p1f2. A BFP-positive cell shows that integration at the locus happened,
+          but not that <em>our</em> fragment assembled correctly — a colony can be BFP-positive and still
+          carry a misassembled or truncated reporter cassette.
+        </p>
+      </div>
     </div>
-    <div class="note" style="margin-top:18px">
-      <p class="small">
-        <strong>Two consequences, and they cut in opposite directions.</strong> For the synthetic constructs,
-        agreement between the wells is strong evidence, because it holds across independent integration
-        events — and disagreement may be about the integration rather than about the promoter. For the
-        TEF constructs the opposite holds: tight agreement between the two wells says nothing about
-        reproducibility across transformants, because there is only one transformant. Each TEF result
-        below rests on a single colony.
-      </p>
-    </div>
-
-    <h3 id="imaging-results" style="margin-top:34px">Results</h3>
-
-    <h4>Per-cell signal, green channel</h4>
-    <figure style="margin:0 0 10px">
-      <img src="figures/fig_fold_change_GFP.png" alt="Box and scatter plot of per-cell GFP signal as fold change against the mix reference, for SynGFP replicates 1 and 2, TEFGFP replicates 1 and 2, and the ENO2-mNG and SEM1-mNG fusion controls, on a log scale." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
-      <figcaption class="small muted" style="margin-top:8px">
-        Each point is one cell. Box shows median and interquartile range. The shaded band is the 99th
-        percentile of untransformed BY4741 autofluorescence — points inside it are indistinguishable from
-        background.
-      </figcaption>
-    </figure>
-    <p>
-      <strong>TEF-driven ymNeonGreen expresses strongly</strong> at about 13× the mix reference in both
-      wells, close to the ENO2-mNeonGreen fusion control at roughly 18×. The green reporter and the
-      cassette around it clearly work. Both wells come from one colony, so this is one working
-      integration measured twice, not two independent confirmations.
-    </p>
-    <p>
-      <strong>The two SynGFP colonies disagree about 35-fold.</strong> Colony 1 sits at roughly 0.6× the
-      reference; colony 2 at roughly 0.016×, with a large fraction of its cells down in the
-      autofluorescence band. Pooled across both, only 51% of cells register as expressing at all — but
-      that pooled figure mixes two populations that are not the same, and should not be read as a
-      property of the construct.
-    </p>
-    <div class="note">
-      <p class="small">
-        <strong>These are two independent transformants, which makes integration the leading explanation.</strong>
-        The two wells are different colonies, so they differ in every way two transformants can differ —
-        including whether the reporter cassette assembled correctly at the locus. Both are BFP-positive,
-        but the BFP marker sits on a neighbouring fragment and does not verify our cassette, so a
-        correctly marked colony carrying a faulty reporter construct is entirely possible. The green
-        bimodality in colony 2 — many cells at background, some well above it — is also the shape a
-        mixed or unstable population produces.
-      </p>
-      <p class="small">
-        Until the colonies are checked, the honest reading is that <strong>colony 1 is the better estimate of
-        what this promoter does</strong>, at roughly 0.6× the reference, and colony 2 is a candidate failed
-        integration rather than a measurement of promoter strength. Confirming that needs colony PCR or
-        sequencing across the cassette, which would settle it directly.
-      </p>
-    </div>
-
-    <h4 style="margin-top:32px">Per-cell signal, red channel</h4>
-    <figure style="margin:0 0 10px">
-      <img src="figures/fig_fold_change_RFP.png" alt="Box and scatter plot of per-cell mCherry-channel signal as fold change against the mix reference, for SynRFP replicates 1 and 2, TEFRFP replicates 1 and 2, and the ENO2-mSc and SEM1-mSc fusion controls, on a log scale." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
-      <figcaption class="small muted" style="margin-top:8px">
-        Same layout as the green panel. Note that the red reference differs from the green one, so the
-        two figures cannot be compared with each other.
-      </figcaption>
-    </figure>
-    <p>
-      <strong>Here the pattern reverses — and this is the most solid result on the page.</strong> SynRFP sits
-      at about 0.2× the reference in both wells, tightly, with 100% of cells expressing. Those wells are
-      two independent colonies, so the red synthetic promoter reproduces across separate integration
-      events. That is a stronger claim than anything the TEF wells can support.
-    </p>
-    <p>
-      <strong>TEF-RFP, by contrast, sits essentially at the detection limit</strong> — a median of 0.0009× the
-      reference, with only 10% of cells scoring as expressing. The same TEF1 promoter fragment plainly
-      works in front of ymNeonGreen, so this is not a promoter problem.
-    </p>
-    <div class="note">
-      <p class="small">
-        <strong>But this result rests on a single colony.</strong> Both TEF-RFP wells were seeded from the same
-        transformant, so the measurement cannot distinguish "the TEF-RFP construct does not express" from
-        "this particular colony does not express it". A failed or misassembled integration in one colony
-        would look exactly like this, and BFP-positivity does not rule it out, since that marker is on a
-        neighbouring fragment. Before this is reported as a property of the construct, it needs more
-        colonies — the cheapest useful experiment available on this data set.
-      </p>
-      <p class="small">
-        If it survives that test, the leading candidate is the red construct's
-        <a href="constructs.html#build">codon adaptation</a>, which is substantially lower than green's —
-        though that would be expected to reduce output, not to eliminate it.
-      </p>
-    </div>
-
-    <h4 style="margin-top:32px">Nuclear localisation</h4>
-    <figure style="margin:0 0 10px">
-      <img src="figures/fig_nuclear_pct.png" alt="Two panels showing the percentage of cell signal in the nucleus region for green and red constructs, each against its cytoplasmic ENO2 control line." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
-      <figcaption class="small muted" style="margin-top:8px">
-        Percentage of each cell's signal falling inside the nucleus disk, expressing cells only. The
-        dashed line is the cytoplasmic ENO2 fusion control in the same channel — the value a protein with
-        no nuclear targeting gives under this measurement.
-      </figcaption>
-    </figure>
-    <p>
-      <strong>The nuclear localisation signal works.</strong> SynRFP reaches about 29% against a
-      cytoplasmic ENO2-mScarlet baseline of 10.3% — roughly 2.8× enrichment, and in both colonies, so
-      this holds across independent integration events. SynGFP colony 1 reaches about 26% against an
-      ENO2-mNeonGreen baseline of 15.8%. Both synthetic-promoter constructs are clearly enriched in the
-      nucleus relative to a cytoplasmic protein measured the same way.
-    </p>
-    <p>
-      The enrichment is <em>partial</em>, not nuclear-only, with a visible cytoplasmic pool throughout —
-      which is what the <a href="constructs.html#el-nls">design rationale predicted</a>. Our fusion is
-      roughly 29–30 kDa, at or below the passive diffusion limit of the nuclear pore, where the
-      construct used to validate this NLS was about 55 kDa precisely to slow that diffusion back out. The
-      ceiling here is cargo size, not NLS strength.
-    </p>
-
-    <h4 style="margin-top:32px">Summary table</h4>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Strain</th>
-            <th scope="col">Cells analysed</th>
-            <th scope="col">Expressing</th>
-            <th scope="col">Median signal<br><span class="small muted">% of mix reference</span></th>
-            <th scope="col">Nuclear<br><span class="small muted">% of cell signal</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="tag-gfp">SynGFP</span> <span class="small muted">2 colonies</span></td><td>3 730</td><td>50.9%</td>
-            <td>4.1% <span class="small muted">(colonies 60% and 1.6%)</span></td><td>24.6%</td>
-          </tr>
-          <tr>
-            <td><span class="tag-gfp">TEFGFP</span> <span class="small muted">1 colony</span></td><td>1 231</td><td>100%</td>
-            <td>1 363%</td><td>12.8%</td>
-          </tr>
-          <tr>
-            <td><span class="tag-rfp">SynRFP</span> <span class="small muted">2 colonies</span></td><td>2 705</td><td>100%</td>
-            <td>19.7%</td><td>28.5%</td>
-          </tr>
-          <tr>
-            <td><span class="tag-rfp">TEFRFP</span> <span class="small muted">1 colony</span></td><td>2 105</td><td>10.1%</td>
-            <td>0.09%</td><td>22.9%</td>
-          </tr>
-          <tr>
-            <td colspan="5" style="background:#f8f9fa;font-size:0.86rem;font-weight:650;color:var(--muted)">Controls</td>
-          </tr>
-          <tr><td>ENO2-mNeonGreen <span class="small muted">cytoplasmic</span></td><td>186</td><td>100%</td><td>1 819%</td><td>15.8%</td></tr>
-          <tr><td>ENO2-mScarlet <span class="small muted">cytoplasmic</span></td><td>1 498</td><td>100%</td><td>264%</td><td>10.3%</td></tr>
-          <tr><td>SEM1-mNeonGreen</td><td>383</td><td>100%</td><td>93.6%</td><td>23.1%</td></tr>
-          <tr><td>SEM1-mScarlet</td><td>1 310</td><td>99.5%</td><td>3.9%</td><td>39.7%</td></tr>
-          <tr><td>BY4741 <span class="small muted">autofluorescence</span></td><td>502</td><td>—</td><td>—</td><td>—</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted" style="margin-top:12px">
-      Green and red percentages use different references and are not comparable across channels. The
-      Syn rows pool two independent colonies — for SynGFP those two differ 35-fold, so its pooled median
-      is not a meaningful single value. The TEF rows are one colony seeded into two wells.
-      Full per-well and per-strain tables are <a href="#data">below</a>.
-    </p>
-
-    <h3 id="imaging-caveats" style="margin-top:34px">Caveats for this measurement</h3>
-    <div class="note">
-      <p class="small">
-        <strong>Green and red cannot be compared with each other.</strong> GFP and mCherry percentages are
-        relative to <em>different</em> references. A green construct at 100% and a red construct at 100%
-        are not equally bright — only comparisons within a channel are meaningful.
-      </p>
-      <p class="small">
-        <strong>Nuclear percentage is marker-free.</strong> It is the signal in a 0.9 µm disk at the
-        brightest spot in each cell, from 2D widefield images, so out-of-focus cytoplasm above and below
-        the nucleus adds to that disk. Read these values against the cytoplasmic ENO2 control in the same
-        channel, not as true nuclear fractions.
-      </p>
-      <p class="small">
-        <strong>BFP-positive does not verify our cassette.</strong> The TagBFP marker sits on fragment
-        p1f1, not on our cassette p1f2. A BFP-positive cell shows that integration at the locus happened,
-        but not that <em>our</em> fragment assembled correctly — a colony can be BFP-positive and still
-        carry a misassembled or truncated reporter cassette.
-      </p>
-    </div>
-
   </section>
 
   <!-- ─────────── growth ─────────── -->
@@ -331,88 +336,94 @@
       and expressing a reporter construct costs the cells anything in growth rate — which would confound
       the fluorescence comparison if the strains grew at different speeds.
     </p>
-    <h3 id="growth-method">How the data were normalised, and the controls</h3>
-    <p>
-      <strong>Blank.</strong> Well B6 was used as the blank and subtracted at every time point — never
-      divided by, which would distort the exponential fit. <strong>Control strain.</strong> Untransformed
-      BY4741 in wells A5 and A6 gives the wild-type growth rate the four constructs are measured against.
-    </p>
-    <p class="small muted">
-      24-well plate, one culture per well, 30 °C, read every 5 minutes for 19.9 hours, started
-      8 December 2026. The plate carried all four course groups' strains; ours are column 2. Analysed
-      with our <a href="apps.html#pipelines">growth curve pipeline</a>: blank subtracted at every time
-      point, points used between OD 0.05 and 0.8, a 60-minute window slid along ln(OD) keeping fits with
-      R² ≥ 0.98, and the steepest accepted window taken as the growth rate. 23 growing wells were fitted
-      and no well was flagged.
-    </p>
-
-    <h3 id="growth-results" style="margin-top:34px">Results</h3>
-
-    <h4>Doubling times</h4>
-    <figure style="margin:0 0 18px">
-      <img src="figures/fig_doubling_times.png" alt="Bar chart of exponential-phase doubling time per strain: syn-GFP 1.31 hours, TEF-GFP 1.31, syn-RFP 1.35, TEF-RFP 1.33, and wild-type BY4741 1.35 hours, with the two wild-type wells shown as individual points." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
-      <figcaption class="small muted" style="margin-top:8px">
-        Exponential-phase doubling time, fitted as the steepest accepted window of ln(OD) against time.
-        Every strain falls within 0.04 hours of wild-type.
-      </figcaption>
-    </figure>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Strain</th><th scope="col">Well</th>
-            <th scope="col">µ (1/h)</th><th scope="col">Doubling time</th><th scope="col">R²</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><span class="tag-gfp">syn-GFP</span></td><td>A2</td><td>0.528</td><td>1.31 h</td><td>0.9997</td></tr>
-          <tr><td><span class="tag-gfp">TEF-GFP</span></td><td>B2</td><td>0.528</td><td>1.31 h</td><td>0.9997</td></tr>
-          <tr><td><span class="tag-rfp">syn-RFP</span></td><td>C2</td><td>0.514</td><td>1.35 h</td><td>0.9997</td></tr>
-          <tr><td><span class="tag-rfp">TEF-RFP</span></td><td>D2</td><td>0.521</td><td>1.33 h</td><td>0.9998</td></tr>
-          <tr><td>WT (BY4741)</td><td>A5, A6</td><td>0.512</td><td>1.35 ± 0.01 h</td><td>0.9996</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="margin-top:18px">
-      <strong>No growth burden is visible.</strong> All four reporter strains double in 1.31–1.35 hours
-      against 1.35 hours for wild-type BY4741. The spread across every strain is at most 0.04 hours,
-      about 3%. On the log-scale growth curves all strains run parallel through exponential phase from
-      roughly 2 to 8 hours; the wild-type curve is shifted to the right, which reflects starting OD or
-      lag rather than slower growth.
-    </p>
-
-    <h3 id="growth-caveats" style="margin-top:34px">Caveats for this measurement</h3>
-    <div class="note">
-      <p class="small">
-        <strong>What this rules out, and what it does not.</strong> It rules out growth rate as an explanation
-        for the fluorescence differences: the strains grow alike, so a dim construct is not dim because
-        its cells are struggling. That matters most for <a href="#imaging">TEF-RFP</a>, which is at the
-        detection limit optically — its cells grow normally, so whatever is wrong is not general
-        sickness or toxicity.
+    <div class="subsection">
+          <h3 class="subhead" id="growth-method">How the data were normalised, and the controls</h3>
+      <p>
+        <strong>Blank.</strong> Well B6 was used as the blank and subtracted at every time point — never
+        divided by, which would distort the exponential fit. <strong>Control strain.</strong> Untransformed
+        BY4741 in wells A5 and A6 gives the wild-type growth rate the four constructs are measured against.
       </p>
-      <p class="small">
-        It does not resolve differences of a few percent. Each of our strains is a single well in a single
-        experiment, so the ranking within 1.31–1.35 hours carries no weight; biological replicates would
-        be needed for that.
+      <p class="small muted">
+        24-well plate, one culture per well, 30 °C, read every 5 minutes for 19.9 hours, started
+        8 December 2026. The plate carried all four course groups' strains; ours are column 2. Analysed
+        with our <a href="apps.html#pipelines">growth curve pipeline</a>: blank subtracted at every time
+        point, points used between OD 0.05 and 0.8, a 60-minute window slid along ln(OD) keeping fits with
+        R² ≥ 0.98, and the steepest accepted window taken as the growth rate. 23 growing wells were fitted
+        and no well was flagged.
       </p>
     </div>
 
-    <div class="note">
-      <p class="small">
-        <strong>A known issue with the blank on this plate.</strong> Well B6 held YDK901-1 cells, which cannot
-        grow under selection, rather than medium alone — so the background is slightly overestimated and
-        the absolute doubling times come out slightly short. Had the true background been 0.120 or 0.110
-        instead, the median doubling time would be 1.37 or 1.42 hours rather than 1.34. Comparisons
-        between strains are unaffected, which is what this experiment was for. Future plates use
-        medium-only blanks.
+    <div class="subsection">
+          <h3 class="subhead" id="growth-results">Results</h3>
+  
+      <h4>Doubling times</h4>
+      <figure style="margin:0 0 18px">
+        <img src="figures/fig_doubling_times.png" alt="Bar chart of exponential-phase doubling time per strain: syn-GFP 1.31 hours, TEF-GFP 1.31, syn-RFP 1.35, TEF-RFP 1.33, and wild-type BY4741 1.35 hours, with the two wild-type wells shown as individual points." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <figcaption class="small muted" style="margin-top:8px">
+          Exponential-phase doubling time, fitted as the steepest accepted window of ln(OD) against time.
+          Every strain falls within 0.04 hours of wild-type.
+        </figcaption>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Strain</th><th scope="col">Well</th>
+              <th scope="col">µ (1/h)</th><th scope="col">Doubling time</th><th scope="col">R²</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="tag-gfp">syn-GFP</span></td><td>A2</td><td>0.528</td><td>1.31 h</td><td>0.9997</td></tr>
+            <tr><td><span class="tag-gfp">TEF-GFP</span></td><td>B2</td><td>0.528</td><td>1.31 h</td><td>0.9997</td></tr>
+            <tr><td><span class="tag-rfp">syn-RFP</span></td><td>C2</td><td>0.514</td><td>1.35 h</td><td>0.9997</td></tr>
+            <tr><td><span class="tag-rfp">TEF-RFP</span></td><td>D2</td><td>0.521</td><td>1.33 h</td><td>0.9998</td></tr>
+            <tr><td>WT (BY4741)</td><td>A5, A6</td><td>0.512</td><td>1.35 ± 0.01 h</td><td>0.9996</td></tr>
+          </tbody>
+        </table>
+      </div>
+  
+      <p style="margin-top:18px">
+        <strong>No growth burden is visible.</strong> All four reporter strains double in 1.31–1.35 hours
+        against 1.35 hours for wild-type BY4741. The spread across every strain is at most 0.04 hours,
+        about 3%. On the log-scale growth curves all strains run parallel through exponential phase from
+        roughly 2 to 8 hours; the wild-type curve is shifted to the right, which reflects starting OD or
+        lag rather than slower growth.
       </p>
     </div>
 
-    <p class="small muted" style="margin-top:18px">
-      The full nine-slide presentation — plate layout, method step by step, growth curves and
-      limitations — is in <a href="resources.html#data">Resources</a>.
-    </p>
+    <div class="subsection">
+          <h3 class="subhead" id="growth-caveats">Caveats for this measurement</h3>
+      <div class="note">
+        <p class="small">
+          <strong>What this rules out, and what it does not.</strong> It rules out growth rate as an explanation
+          for the fluorescence differences: the strains grow alike, so a dim construct is not dim because
+          its cells are struggling. That matters most for <a href="#imaging">TEF-RFP</a>, which is at the
+          detection limit optically — its cells grow normally, so whatever is wrong is not general
+          sickness or toxicity.
+        </p>
+        <p class="small">
+          It does not resolve differences of a few percent. Each of our strains is a single well in a single
+          experiment, so the ranking within 1.31–1.35 hours carries no weight; biological replicates would
+          be needed for that.
+        </p>
+      </div>
+  
+      <div class="note">
+        <p class="small">
+          <strong>A known issue with the blank on this plate.</strong> Well B6 held YDK901-1 cells, which cannot
+          grow under selection, rather than medium alone — so the background is slightly overestimated and
+          the absolute doubling times come out slightly short. Had the true background been 0.120 or 0.110
+          instead, the median doubling time would be 1.37 or 1.42 hours rather than 1.34. Comparisons
+          between strains are unaffected, which is what this experiment was for. Future plates use
+          medium-only blanks.
+        </p>
+      </div>
+  
+      <p class="small muted" style="margin-top:18px">
+        The full nine-slide presentation — plate layout, method step by step, growth curves and
+        limitations — is in <a href="resources.html#data">Resources</a>.
+      </p>
+    </div>
   </section>
 
   <!-- ─────────── flow ─────────── -->
@@ -429,15 +440,19 @@
       thousands of cells will show immediately whether the population is bimodal, and whether the two
       wells differ in the fraction of expressing cells or in the brightness of those cells.
     </p>
-    <h3 id="flow-method">How the data will be normalised, and the controls</h3>
-    <p class="muted">
-      To be set out here once the runs are done: the gating, the autofluorescence control, and what each
-      distribution is normalised against. As with the microscopy, values will only be comparable within
-      a channel.
-    </p>
+    <div class="subsection">
+          <h3 class="subhead" id="flow-method">How the data will be normalised, and the controls</h3>
+      <p class="muted">
+        To be set out here once the runs are done: the gating, the autofluorescence control, and what each
+        distribution is normalised against. As with the microscopy, values will only be comparable within
+        a channel.
+      </p>
+    </div>
 
-    <h3 id="flow-results" style="margin-top:34px">Results</h3>
-    <p class="muted">Analysis tool and results to follow.</p>
+    <div class="subsection">
+          <h3 class="subhead" id="flow-results">Results</h3>
+      <p class="muted">Analysis tool and results to follow.</p>
+    </div>
   </section>
 
   <!-- ─────────── facs ─────────── -->
