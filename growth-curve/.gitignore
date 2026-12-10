@@ -1,0 +1,4 @@
+# plate-reader data and generated results stay local
+*.xlsx
+*_growth_results/
+__pycache__/
