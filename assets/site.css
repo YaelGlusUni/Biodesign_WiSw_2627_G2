@@ -446,3 +446,43 @@ tbody tr:last-child td { border-bottom: 0; }
   display: inline-block; margin-top: 4px;
   font-weight: 600; white-space: nowrap;
 }
+
+/* ── full-screen figure viewer ─────────────── */
+figure img.zoomable { cursor: zoom-in; }
+
+body.lightbox-open { overflow: hidden; }
+
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(20, 16, 14, 0.9);
+  display: flex; align-items: center; justify-content: center;
+  padding: 3vmin;
+}
+.lightbox[hidden] { display: none; }
+
+.lightbox-frame {
+  display: flex; flex-direction: column; align-items: center;
+  max-width: 100%; max-height: 100%; gap: 12px;
+}
+.lightbox-img {
+  max-width: 100%; max-height: 88vh;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+.lightbox-cap {
+  margin: 0; max-width: 90ch;
+  color: #f3eae6; font-size: 0.86rem; line-height: 1.5; text-align: center;
+}
+.lightbox-close {
+  position: absolute; top: 14px; right: 18px;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  font-size: 1.9rem; line-height: 1;
+  color: #fff; background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%; cursor: pointer;
+}
+.lightbox-close:hover { background: rgba(255, 255, 255, 0.24); }
+.lightbox-close:focus-visible { outline: 3px solid var(--claude); outline-offset: 2px; }
