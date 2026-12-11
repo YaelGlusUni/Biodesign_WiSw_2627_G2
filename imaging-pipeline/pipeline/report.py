@@ -343,6 +343,19 @@ def _strain_table(strain_sum):
 
 
 # ------------------------------------------------------------------ main
+def _syn_tef_html(tab):
+    t = pd.DataFrame({
+        "Group": [f"G{g}" for g in tab.group],
+        "Channel": tab.colour,
+        "Syn wells (fold vs mix)": tab.syn_wells,
+        "TEF wells (fold vs mix)": tab.tef_wells,
+        "Syn / TEF": tab.syn_over_tef.round(3),
+        "Range": [f"{a:.3g}–{b:.3g}" if np.isfinite(a) else "–" for a, b in zip(tab.range_low, tab.range_high)],
+        "Note": tab.note})
+    return _table(t, text_cols=("Group", "Channel", "Syn wells (fold vs mix)", "TEF wells (fold vs mix)", "Range", "Note"),
+                  row_class=lambda r: "bad" if not np.isfinite(r["Syn / TEF"]) else "")
+
+
 def _group_labels(well_sum, g, ch):
     w = well_sum[(well_sum.group == g) & (well_sum.fp_channel == ch)].sort_values("well")
     return list(w.label)
@@ -355,6 +368,8 @@ def make_report(wells, cells, well_sum, strain_sum, fields, ref_fov, refs, af, f
     figs = {"bars_fold": PP.summary_bars(cells, well_sum, "fold"), "bars_nuc": PP.summary_bars(cells, well_sum, "nuc"),
             "plate_hist_GFP": PP.plate_histograms(cells, "GFP"), "plate_hist_RFP": PP.plate_histograms(cells, "mCh"),
             "controls": PP.controls_figure(cells, well_sum)}
+    syn_tef = PP.syn_tef_table(well_sum)
+    figs["syn_tef"] = PP.syn_tef_figure(syn_tef)
     for g in groups:
         lab = {ch: _group_labels(well_sum, g, ch) for ch in ("GFP", "mCh")}
         t, pre = f"_G{g}", f"Group {g} · "
@@ -535,6 +550,21 @@ is {C.MIN_CELL_AREA_UM2:g}–{C.MAX_CELL_AREA_UM2:g} µm², has no over-exposed 
 <h3>Brightness per construct and group</h3>
 {bars_help}{bars_fold_extra}
 {fig("bars_fold", "summary bars brightness")}
+<h3>Synthetic promoter compared with TEF1, within each group</h3>
+{howto(
+    "The mix reference is one number per colour for the whole plate, so it cannot remove differences between groups: "
+    "the same TEFGFP construct differs several-fold from group to group. Each group made Syn and TEF in the same "
+    "colour on the same day, so dividing Syn by TEF <b>within the group</b> cancels most of that.",
+    "The height is how bright the Syn construct is <b>as a percentage of TEF</b> in the same group and colour: "
+    "5% = Syn is twenty times dimmer than TEF; 100% would be as bright as TEF.",
+    "The <b>bar</b> uses both replicate wells; the <b>black line</b> spans the single-well combinations, so a long "
+    "line = the replicates disagree. The <b>dashed line</b> is the mean over the groups.",
+    "Wells where fewer than half of the cells glow (failed constructs) are left out; if a whole construct failed, the "
+    "group shows n/a.",
+    "GFP and RFP can be compared here more fairly than with the mix fold, because each ratio is within one colour; "
+    "they still use different FPs, so treat a GFP/RFP difference with care.")}
+{fig("syn_tef", "Syn vs TEF per group")}
+{_syn_tef_html(syn_tef)}
 <h3>Nuclear localisation per construct and group</h3>
 {bars_nuc_extra}
 {fig("bars_nuc", "summary bars nuclear")}

@@ -2,6 +2,7 @@
 import textwrap
 
 import numpy as np
+import pandas as pd
 
 from . import config as C
 from .plots import _plt, _style, GREY, INK, INK2, FOLD_FLOOR, NUC_RMAX, CH_NAME
@@ -73,6 +74,88 @@ def summary_bars(cells, well_sum, metric):
         + (" Dashed = 99th percentile of BY4741 cells (no FP)." if metric == "fold" else ""), 150), fontsize=7.5, color=INK2)
     fig.tight_layout(rect=(0, 0.04, 1, 0.93))
     f = C.OUT_DIR / f"fig_plate_bars_{metric}.png"
+    fig.savefig(f, dpi=150)
+    plt.close(fig)
+    return f
+
+
+def _gmean(v):
+    v = np.asarray(v, float)
+    v = v[np.isfinite(v) & (v > 0)]
+    return float(np.exp(np.log(v).mean())) if len(v) else np.nan
+
+
+def syn_tef_table(well_sum):
+    """Per group and colour: synthetic promoter relative to TEF1 in the same group.
+    Well value = median fold vs mix; wells where < LOW_EXPR_PCT % of cells glow are left out (failed construct).
+    Ratio = geometric mean of the Syn wells / geometric mean of the TEF wells; range = lowest and highest
+    single-well Syn / single-well TEF ratio."""
+    ws = well_sum.copy()
+    ws["fold"] = ws.median_pct_of_ref / 100
+    rows = []
+    for ch in ("GFP", "mCh"):
+        syn_c, tef_c = C.CONSTRUCTS[ch]
+        for g in _groups(ws):
+            s, t = ws[(ws.base == syn_c) & (ws.group == g)], ws[(ws.base == tef_c) & (ws.group == g)]
+            s_ok, t_ok = s[s.pct_expressing >= LOW_EXPR_PCT], t[t.pct_expressing >= LOW_EXPR_PCT]
+            notes = [f"{r.well} left out ({r.pct_expressing:.0f}% glow)" for _, r in
+                     pd.concat([s, t]).iterrows() if r.pct_expressing < LOW_EXPR_PCT]
+            notes += [f"{r.well}: only {int(r.n_analysed)} cells" for _, r in
+                      pd.concat([s_ok, t_ok]).iterrows() if r.n_analysed < LOW_N]
+            ratio = _gmean(s_ok.fold) / _gmean(t_ok.fold) if len(s_ok) and len(t_ok) else np.nan
+            pairs = [a / b for a in s_ok.fold for b in t_ok.fold if b > 0]
+            rows.append({"group": g, "channel": ch, "colour": "GFP" if ch == "GFP" else "RFP",
+                         "syn_wells": ", ".join(f"{r.well} {r.fold:.3g}" for _, r in s.iterrows()),
+                         "tef_wells": ", ".join(f"{r.well} {r.fold:.3g}" for _, r in t.iterrows()),
+                         "syn_over_tef": ratio,
+                         "range_low": min(pairs) if pairs else np.nan,
+                         "range_high": max(pairs) if pairs else np.nan,
+                         "note": "; ".join(notes) if notes else ""})
+    tab = pd.DataFrame(rows)
+    tab.to_csv(C.OUT_DIR / "syn_vs_tef.csv", index=False)
+    return tab
+
+
+def syn_tef_figure(tab):
+    """Syn as % of TEF per group, one panel per colour, linear scale; dashed = mean over the groups."""
+    plt = _plt()
+    groups = sorted(tab.group.unique())
+    ymax = 100 * np.nanmax(tab.range_high) * 1.2
+    fig, axs = plt.subplots(1, 2, figsize=(10, 4.4), sharey=True)
+    for ax, ch in zip(axs, ("GFP", "mCh")):
+        sub = tab[tab.channel == ch]
+        for i, g in enumerate(groups):
+            r = sub[sub.group == g].iloc[0]
+            if not np.isfinite(r.syn_over_tef):
+                ax.text(i, ymax * 0.08, "n/a\n(construct\nfailed)", ha="center", va="bottom", fontsize=7.5, color=INK2)
+                continue
+            col = C.GROUP_SHADES[ch][int(g)]
+            v = 100 * r.syn_over_tef
+            ax.bar(i, v, width=0.62, color=col, alpha=0.9, lw=0)
+            ax.vlines(i, 100 * r.range_low, 100 * r.range_high, color=INK, lw=1.2)
+            ax.text(i, 100 * r.range_high + ymax * 0.015, f"{v:.0f}%", ha="center", va="bottom", fontsize=8.5, color=INK,
+                    bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"), zorder=4)
+        m = 100 * np.nanmean(sub.syn_over_tef)
+        if np.isfinite(m):
+            ax.axhline(m, color=INK2, ls="--", lw=1)
+            ax.text(0.98, 0.97, f"dashed = mean of groups: {m:.0f}%", transform=ax.transAxes, ha="right", va="top", fontsize=8, color=INK2)
+        ax.set_ylim(0, ymax)
+        from matplotlib.ticker import PercentFormatter
+        ax.yaxis.set_major_formatter(PercentFormatter(decimals=0))
+        ax.set_xticks(range(len(groups)), [f"G{g}" for g in groups])
+        ax.set_xlim(-0.5, len(groups) - 0.5)
+        syn_c, tef_c = C.CONSTRUCTS[ch]
+        ax.set_title(f"{syn_c} as % of {tef_c}", loc="left", fontsize=11, color=INK)
+        _style(ax)
+    axs[0].set_ylabel("Syn brightness, % of TEF (TEF = 100%)")
+    fig.suptitle("Synthetic promoter relative to TEF1, within each group and colour.", x=0.01, ha="left",
+                 fontsize=10, color=INK)
+    fig.text(0.01, 0.01, textwrap.fill(
+        f"Bar = Syn / TEF from the replicate wells' median fold values (geometric means); black line = lowest to highest "
+        f"single-well Syn / single-well TEF. Wells where fewer than {LOW_EXPR_PCT}% of cells glow are left out. "
+        f"Dashed = mean over the groups.", 150), fontsize=7.5, color=INK2)
+    fig.tight_layout(rect=(0, 0.06, 1, 0.94))
+    f = C.OUT_DIR / "fig_plate_syn_vs_tef.png"
     fig.savefig(f, dpi=150)
     plt.close(fig)
     return f
