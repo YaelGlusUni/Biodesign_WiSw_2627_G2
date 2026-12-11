@@ -109,9 +109,10 @@
       </p>
       <p>
         <strong>The controls on the plate.</strong> Untransformed <strong>BY4741</strong> gives the
-        autofluorescence floor, subtracted from every channel. <strong>ENO2</strong> fusions are
-        cytoplasmic and set the baseline for the nuclear measurement in each channel.
-        <strong>SEM1</strong> fusions provide a second, lower-expressing reference, and the
+        autofluorescence floor, subtracted from every channel. <strong>ENO2</strong> and
+        <strong>SEM1</strong> fusions are two strains supplied with the course, used as general
+        references for expression level and localisation in yeast — ENO2 the higher expresser of the
+        two. The
         <strong>GFP×RFP mix</strong> wells are the reference every percentage is measured against.
       </p>
       <div class="note">
@@ -145,16 +146,6 @@
             </tr>
           </tbody>
         </table>
-      </div>
-      <div class="note" style="margin-top:18px">
-        <p class="small">
-          <strong>Two consequences, and they cut in opposite directions.</strong> For the synthetic constructs,
-          agreement between the wells is strong evidence, because it holds across independent integration
-          events — and disagreement may be about the integration rather than about the promoter. For the
-          TEF constructs the opposite holds: tight agreement between the two wells says nothing about
-          reproducibility across transformants, because there is only one transformant. Each TEF result
-          below rests on a single colony.
-        </p>
       </div>
     </div>
 
@@ -257,20 +248,22 @@
         <img src="figures/fig_nuclear_ratio_G2.png" alt="Per-cell nuclear to total signal ratio for Group 2 in both channels, with the ENO2 and SEM1 fusion controls." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
         <figcaption class="small muted" style="margin-top:8px">
           Group 2 nuclear localisation. Each dot is one glowing cell: signal in the nucleus region divided
-          by the signal of the whole cell. Box = median and middle half; white diamond = mean.
+          by the signal of the whole cell. ENO2 and SEM1 are the course's reference strains. Box = median
+          and middle half; white diamond = mean.
         
           <a href="figures/fig_nuclear_ratio_G2.png" class="full-size">Open both panels at full size →</a></figcaption>
       </figure>
       <p>
-        <strong>The nuclear localisation works, measured against the right control.</strong> Our SynRFP sits at
-        about 0.28 against 0.11 for cytoplasmic ENO2-mScarlet — roughly 2.6-fold enrichment, in both
-        colonies. SynGFP colony 1 reaches 0.26 against 0.16 for ENO2-mNeonGreen.
+        <strong>Our constructs concentrate signal in the nucleus.</strong> SynRFP sits at about 0.28 in both
+        colonies and SynGFP colony 1 at 0.26, against 0.11 for the ENO2-mScarlet reference strain and 0.16
+        for ENO2-mNeonGreen — between 1.6 and 2.6 times as much of each cell's signal inside the nucleus
+        region. The two reference strains span a wide range themselves, from 0.11 for ENO2-mScarlet to
+        0.38 for SEM1-mScarlet, which is a useful reminder of how much the measurement depends on the
+        protein being tagged.
       </p>
       <p>
-        Two readings need care. SEM1-mScarlet reaches 0.38, higher than any of our constructs — but SEM1 is
-        itself nuclear-enriched, so that is the measurement behaving correctly rather than a control
-        outperforming our design. And SynGFP colony 2, at 0.11, is computed from the few cells that glow at
-        all, so it describes that failing population rather than the construct.
+        One value needs care: SynGFP colony 2, at 0.11, is computed from the few cells that glow at all,
+        so it describes that failing population rather than the construct.
       </p>
 
       <h4 style="margin-top:32px">Group 2 summary</h4>
@@ -306,10 +299,10 @@
             <tr>
               <td colspan="5" style="background:#f8f9fa;font-size:0.86rem;font-weight:650;color:var(--muted)">Controls in our group's wells</td>
             </tr>
-            <tr><td>ENO2-mNeonGreen <span class="small muted">cytoplasmic</span></td><td>18×</td><td>100%</td><td>0.16</td><td>186</td></tr>
-            <tr><td>ENO2-mScarlet <span class="small muted">cytoplasmic</span></td><td>2.6×</td><td>100%</td><td>0.11</td><td>1 498</td></tr>
-            <tr><td>SEM1-mNeonGreen <span class="small muted">nuclear-enriched</span></td><td>0.94×</td><td>100%</td><td>0.23</td><td>383</td></tr>
-            <tr><td>SEM1-mScarlet <span class="small muted">nuclear-enriched</span></td><td>0.039×</td><td>99.5%</td><td>0.38</td><td>1 310</td></tr>
+            <tr><td>ENO2-mNeonGreen <span class="small muted">reference strain</span></td><td>18×</td><td>100%</td><td>0.16</td><td>186</td></tr>
+            <tr><td>ENO2-mScarlet <span class="small muted">reference strain</span></td><td>2.6×</td><td>100%</td><td>0.11</td><td>1 498</td></tr>
+            <tr><td>SEM1-mNeonGreen <span class="small muted">reference strain</span></td><td>0.94×</td><td>100%</td><td>0.23</td><td>383</td></tr>
+            <tr><td>SEM1-mScarlet <span class="small muted">reference strain</span></td><td>0.039×</td><td>99.5%</td><td>0.38</td><td>1 310</td></tr>
           </tbody>
         </table>
       </div>
@@ -324,14 +317,14 @@
       <div class="note">
         <p class="small">
           <strong>Green and red cannot be compared with each other.</strong> GFP and mCherry values are
-          relative to <em>different</em> references. A green construct at 100% and a red construct at 100%
-          are not equally bright — only comparisons within a channel are meaningful.
+          relative to <em>different</em> references. A green construct at 1× and a red construct at 1× are
+          not equally bright — only comparisons within a channel are meaningful.
         </p>
         <p class="small">
           <strong>Nuclear percentage is marker-free.</strong> It is the signal in a 0.9 µm disk at the
           brightest spot in each cell, from 2D widefield images, so out-of-focus cytoplasm above and below
-          the nucleus adds to that disk. Read these values against the cytoplasmic ENO2 control in the same
-          channel, not as true nuclear fractions.
+          the nucleus adds to that disk. Read these values as a comparison between strains measured the
+          same way, not as true nuclear fractions.
         </p>
         <p class="small">
           <strong>BFP-positive does not verify our cassette.</strong> The TagBFP marker sits on fragment
@@ -699,9 +692,9 @@
       cost us uniformity.
     </p>
     <p>
-      <strong>The nuclear localisation signal works</strong>, giving roughly 2.6-fold enrichment over a
-      cytoplasmic control in the red channel — again in both colonies, and at a level close to what the
-      other three groups measured on their own builds. Its partial character was
+      <strong>The nuclear localisation signal works</strong>, putting about 2.6 times as much of each
+      cell's red signal in the nucleus region as the ENO2 reference strain — in both colonies, and at a
+      level close to what the other three groups measured on their own builds. Its partial character was
       predicted in advance from cargo size, and the measurement matches the prediction.
     </p>
     <p>
