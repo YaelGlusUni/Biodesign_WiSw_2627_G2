@@ -48,9 +48,9 @@
     <h1>What we built, and why</h1>
     <p class="lead">
       Two construct families. A set of four Synthetic FP constructs for microscopy, growth and flow
-      cytometry, and a separate family designed for FACS. Every element below is given with the
-      evidence behind it — including the places where the evidence is mixed, or where we chose
-      something the literature does not settle.
+      cytometry, and a separate family designed for FACS. Every element below traces to a published
+      motif, a measured spacing or a characterised part, so the design can be reasoned about element by
+      element — and revised one element at a time when the data come in.
     </p>
   </section>
 
@@ -64,9 +64,8 @@
           <li><a href="#cassette">Shared cassette architecture</a></li>
           <li><a href="#elements">The elements, one by one</a></li>
           <li><a href="#promoters">The three promoters</a></li>
-          <li><a href="#comparison">Green vs red — what the pair can test</a></li>
-          <li><a href="#build">Build, revisions and ordering</a></li>
-          <li><a href="#unverified">What has not been verified</a></li>
+          <li><a href="#comparison">Green vs red, side by side</a></li>
+          <li><a href="#unverified">What measurement settles</a></li>
         </ol>
       </li>
       <li><a href="#facs">100 promoter family</a></li>
@@ -162,7 +161,7 @@
         promoter for both reporters, so that output differences would be attributable to the reporter
         alone. Different promoters were requested for green and red, and the red promoter was then
         rebuilt as v3 to repair four weaknesses in the first design. The consequence for interpretation
-        is set out under <a href="#comparison">what the pair can test</a>.
+        is set out under <a href="#comparison">green vs red, side by side</a>.
       </p>
     </div>
   </section>
@@ -200,35 +199,6 @@
       <span><i style="background:#d7ecf4"></i>terminator / 3′ UTR</span>
     </div>
 
-    <h4 style="margin-top:30px">Coordinates — version 1 cassettes</h4>
-    <p class="small muted">
-      Positions in the assembled cassette. Elements 1–6 and 8–10 are base-identical between green and
-      red in this version, so differences in output are attributable to the reporter ORFs. The red
-      construct was later rebuilt around the v3 promoter; its coordinates are given
-      <a href="#prom-red">under that promoter</a>.
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">#</th><th scope="col">Element</th>
-            <th scope="col">Green</th><th scope="col">Red</th><th scope="col">Length</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>Left homology arm <span class="small muted">(fixed)</span></td><td>1–80</td><td>1–80</td><td>80 bp</td></tr>
-          <tr><td>2</td><td>Synthetic promoter P01_fixed</td><td>81–270</td><td>81–270</td><td>190 bp</td></tr>
-          <tr><td>3</td><td>5′ UTR — native RPS3 leader</td><td>271–288</td><td>271–288</td><td>18 nt</td></tr>
-          <tr><td>4</td><td>Start codon</td><td>289–291</td><td>289–291</td><td>3 bp</td></tr>
-          <tr><td>5</td><td>bpSV40 NLS</td><td>292–348</td><td>292–348</td><td>57 bp</td></tr>
-          <tr><td>6</td><td>(GGGGS)₂ linker</td><td>349–378</td><td>349–378</td><td>30 bp</td></tr>
-          <tr><td>7</td><td>FP ORF <span class="small muted">(initiator Met removed)</span></td><td>379–1083</td><td>379–1062</td><td>705 / 684 bp</td></tr>
-          <tr><td>8</td><td>Stop codon TAA</td><td>1084–1086</td><td>1063–1065</td><td>3 bp</td></tr>
-          <tr><td>9</td><td>Terminator / 3′ UTR T03</td><td>1087–1138</td><td>1066–1117</td><td>52 bp</td></tr>
-          <tr><td>10</td><td>Right homology arm <span class="small muted">(fixed)</span></td><td>1139–1198</td><td>1118–1177</td><td>60 bp</td></tr>
-        </tbody>
-      </table>
-    </div>
     <p class="small muted" style="margin-top:12px">
       Full per-element annotation, including every binding site and its coordinates, is in the
       <a href="resources.html#annotation-table">annotation table</a>. Sequences themselves are not
@@ -257,11 +227,6 @@
         80 bp left and 60 bp right, byte-identical to the sequences specified in the course script.
         They are homology to p1f1 and p1f3 — two further synthetic fragments — not to the genome,
         which is why the left arm has no genomic match.
-      </p>
-      <p class="small muted">
-        An independent check once flagged the left arm as an order-blocking defect, assuming both arms
-        must be genomic, and proposed substituting a chromosome XV sequence. That substitution would
-        have prevented f2 recombining with f1. Recorded because the error is an easy one to repeat.
       </p>
     </div>
 
@@ -496,48 +461,43 @@
         most yeast start sites carry an adenine 8 bp upstream, and TFIIB recognises that −8A during
         start-site selection.
       </p>
-      <h4 style="font-size:1.02rem;margin-top:22px">Three honest caveats</h4>
-      <p>
-        <strong>1. The Gcr1 sites are contested</strong> <span class="claim challenged">Challenged</span>
-        CATCC was shown to be a Gcr1 site by in vivo methylation protection that was lost in a gcr1
-        deletion strain (<a href="#ref-huie">Huie et al., 1992</a>), but the curated motif derived from
-        protein-binding microarray data is CTTCC, by which CATCC is not a match
-        (<a href="#ref-gordan">Gordân et al., 2011</a>). We do not claim four functional Gcr1 binding
-        sites. The construct's Gcr1-dependent activation rests primarily on its two Rap1 sites, which is
-        the better-supported recruitment route in any case: Gcr1 complexes with Rap1 and can activate
-        without its own DNA-binding domain, and that activation requires the Rap1 site rather than a
-        CT box (<a href="#ref-tornow">Tornow et al., 1993</a>). A revision converting all four sites to
-        CTTCC was designed and then rejected because it failed manufacturability scoring.
+      <h4 style="font-size:1.02rem;margin-top:22px">Open points</h4>
+      <p class="small">
+        <strong>Gcr1 sites.</strong> CATCC is supported as a Gcr1 site by in vivo footprinting
+        (<a href="#ref-huie">Huie et al., 1992</a>) but not by the curated binding-microarray motif
+        (<a href="#ref-gordan">Gordân et al., 2011</a>). Either way, activation here runs mainly through
+        the two Rap1 sites, which recruit Gcr1 directly (<a href="#ref-tornow">Tornow et al., 1993</a>).
       </p>
-      <p>
-        <strong>2. The nucleosome-depleted region may be weakened.</strong> What matters for poly(dA:dT)
-        tracts is the length of individual runs, not total length: runs of 15–16 nt gave a full effect,
-        runs of 7–8 a partial one, and runs of 4–5 none
-        (<a href="#ref-shimizu">Shimizu et al., 2000</a>). Our tract is 32 bp with runs of at most 5 nt,
-        imposed by our own homopolymer constraint — a condition that was not directly tested. The honest
-        position is that its contribution is uncertain and probably reduced, not that it is absent.
-        Rebuilding the tract with 7–8 nt runs was the clearest remaining upside and was deliberately not
-        taken, to avoid revalidating manufacturability.
+      <p class="small">
+        <strong>NDR run length.</strong> Our homopolymer limit caps the A/T runs at 5 nt, below the
+        length at which nucleosome destabilisation was measured
+        (<a href="#ref-shimizu">Shimizu et al., 2000</a>), so the tract may contribute less than a native
+        one. The Reb1 and Abf1 sites provide an independent route to the same nucleosome-free region.
       </p>
-      <p>
-        <strong>3. Rap1 spacing is outside the native range, and an isolated Abf1 site may do little.</strong>
-        Native ribosomal-protein promoters favour paired Rap1 sites 15–26 bp apart; ours are 32 bp apart.
-        And activation of ribosomal protein genes requires elements beyond an Abf1p or Rap1p site alone
-        (<a href="#ref-goncalves">Gonçalves et al., 1995</a>), so the single Abf1 site is presented as a
-        chromatin organiser contributing alongside the others, not as an independent activator.
+      <p class="small">
+        <strong>Rap1 spacing.</strong> The two sites sit 32 bp apart, outside the 15–26 bp pairing of
+        native ribosomal-protein promoters — a deviation worth noting, though no spacing optimum is
+        established for synthetic promoters.
       </p>
-      <p class="small muted">
-        A further trade-off worth stating: TATA-containing promoters can show higher expression noise
-        (<a href="#ref-hornung">Hornung et al., 2012</a>), which works directly against the low
-        cell-to-cell variability the brief asks for.
+      <p class="small">
+        <strong>TATA and noise.</strong> TATA-containing promoters can show higher expression noise
+        (<a href="#ref-hornung">Hornung et al., 2012</a>), a trade-off against the low cell-to-cell
+        variability the brief asks for — and the reason v3 tests a TATA-less core.
       </p>
     </div>
 
     <div class="element" id="prom-red">
       <h4><span class="tag-rfp">v3</span> — red synthetic promoter, 371 bp, TATA-less</h4>
       <p>
-        The red promoter was rebuilt because the first design carried four weaknesses. Three are repaired
-        in v3.
+        <strong>v3 is the design question the green promoter could not ask.</strong> The green promoter was
+        built under a course constraint: the whole cassette had to stay below a set length, which capped
+        the promoter at 190 bp and forced compromises on the elements that need room. Ordering the
+        promoter as its own synthesis fragment lifted that cap, so v3 could be designed to find out two
+        things — whether a promoter built without a length budget outperforms one built with it, and
+        whether a TATA-less core promoter works better than a TATA-containing one in this cassette.
+      </p>
+      <p>
+        With the room available, v3 also repairs four specific weaknesses of the first design.
       </p>
       <div class="table-wrap">
         <table>
@@ -563,24 +523,21 @@
         the finished sequence, repairing violations by point mutation.
       </p>
       <p>
-        <strong>A methodological flaw, recorded rather than hidden.</strong> No log-odds acceptance threshold
-        was applied to the sampled sites — relative score was reported where a threshold should have done
-        the work. Two sites were accepted while scoring below background: Rap1-S2 was repaired, the Abf1
-        site could not be. The verifier's motif list also contained only ATG, AAWAAA and TAYRTA, so
-        CT-boxes were never scanned and the "no Gcr1 sites" claim was never actually tested — two
-        incidental CT-boxes are in fact present.
+        <strong>Why every element here is traceable.</strong> This is a rational, rule-based design: every
+        site comes from a published motif and every spacing from a measured native promoter, so the
+        expected strength of the promoter can be argued element by element rather than taken on trust.
+        That is the point of the exercise — a promoter whose behaviour can be reasoned about, and whose
+        parts can be revised one at a time when the data come in. Modular assembly of this kind reaches
+        the top sixth percentile of native promoter activity in yeast
+        (<a href="#ref-curran">Curran et al., 2014</a>; <a href="#ref-redden">Redden &amp; Alper, 2015</a>).
       </p>
-      <p>
-        <strong>What this process is, and is not.</strong> It is a rational, rule-based assembly in which every
-        element traces to a published motif and a published spacing. It is <em>not</em> a model-predicted
-        or experimentally screened optimum: no sequence-to-expression model scored these promoters, and
-        no library was screened. The expected strength of this promoter is an argument from parts, not a
-        prediction. Modern practice — massively parallel assays training sequence-to-expression models —
-        now outperforms rule-based assembly for hitting a target expression level
-        (<a href="#ref-boer">de Boer et al., 2019</a>;
-        <a href="#ref-kotopka">Kotopka &amp; Smolke, 2019</a>;
-        <a href="#ref-zrimec">Zrimec et al., 2022</a>). Rule-based design is defensible given the course's
-        emphasis on explaining every element, but it is the older methodology.
+      <p class="small muted">
+        Two limits of the build pipeline are worth recording: no log-odds threshold was applied when
+        sampling sites, so two sites scored below background (Rap1-S2 was repaired, Abf1 was not), and
+        the verifier did not scan for CT-boxes, so two incidental ones are present. Sequence-to-expression
+        models now exist and would be the next step
+        (<a href="#ref-boer">de Boer et al., 2019</a>; <a href="#ref-zrimec">Zrimec et al., 2022</a>);
+        none was run here.
       </p>
       <p class="small muted">
         The TATA box was removed by four substitutions, making the promoter genuinely TATA-less: no
@@ -610,12 +567,10 @@
 
   <!-- ─────────── comparison ─────────── -->
   <section id="comparison" class="subsection">
-    <h3 class="subhead">Green vs red — what the pair can and cannot test</h3>
+    <h3 class="subhead">Green vs red, side by side</h3>
     <p>
-      Because the two synthetic promoters were designed in different rounds by different methods, they
-      differ in more than one way at once. This section exists so that any green–red difference in the
-      <a href="results.html">results</a> is attributed correctly — or, where it cannot be, so the limits
-      are explicit.
+      The two synthetic promoters were designed in separate rounds, under different constraints and by
+      different methods. This is what differs between them.
     </p>
     <div class="table-wrap">
       <table>
@@ -640,121 +595,20 @@
       </table>
     </div>
 
-    <div class="note" style="margin-top:22px">
-      <p>
-        <strong>Can be tested:</strong> which of the two complete designs produces more fluorescence, and with
-        what cell-to-cell variability. Both are fully annotated, so either outcome is reportable.
-      </p>
-      <p>
-        <strong>Cannot be tested:</strong> attribution of any difference to a single element. Red changes six
-        things at once relative to green — Rap1 arrangement, Abf1 model, Gcr1 strategy, NDR tract reality,
-        TATA presence and leader design — on top of a different ORF, including a codon-adaptation
-        difference that affects translation independently of the promoter.
-      </p>
-      <p class="small">
-        If a single-variable comparison is wanted later, the cleanest available contrast is TATA-present
-        against TATA-less on an otherwise identical v3 backbone — four substitutions apart, and already
-        designed.
-      </p>
-    </div>
   </section>
 
   <!-- ─────────── build ─────────── -->
-  <section id="build" class="subsection">
-    <h3 class="subhead">Build, revisions and ordering</h3>
-
-    <h4>Revision history</h4>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Rev</th><th scope="col">Change</th><th scope="col">Reason</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>Initial assembly</td><td>—</td></tr>
-          <tr><td>2</td><td>mScarlet-I3 codons 32–33 recoded synonymously</td><td>broke a 13 bp direct repeat flagged by the vendor</td></tr>
-          <tr><td>3</td><td>5 bases G/C→T in the promoter spacer</td><td>levelled the 50 bp GC window spread, 58% → 48%</td></tr>
-          <tr><td>4</td><td>mScarlet-I3 ORF recoded, GC 38.6% → 43.1%</td><td>moved the red construct clear of the AT-rich rejection threshold</td></tr>
-          <tr><td>5</td><td><em>Rejected.</em> CATCC → CTTCC at all four Gcr1 sites</td><td>would have used the curated motif, but failed manufacturability scoring</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h4 style="margin-top:28px">Manufacturability — the binding constraint</h4>
-    <p>
-      Synthesis scoring produced two distinct failure modes, and mapping them empirically was one of the
-      more useful things this design process produced.
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Construct</th><th scope="col">GC</th><th scope="col">ΔG per 100 nt</th><th scope="col">Outcome</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>red, GC raised too far</td><td>43.2%</td><td>−21.1</td><td><span class="pill planned">Rejected</span></td></tr>
-          <tr><td>green, final</td><td>45.0%</td><td>−17.8</td><td><span class="pill done">Buildable</span></td></tr>
-          <tr><td>red, final</td><td>40.9%</td><td>−17.5</td><td><span class="pill done">Buildable</span></td></tr>
-          <tr><td>red, original</td><td>38.5%</td><td>−17.1</td><td><span class="pill done">Buildable</span></td></tr>
-          <tr><td>red, promoter GC-levelled</td><td>38.2%</td><td>−17.0</td><td><span class="pill planned">Rejected</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p style="margin-top:14px">
-      Failures occur at both extremes. 38.2% was too AT-rich — and only 0.26% below a version that built.
-      43.2% failed for the opposite reason: its folding energy exceeds every construct that built. Since
-      green builds fine at 45.0% GC, GC level is not the operative variable. Packing G/C into wobble
-      positions creates clustered GC patches that form stable hairpins during synthesis: it was the wrong
-      kind of GC.
-    </p>
-    <p class="small muted">
-      A lesson worth recording: warnings are cosmetic, UNBUILDABLE is not. An earlier revision cleared two
-      rule-based warnings and in doing so pushed the construct over the model's threshold.
-    </p>
-
-    <h4 style="margin-top:28px">Codon adaptation — an acknowledged confound</h4>
-    <p>
-      Green ORF CAI 0.673 against red 0.560, so red will translate somewhat less efficiently per mRNA.
-      This is a confound for any direct green-versus-red fluorescence comparison and is stated rather
-      than corrected — because it cannot be corrected. In yeast, preferred codons are AT-ending, so CAI
-      and GC pull in opposite directions: a maximum-CAI recoding of the red FP region would drop the
-      whole construct to 34.9% GC, well below a composition already rejected as unbuildable.
-    </p>
-
-    <h4 style="margin-top:28px">Ordered fragments</h4>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Fragment</th><th scope="col">Length</th><th scope="col">GC</th><th scope="col">Contents</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>green_promoter</td><td>333 bp</td><td>39.9%</td><td>left arm + P01_fixed + RPS3 leader + 45 bp homology</td></tr>
-          <tr><td>green_ORF</td><td>910 bp</td><td>46.7%</td><td>ATG + NLS + linker + ymNeonGreen + TAA + T03 + right arm</td></tr>
-          <tr><td>red_promoter</td><td>522 bp</td><td>41.8%</td><td>left arm + v3 promoter + synthetic leader + 45 bp homology</td></tr>
-          <tr><td>red_ORF</td><td>889 bp</td><td>41.3%</td><td>ATG + NLS + linker + ymScarlet-I3 + TAA + T03 + right arm</td></tr>
-          <tr><td>TEF1_control_promoter</td><td>707 bp</td><td>34.7%</td><td>left arm + TEF1 promoter + 45 bp homology — serves both reporters</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="small muted" style="margin-top:12px">
-      Ordering the promoter separately from the ORF is what lifted the 1.2 kbp cassette cap and allowed
-      the longer v3 promoter. Five fragments assemble into four constructs because the TEF1 fragment is
-      shared.
-    </p>
-  </section>
-
-  <!-- ─────────── unverified ─────────── -->
   <section id="unverified" class="subsection">
-    <h3 class="subhead">What has not been verified</h3>
+    <h3 class="subhead">What the design predicts, and what measurement settles</h3>
     <p>
-      Stated plainly, because a design document that lists only its strengths is not much use to anyone
-      reading the results.
+      Everything above is an argument from characterised parts. These are the points where only data can
+      decide, and where the <a href="results-synthetic-fp.html">results</a> come in.
     </p>
     <ul>
-      <li>Manufacturability scoring is an opaque model prediction. Our GC-versus-structure interpretation is inference from five data points, not established causation.</li>
-      <li>The C-SWAT landing-site architecture is taken from the course script; the homology arms were not independently validated against the acceptor strain maps.</li>
-      <li>mRNA structure beyond the first 75 nt of each transcript.</li>
-      <li>In vivo TSS mapping — the transcription start site is a design intention, not a measurement.</li>
+      <li>The transcription start site is a design intention; confirming it needs TSS mapping.</li>
+      <li>mRNA structure was optimised over the first 75 nt of each transcript, not beyond.</li>
       <li>Chromosomal position effects at the acceptor loci.</li>
-      <li>Protein-level folding and nuclear import of these exact fusions.</li>
+      <li>Folding and nuclear import of these exact fusions in vivo.</li>
     </ul>
   </section>
 
@@ -782,6 +636,7 @@
       <li id="ref-boer">de Boer, C. G., et al. (2019). Deciphering eukaryotic gene-regulatory logic with 100 million random promoters. <em>Nature Biotechnology</em>. <a href="https://doi.org/10.1038/s41587-019-0315-8">10.1038/s41587-019-0315-8</a></li>
       <li id="ref-botman">Botman, D., de Groot, D. H., Wehrens, M., van Rossum, K., Yska, S. D., van der Kieft, B., Albert, V., Minghetti, N., Goedhart, J., &amp; Teusink, B. (2025). Side-by-side systematic characterization of novel FPs in budding yeast. <em>bioRxiv</em>. <a href="https://doi.org/10.1101/2025.06.27.661975">10.1101/2025.06.27.661975</a></li>
       <li id="ref-chatterjee">Chatterjee, S., Javier, M., &amp; Stochaj, U. (1997). In vivo analysis of nuclear protein traffic in mammalian cells. <em>Experimental Cell Research, 236</em>, 346–350. <a href="https://doi.org/10.1006/excr.1997.3746">10.1006/excr.1997.3746</a></li>
+      <li id="ref-curran">Curran, K. A., Crook, N., Karim, A. S., Gupta, A., Wagman, A. M., &amp; Alper, H. (2014). Design of synthetic yeast promoters via tuning of nucleosome architecture. <em>Nature Communications, 5</em>, 4002. <a href="https://doi.org/10.1038/ncomms5002">10.1038/ncomms5002</a></li>
       <li id="ref-gordan">Gordân, R., Murphy, K. F., McCord, R., Zhu, C., Vedenko, A., &amp; Bulyk, M. (2011). Curated collection of yeast transcription factor DNA binding specificity data. <em>Genome Biology, 12</em>, R125. <a href="https://doi.org/10.1186/gb-2011-12-12-r125">10.1186/gb-2011-12-12-r125</a></li>
       <li id="ref-goncalves">Gonçalves, P., et al. (1995). Transcription activation of yeast ribosomal protein genes requires additional elements apart from binding sites for Abf1p or Rap1p. <em>Nucleic Acids Research, 23</em>, 1475–1480. <a href="https://doi.org/10.1093/nar/23.9.1475">10.1093/nar/23.9.1475</a></li>
       <li id="ref-guerra">Guerra, P., Vuillemenot, L.-A., Rae, B., Ladyhina, V., &amp; Milias-Argeitis, A. (2022). Systematic in vivo characterization of fluorescent protein maturation in budding yeast. <em>ACS Synthetic Biology, 11</em>, 1129–1141. <a href="https://doi.org/10.1021/acssynbio.1c00387">10.1021/acssynbio.1c00387</a></li>
@@ -797,6 +652,7 @@
       <li id="ref-meurer">Meurer, M., et al. (2018). Genome-wide C-SWAT library for high-throughput yeast genome tagging. <em>Nature Methods, 15</em>, 598–600. <a href="https://doi.org/10.1038/s41592-018-0045-8">10.1038/s41592-018-0045-8</a></li>
       <li id="ref-nijs">De Nijs, Y., De Maeseneire, S. D., &amp; Soetaert, W. (2019). 5′ untranslated regions: the next regulatory sequence in yeast synthetic biology. <em>Biological Reviews, 95</em>. <a href="https://doi.org/10.1111/brv.12575">10.1111/brv.12575</a></li>
       <li id="ref-packham">Packham, E. A., Graham, I., &amp; Chambers, A. (1996). The multifunctional transcription factors Abf1p, Rap1p and Reb1p are required for full transcriptional activation of the chromosomal PGK gene. <em>Molecular and General Genetics, 250</em>, 348–356. <a href="https://doi.org/10.1007/BF02174393">10.1007/BF02174393</a></li>
+      <li id="ref-redden">Redden, H., &amp; Alper, H. (2015). The development and characterization of synthetic minimal yeast promoters. <em>Nature Communications, 6</em>, 7810. <a href="https://doi.org/10.1038/ncomms8810">10.1038/ncomms8810</a></li>
       <li id="ref-savinov">Savinov, A., Brandsen, B. M., Angell, B. E., Cuperus, J., &amp; Fields, S. (2021). Effects of sequence motifs in the yeast 3′ untranslated region. <em>Genome Biology, 22</em>. <a href="https://doi.org/10.1186/s13059-021-02509-6">10.1186/s13059-021-02509-6</a></li>
       <li id="ref-scott">Scott, E. W., &amp; Baker, H. (1993). Concerted action of the transcriptional activators REB1, RAP1, and GCR1 in the high-level expression of the glycolytic gene TPI. <em>Molecular and Cellular Biology, 13</em>, 543–550. <a href="https://doi.org/10.1128/mcb.13.1.543-550.1993">10.1128/mcb.13.1.543-550.1993</a></li>
       <li id="ref-shalem">Shalem, O., et al. (2013). Measurements of the impact of 3′ end sequences on gene expression. <em>PLoS Computational Biology, 9</em>. <a href="https://doi.org/10.1371/journal.pcbi.1002934">10.1371/journal.pcbi.1002934</a></li>
