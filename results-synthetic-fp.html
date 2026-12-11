@@ -71,6 +71,7 @@
         <a href="#growth">Growth curves</a>
         <ol class="sub">
           <li><a href="#growth-method">Normalisation and controls</a></li>
+          <li><a href="#growth-window">Why a sliding window</a></li>
           <li><a href="#growth-results">Results</a></li>
           <li><a href="#growth-caveats">Caveats</a></li>
         </ol>
@@ -365,6 +366,90 @@
         R² ≥ 0.98, and the steepest accepted window taken as the growth rate. 23 growing wells were fitted
         and no well was flagged.
       </p>
+    </div>
+
+    <div class="subsection">
+          <h3 class="subhead" id="growth-window">Why a sliding window</h3>
+      <p>
+        <strong>What is being measured.</strong> During exponential growth the culture grows as
+        OD = OD<sub>0</sub>·e<sup>µt</sup>, so ln(OD) plotted against time is a straight line whose slope
+        is the specific growth rate µ. The doubling time follows as ln&nbsp;2&nbsp;/&nbsp;µ. The task is
+        therefore to find the straight part of each ln(OD) curve and measure its slope.
+      </p>
+      <p>
+        <strong>The difficulty.</strong> Exponential phase has no sharp start or end. Cells speed up
+        gradually as they leave lag phase and slow down gradually as the medium runs out, so the slope of
+        ln(OD) is never constant for long — the lower panel below shows it rising and falling over the
+        course of a few hours. Choosing the fit range by eye would give a different answer depending on who
+        chooses and would differ from well to well.
+      </p>
+      <p>
+        <strong>The method.</strong> A window of 12 consecutive points (one hour) is slid along the curve
+        one point at a time, and a straight line is fitted at every position. Windows that are not straight
+        (R² below 0.98) are discarded, and of the rest the steepest is kept: its slope is the maximum
+        growth rate µ<sub>max</sub>, the standard parameter for comparing strains. Every well is analysed
+        by the same rule, with no choices made by hand.
+      </p>
+      <figure style="margin:18px 0 10px">
+        <img src="figures/fig_sliding_window.png" alt="Two panels for well A2. Top: ln(OD600) against time, rising almost linearly from about 2 to 8 hours, with several one-hour windows drawn below the curve and the steepest window, from 5.1 to 6.0 hours, highlighted in green. Bottom: the fitted slope of every window against the window's centre time, rising from 0.45 to a maximum of 0.528 per hour at about 5.5 hours and falling to 0.41 by 7.5 hours." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <figcaption class="small muted" style="margin-top:8px">
+          Well A2 (syn-GFP). All 58 windows between OD 0.05 and 0.8 are straight (R² ≥ 0.98); the steepest,
+          5.1–6.0 hours, gives µ = 0.528 per hour (R² 0.9997), a doubling time of 1.31 hours.
+          <a href="figures/fig_sliding_window.png" class="full-size">Open the figure at full size →</a></figcaption>
+      </figure>
+
+      <h4 style="margin-top:28px">Why these settings</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Reason</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Blank subtraction</td><td>B6, every time point</td>
+              <td>A constant background offset bends ln(OD) and hides the straight part. Without it, A2
+                comes out at 1.84 hours instead of 1.31, about 40% too slow.</td>
+            </tr>
+            <tr>
+              <td>OD range</td><td>0.05–0.8</td>
+              <td>Below 0.05 the signal is close to background, and taking the logarithm magnifies the noise.
+                Above 0.8 the reader leaves its linear range and the cells are already slowing down.</td>
+            </tr>
+            <tr>
+              <td>Window length</td><td>12 points, 60 min</td>
+              <td>Long enough that a dozen points average out read noise, short enough to sit inside the phase
+                of fastest growth. At A2's growth rate one window spans about 0.7 doublings.</td>
+            </tr>
+            <tr>
+              <td>Straightness</td><td>R² ≥ 0.98</td>
+              <td>Rejects windows that straddle a bend, such as the end of lag phase or the slow-down at
+                high density.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-top:28px">Alternatives we did not use</h4>
+      <p>
+        <strong>A fixed or hand-picked time range</strong> is subjective, and a single range does not suit
+        every well, because strains leave lag phase at different times — the wild-type curve on this plate
+        is shifted later than the others. <strong>Fitting a model to the whole curve</strong> (logistic or
+        Gompertz) assumes a particular curve shape, so lag and stationary phase pull on the estimated growth
+        rate. <strong>Two points</strong> at fixed ODs are sensitive to the noise in those two readings.
+        The sliding window uses only the data in the fastest straight stretch, needs no assumption about
+        the rest of the curve, and finds that stretch separately in every well.
+      </p>
+
+      <div class="note" style="margin-top:18px">
+        <p class="small">
+          <strong>Checking that the steepest window is not just noise.</strong> Taking a maximum can pick a
+          window that is steep only because of noise. Each well's steepest slope is therefore compared with
+          the median of its five steepest windows, and the well is flagged if they differ by more than 10%;
+          for A2 they differ by 0.1%, and no well was flagged. The maximum also sits on a broad plateau: in A2,
+          26 windows centred between 4.2 and 6.3 hours lie within 5% of it. Doubling the window to two hours
+          changes the median doubling time across the plate only from 1.29 to 1.31 hours.
+        </p>
+      </div>
     </div>
 
     <div class="subsection">
