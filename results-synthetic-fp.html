@@ -559,30 +559,39 @@
               <th scope="col">Median − background<br><span class="small muted">a.u.</span></th>
               <th scope="col">vs ENO2 fusion<br><span class="small muted">same channel</span></th>
               <th scope="col">Robust CV</th>
-              <th scope="col">Noise<br><span class="small muted">CV²</span></th>
-              <th scope="col">Single cells</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><span class="tag-gfp">SynGFP</span> colony 1</td><td>1,609</td><td>4.0%</td><td>24.6%</td><td>0.062</td><td>13,577</td></tr>
-            <tr><td><span class="tag-gfp">SynGFP</span> colony 2</td><td>42</td><td>0.1%</td><td>42.3%</td><td>0.170*</td><td>10,819</td></tr>
-            <tr><td><span class="tag-gfp">TEFGFP</span> well 1</td><td>34,298</td><td>84%</td><td>25.7%</td><td>0.068</td><td>10,492</td></tr>
-            <tr><td><span class="tag-gfp">TEFGFP</span> well 2</td><td>36,336</td><td>90%</td><td>28.2%</td><td>0.071</td><td>11,235</td></tr>
-            <tr><td>ENO2 mNG</td><td>40,594</td><td>100%</td><td>30.1%</td><td>0.090</td><td>7,300</td></tr>
-            <tr><td>SEM1 mNG</td><td>2,185</td><td>5.4%</td><td>22.1%</td><td>0.048</td><td>6,276</td></tr>
-            <tr><td><span class="tag-rfp">SynRFP</span> colony 1</td><td>2,628</td><td>6.8%</td><td>30.4%</td><td>0.096</td><td>10,415</td></tr>
-            <tr><td><span class="tag-rfp">SynRFP</span> colony 2</td><td>2,957</td><td>7.6%</td><td>35.3%</td><td>0.112</td><td>10,864</td></tr>
-            <tr><td><span class="tag-rfp">TEFRFP</span> well 1</td><td>17</td><td>0.04%</td><td>—</td><td>1.70*</td><td>12,716</td></tr>
-            <tr><td><span class="tag-rfp">TEFRFP</span> well 2</td><td>20</td><td>0.05%</td><td>—</td><td>1.60*</td><td>10,593</td></tr>
-            <tr><td>ENO2 mSc</td><td>38,898</td><td>100%</td><td>34.0%</td><td>0.111</td><td>10,802</td></tr>
-            <tr><td>SEM1 mSc</td><td>443</td><td>1.1%</td><td>49.5%</td><td>0.333*</td><td>7,576</td></tr>
+            <tr><td><span class="tag-gfp">SynGFP</span> colony 1</td><td>1,609</td><td>4.0%</td><td>24.6%</td></tr>
+            <tr><td><span class="tag-gfp">SynGFP</span> colony 2</td><td>42</td><td>0.1%</td><td>42.3%*</td></tr>
+            <tr><td><span class="tag-gfp">TEFGFP</span> well 1</td><td>34,298</td><td>84%</td><td>25.7%</td></tr>
+            <tr><td><span class="tag-gfp">TEFGFP</span> well 2</td><td>36,336</td><td>90%</td><td>28.2%</td></tr>
+            <tr><td>ENO2 mNG</td><td>40,594</td><td>100%</td><td>30.1%</td></tr>
+            <tr><td>SEM1 mNG</td><td>2,185</td><td>5.4%</td><td>22.1%</td></tr>
+            <tr><td><span class="tag-rfp">SynRFP</span> colony 1</td><td>2,628</td><td>6.8%</td><td>30.4%</td></tr>
+            <tr><td><span class="tag-rfp">SynRFP</span> colony 2</td><td>2,957</td><td>7.6%</td><td>35.3%</td></tr>
+            <tr><td><span class="tag-rfp">TEFRFP</span> well 1</td><td>17</td><td>0.04%</td><td>—</td></tr>
+            <tr><td><span class="tag-rfp">TEFRFP</span> well 2</td><td>20</td><td>0.05%</td><td>—</td></tr>
+            <tr><td>ENO2 mSc</td><td>38,898</td><td>100%</td><td>34.0%</td></tr>
+            <tr><td>SEM1 mSc</td><td>443</td><td>1.1%</td><td>49.5%*</td></tr>
           </tbody>
         </table>
       </div>
       <p class="small muted" style="margin-top:8px">
-        * Signal at or near the autofluorescence floor, so the spread mostly reflects background, not
+        * Signal close to the autofluorescence floor, so the spread partly reflects background, not
         expression. Robust CV is not given for TEF-RFP because its median is close to zero.
       </p>
+
+      <h4 style="margin-top:28px">Cell-to-cell spread</h4>
+      <figure style="margin:0 0 10px">
+        <img src="figures/fig_robust_cv_G2.png" alt="Two bar charts of robust CV per sample. GFP channel: SynGFP colony 1 25%, SynGFP colony 2 42% (hatched, near background), TEF-GFP wells 26% and 28%, ENO2 mNG 30%, SEM1 mNG 22%. RFP channel: SynRFP colonies 30% and 35%, TEF-RFP wells not shown because there is no signal above background, ENO2 mSc 34%, SEM1 mSc 50% (hatched, near background)." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <figcaption class="small muted" style="margin-top:8px">
+          Robust CV of the single cells in each sample: the spread of the middle 68% of cells relative to the
+          median, which is not thrown off by outliers. Coloured bars are our constructs, grey bars the reference
+          fusions; hatched bars have little signal above autofluorescence. Compare within a channel only.
+          <a href="figures/fig_robust_cv_G2.png" class="full-size">Open the figure at full size →</a></figcaption>
+      </figure>
+
 
       <p style="margin-top:18px">
         <strong>The flow cytometry reproduces the microscopy, construct by construct.</strong> TEF-GFP is
@@ -601,11 +610,11 @@
       </p>
       <p>
         <strong>Neither synthetic promoter is noisier than the native promoters beside it.</strong> In the
-        green channel SynGFP colony 1, the TATA-containing promoter, has a CV² of 0.062, against 0.068 and
-        0.071 for TEF-GFP and 0.090 for the ENO2 fusion. In the red channel SynRFP has 0.096 and 0.112,
-        against 0.111 for the ENO2 fusion. The robust CVs give the same picture. So at this resolution the
-        TATA box is not producing visible extra cell-to-cell variability. The two synthetic promoters
-        cannot be ranked against each other, because they are read in different channels.
+        green channel SynGFP colony 1, the TATA-containing promoter, has a robust CV of 25%, against 26% and
+        28% for TEF-GFP and 30% for the ENO2 fusion. In the red channel SynRFP has 30% and 35%, against 34%
+        for the ENO2 fusion. So at this resolution the TATA box is not producing visible extra cell-to-cell
+        variability. The two synthetic promoters cannot be ranked against each other, because they are read
+        in different channels.
       </p>
     </div>
 
