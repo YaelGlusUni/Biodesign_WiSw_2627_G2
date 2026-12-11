@@ -102,18 +102,24 @@
     <div class="subsection">
           <h3 class="subhead" id="reading">How the data were normalised, and the controls</h3>
       <p>
-        Signal is reported as a percentage of a <strong>mix reference</strong> — wells containing a
+        Signal is reported as <strong>fold change against a mix reference</strong> — wells containing a
         GFP×RFP mixed population imaged on the same plate — rather than in raw camera units, so that
-        values are comparable between fields and sessions. Every image is dark-corrected and flat-field
+        values are comparable between fields, wells and sessions. Every image is dark-corrected and flat-field
         corrected, and the autofluorescence of untransformed BY4741 cells is subtracted.
       </p>
       <p>
         <strong>The controls on the plate.</strong> Untransformed <strong>BY4741</strong> gives the
         autofluorescence floor, subtracted from every channel. <strong>ENO2</strong> and
         <strong>SEM1</strong> fusions are two strains supplied with the course, used as general
-        references for expression level and localisation in yeast — ENO2 the higher expresser of the
-        two. The
-        <strong>GFP×RFP mix</strong> wells are the reference every percentage is measured against.
+        references for expression level and localisation in yeast, ENO2 being the higher expresser of
+        the two. The <strong>GFP×RFP mix</strong> wells are the reference every value is measured
+        against.
+      </p>
+      <p>
+        <strong>Why the mix, and not TEF1.</strong> The natural comparator would be each group's own TEF
+        control, but ours did not express in the red channel, so there is no red TEF value to divide by.
+        The mix wells are on every plate and in both channels, so they give one reference that works for
+        all four constructs and across all four groups.
       </p>
       <div class="note">
         <p class="small">
