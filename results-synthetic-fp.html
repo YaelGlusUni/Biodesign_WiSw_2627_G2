@@ -505,10 +505,9 @@
         channel, never between them.
       </p>
       <p>
-        <strong>Noise.</strong> Cell-to-cell variability is given two ways: the robust CV, the spread of the
-        middle 68% of cells relative to the median, which ignores outliers; and CV² = (SD / mean)², the
-        usual measure of gene expression noise, which uses every cell and is therefore sensitive to a few
-        extreme ones.
+        <strong>Gene expression noise.</strong> How much cells of the same strain differ in brightness is
+        given as the robust CV: the spread of the middle 68% of cells relative to the median,
+        (P84.13 − P15.87) / 2 / median. It is not thrown off by a few extreme events.
       </p>
       <p class="small muted">
         BD FACSCanto; GFP channel 488-B-A (488 nm laser), RFP channel 561-C-A (561 nm laser). One tube per
@@ -582,15 +581,51 @@
         expression. Robust CV is not given for TEF-RFP because its median is close to zero.
       </p>
 
-      <h4 style="margin-top:28px">Cell-to-cell spread</h4>
+      <h4 style="margin-top:28px">Gene expression noise</h4>
       <figure style="margin:0 0 10px">
-        <img src="figures/fig_robust_cv_G2.png" alt="Two bar charts of robust CV per sample. GFP channel: SynGFP colony 1 25%, SynGFP colony 2 42% (hatched, near background), TEF-GFP wells 26% and 28%, ENO2 mNG 30%, SEM1 mNG 22%. RFP channel: SynRFP colonies 30% and 35%, TEF-RFP wells not shown because there is no signal above background, ENO2 mSc 34%, SEM1 mSc 50% (hatched, near background)." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
+        <img src="figures/fig_robust_cv_G2.png" alt="Two bar charts of gene expression noise (robust CV) per sample. GFP channel: ENO2 mNG 30%, SEM1 mNG 22%, SynGFP colony 1 25%, SynGFP colony 2 42% (hatched, near background), TEF-GFP wells 26% and 28%. RFP channel: ENO2 mSc 34%, SEM1 mSc 50% (hatched, near background), SynRFP colonies 30% and 35%, TEF-RFP wells not shown because there is no signal above background." style="width:100%;height:auto;border:1px solid var(--line);border-radius:var(--radius-sm)">
         <figcaption class="small muted" style="margin-top:8px">
           Robust CV of the single cells in each sample: the spread of the middle 68% of cells relative to the
-          median, which is not thrown off by outliers. Coloured bars are our constructs, grey bars the reference
-          fusions; hatched bars have little signal above autofluorescence. Compare within a channel only.
+          median, which is not thrown off by outliers. Samples in the same order and colours as the brightness
+          figures above; hatched bars have little signal above autofluorescence. Compare within a channel only.
           <a href="figures/fig_robust_cv_G2.png" class="full-size">Open the figure at full size →</a></figcaption>
       </figure>
+
+      <h4 style="margin-top:28px">What counts as low noise</h4>
+      <p>
+        There is no fixed cut-off, because noise depends on how much protein a cell makes: it falls as
+        expression rises. The best yardstick is a flow cytometry survey of about 2,500 GFP-tagged yeast
+        proteins (<a href="https://doi.org/10.1038/nature04785">Newman et al., 2006</a>). Measured on cells
+        gated to a narrow size range, so that differences in cell size and cell cycle are largely removed:
+      </p>
+      <ul>
+        <li><strong>Quiet proteins</strong> have a CV of roughly 10–15%. Protein synthesis genes are the quietest
+          class; the ribosomal protein Rpl35A measured 11.8%.</li>
+        <li><strong>About 30%</strong> is typical for proteins of low to medium abundance.</li>
+        <li><strong>Noisy proteins</strong> lie above that. They are mostly genes that respond to the environment,
+          such as stress-response genes, and genes regulated by chromatin remodelling complexes such as SAGA;
+          Nop8 measured 38.6% at the same mean brightness as Rpl35A. TATA boxes, as in our synthetic GFP
+          promoter, are linked to noisier expression.</li>
+      </ul>
+      <p>
+        Our values are not size-gated — every single cell is counted — so the same promoter will read somewhat
+        higher here than in that survey. As a rough guide for this data set, not a published threshold:
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Robust CV</th><th scope="col">Reading</th><th scope="col">Our samples</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>up to about 30%</td><td><strong>Low noise</strong></td>
+              <td>ENO2 mNG, SEM1 mNG, <span class="tag-gfp">SynGFP</span> colony 1, both <span class="tag-gfp">TEFGFP</span> wells, <span class="tag-rfp">SynRFP</span> colony 1</td></tr>
+            <tr><td>30–40%</td><td><strong>Moderate</strong></td>
+              <td><span class="tag-rfp">SynRFP</span> colony 2, ENO2 mSc</td></tr>
+            <tr><td>above 40%</td><td><strong>High</strong> — if the signal is well above background</td>
+              <td>none; the two values above 40% (<span class="tag-gfp">SynGFP</span> colony 2, SEM1 mSc) are near the autofluorescence floor</td></tr>
+          </tbody>
+        </table>
+      </div>
 
 
       <p style="margin-top:18px">
@@ -622,18 +657,12 @@
           <h3 class="subhead" id="flow-caveats">Caveats for this measurement</h3>
       <div class="note">
         <p class="small">
-          <strong>What the noise numbers include.</strong> CV² here is the total variability of all single
-          cells: it includes differences in cell size and cell-cycle stage, not just the stochastic
+          <strong>What the noise numbers include.</strong> The robust CV here is the total variability of all
+          single cells: it includes differences in cell size and cell-cycle stage, not just the stochastic
           expression a TATA box is expected to affect, and no correction for cell size was made. A difference
           in intrinsic noise smaller than that extrinsic spread would not show. Noise also falls as
           expression rises, and SynGFP colony 1 is 22 times dimmer than TEF-GFP, so matching TEF-GFP's noise
           at that level is if anything a point in its favour — but it is one colony.
-        </p>
-        <p class="small">
-          The noise after subtracting autofluorescence is given in the tables for the green channel, where it
-          changes little (0.062 → 0.066 for SynGFP colony 1). It is not used for the red channel: the
-          BY4741 red channel contains a few extreme events that inflate its variance, so subtracting it would
-          mostly subtract those.
         </p>
       </div>
       <div class="note">
@@ -664,7 +693,7 @@
       other, at about 7% of the ENO2 fusion.
     </p>
     <p>
-      <strong>Neither synthetic promoter adds cell-to-cell noise.</strong> In flow cytometry each has a CV²
+      <strong>Neither synthetic promoter adds cell-to-cell noise.</strong> In flow cytometry each has a robust CV
       in the same range as the native promoters measured in the same channel, including the
       TATA-containing green one. Within the resolution of a total-noise measurement, the TATA box has not
       cost us uniformity.

@@ -22,17 +22,17 @@ OUT = os.path.join(HERE, "..", "figures", "fig_robust_cv_G2.png")
 INK = "#1b2328"
 MUTED = "#6b7880"
 LINE = "#e2e6e9"
-CONTROL = "#9aa5ab"
 
-# panel: (fluorophore, construct colour, [(sample, replicate, label), ...], low-signal samples)
+# Sample colours and order match the brightness figures (plots/*_per_sample.svg).
+# panel: (fluorophore, [(sample, replicate, label, colour), ...], low-signal samples)
 PANELS = [
-    ("GFP", "#2e8b57", [("Syn_GFP", 1, "SynGFP\ncolony 1"), ("Syn_GFP", 2, "SynGFP\ncolony 2"),
-                        ("TEF_GFP", 1, "TEF-GFP\nwell 1"), ("TEF_GFP", 2, "TEF-GFP\nwell 2"),
-                        ("ENO2 mNG", 1, "ENO2\nmNG"), ("SEM1 mNG", 1, "SEM1\nmNG")],
+    ("GFP", [("ENO2 mNG", 1, "ENO2\nmNG", "#9ad695"), ("SEM1 mNG", 1, "SEM1\nmNG", "#3ea85b"),
+             ("Syn_GFP", 1, "SynGFP\ncolony 1", "#006b2b"), ("Syn_GFP", 2, "SynGFP\ncolony 2", "#006b2b"),
+             ("TEF_GFP", 1, "TEF-GFP\nwell 1", "#00441b"), ("TEF_GFP", 2, "TEF-GFP\nwell 2", "#00441b")],
      {("Syn_GFP", 2)}),
-    ("RFP", "#c0392b", [("Syn_RFP", 1, "SynRFP\ncolony 1"), ("Syn_RFP", 2, "SynRFP\ncolony 2"),
-                        ("TEF_RFP", 1, "TEF-RFP\nwell 1"), ("TEF_RFP", 2, "TEF-RFP\nwell 2"),
-                        ("ENO2 mSc", 1, "ENO2\nmSc"), ("SEM1 mSc", 1, "SEM1\nmSc")],
+    ("RFP", [("ENO2 mSc", 1, "ENO2\nmSc", "#fc8c6c"), ("SEM1 mSc", 1, "SEM1\nmSc", "#eb382b"),
+             ("Syn_RFP", 1, "SynRFP\ncolony 1", "#a20e15"), ("Syn_RFP", 2, "SynRFP\ncolony 2", "#a20e15"),
+             ("TEF_RFP", 1, "TEF-RFP\nwell 1", "#67000d"), ("TEF_RFP", 2, "TEF-RFP\nwell 2", "#67000d")],
      {("SEM1 mSc", 1)}),
 ]
 NO_SIGNAL = {("TEF_RFP", 1), ("TEF_RFP", 2)}     # median ~0 above autofluorescence
@@ -42,23 +42,20 @@ def main():
     d = pd.read_csv(CSV)
     fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.6), dpi=200, sharey=True)
     fig.patch.set_facecolor("white")
-    for ax, (fluor, colour, samples, low) in zip(axes, PANELS):
+    for ax, (fluor, samples, low) in zip(axes, PANELS):
         ax.set_facecolor("white")
-        for i, (name, rep, label) in enumerate(samples):
+        for i, (name, rep, label, c) in enumerate(samples):
             row = d[(d["sample"] == name) & (d["replicate"] == rep)].iloc[0]
             key = (name, rep)
             if key in NO_SIGNAL:
                 ax.text(i, 2, "no signal\nabove\nbackground", ha="center", va="bottom",
                         fontsize=8.2, color=MUTED, style="italic")
                 continue
-            is_control = name.startswith(("ENO2", "SEM1"))
-            c = CONTROL if is_control else colour
             v = row["robust_cv_percent"]
-            if key in low:
-                ax.bar(i, v, width=0.66, color="white", edgecolor=c, hatch="////",
-                       linewidth=1.2, zorder=2)
-            else:
-                ax.bar(i, v, width=0.66, color=c, linewidth=0, zorder=2)
+            # same look as the brightness figures: light fill, solid outline
+            ax.bar(i, v, width=0.6, color=c, alpha=0.3, linewidth=0, zorder=2)
+            ax.bar(i, v, width=0.6, fill=False, edgecolor=c, linewidth=1.6, zorder=3,
+                   hatch="////" if key in low else None)
             ax.text(i, v + 1, f"{v:.0f}%", ha="center", va="bottom", fontsize=10,
                     color=INK, fontweight="bold")
         ax.set_xticks(range(len(samples)))
@@ -71,12 +68,12 @@ def main():
             ax.spines[side].set_visible(False)
         ax.spines["bottom"].set_color(LINE)
         ax.tick_params(axis="both", length=0, labelsize=9.5, colors=INK)
-        ax.axvline(3.5, color=LINE, linewidth=1.2, zorder=1)
-        ax.text(1.5, 58, "our constructs", ha="center", fontsize=8.6, color=MUTED)
-        ax.text(4.5, 58, "reference fusions", ha="center", fontsize=8.6, color=MUTED)
+        ax.axvline(1.5, color=LINE, linewidth=1.2, zorder=1)
+        ax.text(0.5, 58, "reference fusions", ha="center", fontsize=8.6, color=MUTED)
+        ax.text(3.5, 58, "our constructs", ha="center", fontsize=8.6, color=MUTED)
     axes[0].set_ylabel("robust CV (%)", fontsize=11, color=INK)
     axes[0].set_ylim(0, 62)
-    fig.suptitle("Cell-to-cell spread of fluorescence per sample (robust CV)",
+    fig.suptitle("Gene expression noise per sample (robust CV)",
                  fontsize=13, color=INK, fontweight="bold", x=0.012, ha="left")
     fig.text(0.012, 0.035,
              "Robust CV = (P84.13 − P15.87) / 2 / median of the single cells. Hatched: signal "
