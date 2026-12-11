@@ -397,59 +397,6 @@
           5.1–6.0 hours, gives µ = 0.528 per hour (R² 0.9997), a doubling time of 1.31 hours.
           <a href="figures/fig_sliding_window.png" class="full-size">Open the figure at full size →</a></figcaption>
       </figure>
-
-      <h4 style="margin-top:28px">Why these settings</h4>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th scope="col">Setting</th><th scope="col">Value</th><th scope="col">Reason</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Blank subtraction</td><td>B6, every time point</td>
-              <td>A constant background offset bends ln(OD) and hides the straight part. Without it, A2
-                comes out at 1.84 hours instead of 1.31, about 40% too slow.</td>
-            </tr>
-            <tr>
-              <td>OD range</td><td>0.05–0.8</td>
-              <td>Below 0.05 the signal is close to background, and taking the logarithm magnifies the noise.
-                Above 0.8 the reader leaves its linear range and the cells are already slowing down.</td>
-            </tr>
-            <tr>
-              <td>Window length</td><td>12 points, 60 min</td>
-              <td>Long enough that a dozen points average out read noise, short enough to sit inside the phase
-                of fastest growth. At A2's growth rate one window spans about 0.7 doublings.</td>
-            </tr>
-            <tr>
-              <td>Straightness</td><td>R² ≥ 0.98</td>
-              <td>Rejects windows that straddle a bend, such as the end of lag phase or the slow-down at
-                high density.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h4 style="margin-top:28px">Alternatives we did not use</h4>
-      <p>
-        <strong>A fixed or hand-picked time range</strong> is subjective, and a single range does not suit
-        every well, because strains leave lag phase at different times — the wild-type curve on this plate
-        is shifted later than the others. <strong>Fitting a model to the whole curve</strong> (logistic or
-        Gompertz) assumes a particular curve shape, so lag and stationary phase pull on the estimated growth
-        rate. <strong>Two points</strong> at fixed ODs are sensitive to the noise in those two readings.
-        The sliding window uses only the data in the fastest straight stretch, needs no assumption about
-        the rest of the curve, and finds that stretch separately in every well.
-      </p>
-
-      <div class="note" style="margin-top:18px">
-        <p class="small">
-          <strong>Checking that the steepest window is not just noise.</strong> Taking a maximum can pick a
-          window that is steep only because of noise. Each well's steepest slope is therefore compared with
-          the median of its five steepest windows, and the well is flagged if they differ by more than 10%;
-          for A2 they differ by 0.1%, and no well was flagged. The maximum also sits on a broad plateau: in A2,
-          26 windows centred between 4.2 and 6.3 hours lie within 5% of it. Doubling the window to two hours
-          changes the median doubling time across the plate only from 1.29 to 1.31 hours.
-        </p>
-      </div>
     </div>
 
     <div class="subsection">
